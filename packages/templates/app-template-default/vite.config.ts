@@ -1,3 +1,4 @@
+// Modified by the unofficial Go port to load the customer feedback entry during development.
 import { createAppViteConfig } from '@nocobase/dev-config/vite/app';
 import { loadAppVitePlugins } from '@nocobase/dev-config/vite/plugins';
 import path from 'path';

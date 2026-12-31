@@ -80,4 +80,6 @@ pg_test NB_EXTENSION_PG_REFERENCE_DIST="${dist:?}" NB_EXTENSION_PG_DIST="${go_di
 
 ## 许可和发布
 
-保留 [NocoBase 许可协议](LICENSE.txt)、[Apache 2.0](LICENSE-APACHE.txt)、原始版权及界面品牌和链接。当前范围限私有开发。公开发布、商业版同类扩展或对外提供开发平台前，核对当时有效的补充条款，尤其是第 4.2、5.2 至 5.5 条。商业版与 Studio 私有代码不在本项目范围内。
+本仓库公开的是基于 NocoBase v3 社区版的非官方实验性移植源码，包括 Go 后端、反馈入口和工单示例。商业版与 Studio 私有代码不在本项目范围内。
+
+保留 [NocoBase 许可协议](LICENSE.txt)、[Apache 2.0](LICENSE-APACHE.txt)、原始版权及界面品牌和链接。第 4.2 条规定补充条款优先。按第 5.2 至 5.5 条，须保留规定的品牌展示和知识产权声明，不得向公众提供 AI 应用开发平台或 Agent 开发平台 SaaS/PaaS，也不得公开发布与商业版功能相同或实质相似的扩展。发布新扩展前须对照官方商业版功能清单复核。
