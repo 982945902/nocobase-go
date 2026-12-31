@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff directory · People</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+  <script defer src="/customer-feedback.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell brand"><span class="brand-mark" aria-hidden="true">P</span> People</div>
+  </header>
+  <main class="shell">
+    <header class="intro">
+      <h1>Staff directory</h1>
+      <p>Find colleagues and their contact information.</p>
+    </header>
+    <div class="workspace">
+      <section aria-labelledby="directory-heading">
+        <h2 id="directory-heading" class="visually-hidden">Directory results</h2>
+        <search class="toolbar">
+          <label for="staff-search">Search staff</label>
+          <input type="search" id="staff-search" name="q" placeholder="Name, role, department or email" autocomplete="off" autocapitalize="none" spellcheck="false">
+        </search>
+        <p id="results-status" class="results-status" role="status"></p>
+        <ul id="staff-list" class="staff-list" role="list"></ul>
+      </section>
+      <aside class="panel" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add staff</h2>
+        <p>All fields are required.</p>
+        <form id="staff-form" method="post" action="./" aria-labelledby="add-heading">
+          <div class="field"><label for="staff-name">Full name</label><input id="staff-name" name="name" required maxlength="100"></div>
+          <div class="field"><label for="staff-role">Role</label><input id="staff-role" name="role" required maxlength="100"></div>
+          <div class="field"><label for="staff-department">Department</label><input id="staff-department" name="department" required maxlength="100"></div>
+          <div class="field"><label for="staff-email">Work email</label><input id="staff-email" name="email" type="email" required maxlength="254" autocapitalize="none" spellcheck="false"></div>
+          <button type="submit">Add staff member</button>
+          <p id="form-status" class="form-status" role="status"></p>
+        </form>
+      </aside>
+    </div>
+  </main>
+  <template id="staff-card">
+    <li class="staff-card">
+      <span class="avatar" aria-hidden="true"></span>
+      <div class="staff-info">
+        <h3></h3>
+        <p class="staff-role"></p>
+        <a class="staff-email"></a>
+      </div>
+      <span class="department"></span>
+    </li>
+  </template>
+</body>
+</html>

@@ -1,0 +1,662 @@
+{
+  "approval.json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.nocobase.com/approval/approval.json",
+    "title": "NocoBase approval",
+    "description": "approval.json of an approval package: what the approval is called, where it is listed, its title template, optional refKey template and summary fields from model.json (package.md section 2).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "name"
+    ],
+    "properties": {
+      "$schema": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A locale key such as approval.name, or literal text."
+      },
+      "description": {
+        "type": "string",
+        "description": "Shown under the name when starting an approval."
+      },
+      "icon": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 64,
+        "description": "A lucide icon name, such as receipt."
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A locale key or literal text; the approvals one can start are grouped by it."
+      },
+      "title": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Title template of a document: text with {{field}} and {{applicant.field}} placeholders. Defaults to the approval's name and the document id."
+      },
+      "localizedTitles": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[A-Za-z]{2,8}(-[A-Za-z0-9]{1,8})*$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": "Document title templates by viewing language, snapshotted alongside title."
+      },
+      "refKey": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Optional business reference key template, e.g. contracts:{{contractId}}, rendered on submit/resubmit when the caller does not pass refKey explicitly."
+      },
+      "startFormOrder": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": "Order of the top-level fields in the default start and resubmit forms. Unlisted fields follow in model order."
+      },
+      "summary": {
+        "type": "array",
+        "maxItems": 6,
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": "Top-level fields from model.json projected onto a document's card in lists, in order."
+      }
+    }
+  },
+  "flow.json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.nocobase.com/approval/flow.json",
+    "title": "NocoBase approval flow",
+    "description": "flow.json of an approval package. Structure only; semantic checks are listed in flow-json.md. Generated from the start and node types' configSchema without their x-env fields (env.md section 3); a version is this file plus the environment's env.json values.",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "nodes"
+    ],
+    "properties": {
+      "$schema": {
+        "type": "string"
+      },
+      "description": {
+        "$ref": "#/$defs/description"
+      },
+      "start": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "draft": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether the applicant can save a draft before submitting."
+          },
+          "allUsers": {
+            "type": "boolean",
+            "description": "Allow every active user to start this approval. When enabled, saved selection conditions are ignored. New approvals enable this option."
+          },
+          "initiators": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Anyone matching one condition may start this approval. The env placeholder reads start.users from env.json.",
+            "items": {
+              "$ref": "#/$defs/person"
+            }
+          }
+        }
+      },
+      "settings": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "withdraw": {
+            "enum": [
+              "beforeFirstAction",
+              "beforeEnd",
+              "never"
+            ],
+            "default": "beforeFirstAction",
+            "description": "D11"
+          },
+          "onEmpty": {
+            "type": "string",
+            "enum": [
+              "fail"
+            ]
+          },
+          "onApplicant": {
+            "enum": [
+              "normal",
+              "autoApprove"
+            ],
+            "default": "normal",
+            "description": "D15"
+          }
+        }
+      },
+      "nodes": {
+        "$ref": "#/$defs/nodes",
+        "type": "array",
+        "minItems": 1
+      }
+    },
+    "$defs": {
+      "key": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_-]*$",
+        "maxLength": 64
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "A locale key such as node.<key>, or literal text."
+      },
+      "description": {
+        "type": "string",
+        "description": "A note shown as the remark in the designer."
+      },
+      "nodes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/$defs/node"
+        }
+      },
+      "node": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "approve",
+              "handle",
+              "branch",
+              "cc"
+            ]
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "approve"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/approve"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "handle"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/handle"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "branch"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/branch"
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "type": {
+                  "const": "cc"
+                }
+              }
+            },
+            "then": {
+              "$ref": "#/$defs/cc"
+            }
+          }
+        ]
+      },
+      "person": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "minLength": 1,
+            "enum": [
+              "env",
+              "applicant",
+              "role",
+              "users"
+            ]
+          },
+          "params": {}
+        }
+      },
+      "return": {
+        "description": "D9: false, or the targets a person may return to.",
+        "oneOf": [
+          {
+            "const": false
+          },
+          {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "oneOf": [
+                {
+                  "const": "applicant"
+                },
+                {
+                  "const": "previous"
+                },
+                {
+                  "const": "visited"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      "approve": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "type",
+          "assignee"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "type": {
+            "const": "approve"
+          },
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "description": {
+            "$ref": "#/$defs/description"
+          },
+          "assignee": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/person"
+              }
+            },
+            "else": {
+              "$ref": "#/$defs/person"
+            }
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "any",
+              "all",
+              "seq"
+            ],
+            "default": "any",
+            "description": "Legacy seq means sequential unanimous approval."
+          },
+          "actions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "approveNeedsComment": {
+                "type": "boolean",
+                "default": false
+              },
+              "rejectNeedsComment": {
+                "type": "boolean",
+                "default": true
+              },
+              "reject": {
+                "type": "boolean",
+                "default": true
+              },
+              "return": {
+                "$ref": "#/$defs/return",
+                "default": [
+                  "applicant"
+                ]
+              },
+              "extensions": {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[a-zA-Z][\\w-]*(\\.[a-zA-Z][\\w-]*)+$",
+                  "maxLength": 128
+                },
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "description": "Opt in to registered actions by namespaced key. Omitted actions are disabled."
+              }
+            }
+          },
+          "sequential": {
+            "type": "boolean",
+            "default": false
+          }
+        },
+        "dependentSchemas": {
+          "sequential": {
+            "required": [
+              "mode"
+            ],
+            "properties": {
+              "mode": {
+                "const": "all"
+              }
+            }
+          }
+        }
+      },
+      "handle": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "type",
+          "assignee"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "type": {
+            "const": "handle"
+          },
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "description": {
+            "$ref": "#/$defs/description"
+          },
+          "assignee": {
+            "if": {
+              "type": "array"
+            },
+            "then": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/person"
+              }
+            },
+            "else": {
+              "$ref": "#/$defs/person"
+            }
+          },
+          "mode": {
+            "enum": [
+              "any",
+              "all"
+            ],
+            "default": "any"
+          },
+          "actions": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "doneNeedsComment": {
+                "type": "boolean",
+                "default": false
+              },
+              "return": {
+                "$ref": "#/$defs/return",
+                "default": [
+                  "applicant"
+                ]
+              },
+              "extensions": {
+                "type": "object",
+                "propertyNames": {
+                  "pattern": "^[a-zA-Z][\\w-]*(\\.[a-zA-Z][\\w-]*)+$",
+                  "maxLength": 128
+                },
+                "additionalProperties": {
+                  "type": "boolean"
+                },
+                "description": "Opt in to registered actions by namespaced key. Omitted actions are disabled."
+              }
+            }
+          }
+        }
+      },
+      "branch": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "type"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "type": {
+            "const": "branch"
+          },
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "description": {
+            "$ref": "#/$defs/description"
+          },
+          "branches": {
+            "type": "array",
+            "anyOf": [
+              {
+                "maxItems": 0
+              },
+              {
+                "minItems": 2
+              }
+            ],
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "key",
+                "nodes"
+              ],
+              "properties": {
+                "key": {
+                  "$ref": "#/$defs/key"
+                },
+                "name": {
+                  "$ref": "#/$defs/name"
+                },
+                "description": {
+                  "$ref": "#/$defs/description"
+                },
+                "when": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "Condition evaluated on arrival using values.<field>, applicant.<field> and upstream steps.<key>.outcome or steps.<key>.values.<field>."
+                },
+                "else": {
+                  "const": true
+                },
+                "nodes": {
+                  "$ref": "#/$defs/nodes"
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "when"
+                  ]
+                },
+                {
+                  "required": [
+                    "else"
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      },
+      "cc": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "type",
+          "to"
+        ],
+        "properties": {
+          "key": {
+            "$ref": "#/$defs/key"
+          },
+          "type": {
+            "const": "cc"
+          },
+          "name": {
+            "$ref": "#/$defs/name"
+          },
+          "description": {
+            "$ref": "#/$defs/description"
+          },
+          "to": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "$ref": "#/$defs/person"
+            }
+          }
+        }
+      }
+    }
+  },
+  "permissions.json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.nocobase.com/approval/permissions.json",
+    "title": "NocoBase form field permissions",
+    "description": "permissions.json of an approval package: field x column -> hide / read / edit / req (package.md section 2, api.md section 2.4). Columns are start, resubmit, and the keys of the approve, handle and cc nodes; a cell left out is hide. Which columns must exist is a semantic check (flow-json.md section 4, check 7).",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "fields"
+    ],
+    "properties": {
+      "$schema": {
+        "type": "string"
+      },
+      "fields": {
+        "type": "object",
+        "description": "A top-level field defined in model.json -> its access in each column.",
+        "propertyNames": {
+          "minLength": 1,
+          "maxLength": 63
+        },
+        "additionalProperties": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z][a-z0-9_-]*$",
+            "maxLength": 64
+          },
+          "additionalProperties": {
+            "enum": [
+              "hide",
+              "read",
+              "edit",
+              "req"
+            ],
+            "description": "hide: not shown; read: shown read-only; edit: may be changed; req: must be filled. A cc column allows hide and read."
+          }
+        }
+      }
+    }
+  },
+  "env.json": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://schemas.nocobase.com/approval/env.json",
+    "title": "NocoBase approval environment values",
+    "description": "env.json / env.<name>.json beside flow.json: the specific people (and other x-env values) of one environment. A version is flow.json plus these values; the file is not exported with the package. Generated from the start and node types' configSchema x-env fields (env.md section 3).",
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "$schema": {
+        "type": "string"
+      },
+      "start": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "users": {
+            "$ref": "#/$defs/users",
+            "description": "Initiators by person, when flow.json start.initiators contains env."
+          }
+        }
+      },
+      "nodes": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[a-z][a-z0-9_-]*$",
+          "maxLength": 64
+        },
+        "additionalProperties": {
+          "$ref": "#/$defs/nodeEnv"
+        }
+      }
+    },
+    "$defs": {
+      "users": {
+        "type": "array",
+        "uniqueItems": true,
+        "items": {
+          "type": "string",
+          "minLength": 1,
+          "description": "A username."
+        }
+      },
+      "nodeEnv": {
+        "description": "The x-env fields of the node's type. Official node types (approve, handle, cc) declare only users.",
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "users": {
+            "$ref": "#/$defs/users",
+            "description": "approve / handle: the people when assignee.type is env, in order for mode seq; cc: the people when to contains env."
+          }
+        }
+      }
+    }
+  }
+}

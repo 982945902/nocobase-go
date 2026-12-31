@@ -1,0 +1,2072 @@
+[
+  {
+    "type": "table",
+    "name": "__nocobase_collection_metadata",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_collection_metadata` (\n  `name` varchar(191) NOT NULL,\n  `document` text NOT NULL,\n  `revision` bigint NOT NULL,\n  `created_at` datetime NOT NULL,\n  `updated_at` datetime NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "__nocobase_collection_metadata_cache_8f1e6afc",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_collection_metadata_cache_8f1e6afc` (\n  `id` int NOT NULL,\n  `version` varchar(36) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "__nocobase_migration_lock",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_migration_lock` (\n  `id` int NOT NULL,\n  `locked_by` varchar(191) NOT NULL,\n  `locked_at` datetime NOT NULL,\n  `heartbeat_at` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "__nocobase_migrations",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_migrations` (\n  `id` int unsigned NOT NULL AUTO_INCREMENT,\n  `package_name` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `batch` int NOT NULL,\n  `checksum` varchar(128) NOT NULL,\n  `executed_at` datetime NOT NULL,\n  `duration_ms` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `__nocobase_migrations_name_unique` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "__nocobase_seed_lock",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_seed_lock` (\n  `id` int NOT NULL,\n  `locked_by` varchar(191) NOT NULL,\n  `locked_at` datetime NOT NULL,\n  `heartbeat_at` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "__nocobase_seeds",
+    "table": "",
+    "sql": "CREATE TABLE `__nocobase_seeds` (\n  `id` int unsigned NOT NULL AUTO_INCREMENT,\n  `package_name` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `checksum` varchar(128) NOT NULL,\n  `executed_at` datetime NOT NULL,\n  `duration_ms` int DEFAULT NULL,\n  `status` varchar(16) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `__nocobase_seeds_name_unique` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "account",
+    "table": "",
+    "sql": "CREATE TABLE `account` (\n  `id` varchar(64) NOT NULL,\n  `account_id` varchar(320) NOT NULL,\n  `provider_id` varchar(128) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `access_token` text,\n  `refresh_token` text,\n  `id_token` text,\n  `access_token_expires_at` datetime(3) DEFAULT NULL,\n  `refresh_token_expires_at` datetime(3) DEFAULT NULL,\n  `scope` text,\n  `password` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_account_provider_account` (`provider_id`,`account_id`),\n  KEY `idx_account_user` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_agents",
+    "table": "",
+    "sql": "CREATE TABLE `ag_agents` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text,\n  `name_text` json DEFAULT NULL,\n  `description_text` json DEFAULT NULL,\n  `avatar` varchar(500) DEFAULT NULL,\n  `type` varchar(255) NOT NULL DEFAULT 'runner',\n  `model_entries` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `instructions` text,\n  `runner_ids` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `actions` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `confirm_changes` varchar(255) NOT NULL DEFAULT 'larger',\n  `access` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `owner_user_id` varchar(64) NOT NULL,\n  `max_concurrent_runs` int NOT NULL DEFAULT '2',\n  `max_attempts` int NOT NULL DEFAULT '3',\n  `tool_policy` json DEFAULT NULL,\n  `last_claim_at` datetime(3) DEFAULT NULL,\n  `archived_at` datetime(3) DEFAULT NULL,\n  `revision` int NOT NULL DEFAULT '1',\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `source` varchar(16) DEFAULT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'enabled',\n  `tool` varchar(16) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `last_reported_at` datetime(3) DEFAULT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `chat_roles` json DEFAULT NULL,\n  `action_scope` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_agents_archived_at` (`archived_at`),\n  KEY `ag_agents_source_status` (`source`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_authorization_journal",
+    "table": "",
+    "sql": "CREATE TABLE `ag_authorization_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` json NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_chat_attachments",
+    "table": "",
+    "sql": "CREATE TABLE `ag_chat_attachments` (\n  `id` char(36) NOT NULL,\n  `disk` varchar(255) NOT NULL,\n  `key` text NOT NULL,\n  `filename` text NOT NULL,\n  `ext` varchar(32) NOT NULL,\n  `mime_type` varchar(255) NOT NULL,\n  `size` bigint NOT NULL,\n  `uploader_id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) DEFAULT NULL,\n  `message_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ag_chat_attachments_conversation_idx` (`conversation_id`,`message_id`),\n  KEY `ag_chat_attachments_uploader_idx` (`uploader_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_chat_preferences",
+    "table": "",
+    "sql": "CREATE TABLE `ag_chat_preferences` (\n  `user_id` varchar(64) NOT NULL,\n  `default_agent_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `online_agent` json DEFAULT NULL,\n  `runner_preference` varchar(16) DEFAULT NULL,\n  `effort` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_conversation_links",
+    "table": "",
+    "sql": "CREATE TABLE `ag_conversation_links` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `kind` varchar(64) NOT NULL,\n  `target_id` varchar(255) NOT NULL,\n  `origin` varchar(16) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `ag_conversation_links_target_uq` (`conversation_id`,`kind`,`target_id`),\n  KEY `ag_conversation_links_kind_idx` (`kind`,`target_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_conversation_messages",
+    "table": "",
+    "sql": "CREATE TABLE `ag_conversation_messages` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `seq` int NOT NULL,\n  `role` varchar(16) NOT NULL,\n  `content` json NOT NULL,\n  `search_text` text NOT NULL,\n  `tool_calls` json DEFAULT NULL,\n  `attachments` json DEFAULT NULL,\n  `work_context` json DEFAULT NULL,\n  `metadata` json NOT NULL DEFAULT (_utf8mb4'{}'),\n  `run_id` varchar(64) DEFAULT NULL,\n  `run_event_seq` int DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_conversation_messages_conversation_id_seq` (`conversation_id`,`seq`),\n  UNIQUE KEY `idx_ag_conversation_messages_run_id_run_event_seq` (`run_id`,`run_event_seq`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_conversation_shares",
+    "table": "",
+    "sql": "CREATE TABLE `ag_conversation_shares` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `cutoff_seq` int NOT NULL,\n  `snapshot_at` datetime(3) NOT NULL,\n  `title` varchar(400) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `ag_conversation_share_user_uq` (`conversation_id`,`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_conversations",
+    "table": "",
+    "sql": "CREATE TABLE `ag_conversations` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL DEFAULT '0',\n  `mode` varchar(255) NOT NULL DEFAULT 'runner',\n  `model_service` varchar(100) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `fallback_from_agent_id` varchar(64) DEFAULT NULL,\n  `title` varchar(200) DEFAULT NULL,\n  `title_source` varchar(16) NOT NULL,\n  `category` varchar(16) NOT NULL,\n  `source` varchar(16) NOT NULL,\n  `read` tinyint(1) NOT NULL DEFAULT '1',\n  `thread` int NOT NULL DEFAULT '0',\n  `last_seq` int NOT NULL DEFAULT '0',\n  `sync_run_id` varchar(64) DEFAULT NULL,\n  `sync_seq` int NOT NULL DEFAULT '0',\n  `last_message_at` datetime(3) NOT NULL,\n  `archived_at` datetime(3) DEFAULT NULL,\n  `locked_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `metadata` json DEFAULT NULL,\n  `show_in_chat_list` tinyint(1) NOT NULL DEFAULT '1',\n  `runner_id` varchar(64) DEFAULT NULL,\n  `seen_seq` int NOT NULL DEFAULT '0',\n  `needs_you` varchar(16) DEFAULT NULL,\n  `needs_you_seq` int DEFAULT NULL,\n  `needs_you_text` text,\n  `noticed_seq` int DEFAULT NULL,\n  `project_id` varchar(64) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_conversations_user_id_archived_at_last_message_at` (`user_id`,`archived_at`,`last_message_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_discovery_preferences",
+    "table": "",
+    "sql": "CREATE TABLE `ag_discovery_preferences` (\n  `key` varchar(256) NOT NULL,\n  `ignored` tinyint(1) NOT NULL DEFAULT '0',\n  `revision` int NOT NULL DEFAULT '0',\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_download_tokens",
+    "table": "",
+    "sql": "CREATE TABLE `ag_download_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `target` varchar(64) DEFAULT NULL,\n  `downloads` int NOT NULL DEFAULT '0',\n  `expires_at` datetime(3) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_download_tokens_token_hash` (`token_hash`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_jobs",
+    "table": "",
+    "sql": "CREATE TABLE `ag_jobs` (\n  `id` varchar(64) NOT NULL,\n  `kind` varchar(64) NOT NULL,\n  `executor` varchar(32) NOT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'queued',\n  `priority` int NOT NULL DEFAULT '0',\n  `attempt` int NOT NULL DEFAULT '1',\n  `max_attempts` int NOT NULL DEFAULT '2',\n  `title` varchar(500) DEFAULT NULL,\n  `subject_kind` varchar(32) DEFAULT NULL,\n  `subject_id` varchar(64) DEFAULT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `via` varchar(16) NOT NULL,\n  `runner_ids` json DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `held_by` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `spec` json NOT NULL,\n  `requires` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `result` json DEFAULT NULL,\n  `exit_code` int DEFAULT NULL,\n  `sha` varchar(64) DEFAULT NULL,\n  `available_at` datetime(3) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `dispatched_at` datetime(3) DEFAULT NULL,\n  `started_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `last_activity_at` datetime(3) DEFAULT NULL,\n  `cancel_requested_at` datetime(3) DEFAULT NULL,\n  `cancelled_by_id` varchar(64) DEFAULT NULL,\n  `failure_reason` varchar(32) DEFAULT NULL,\n  `failure_detail` text,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `claim_failures` int NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_jobs_status_priority_created_at` (`status`,`priority`,`created_at`),\n  KEY `idx_ag_jobs_runner_id_status` (`runner_id`,`status`),\n  KEY `idx_ag_jobs_subject_kind_subject_id` (`subject_kind`,`subject_id`),\n  KEY `idx_ag_jobs_kind_created_at` (`kind`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_model_prices",
+    "table": "",
+    "sql": "CREATE TABLE `ag_model_prices` (\n  `id` varchar(64) NOT NULL,\n  `tool` varchar(16) NOT NULL,\n  `model_service` varchar(64) DEFAULT NULL,\n  `model` varchar(200) NOT NULL,\n  `input_per_m` double NOT NULL DEFAULT '0',\n  `output_per_m` double NOT NULL DEFAULT '0',\n  `cache_read_per_m` double NOT NULL DEFAULT '0',\n  `cache_write_per_m` double NOT NULL DEFAULT '0',\n  `currency` varchar(8) NOT NULL,\n  `note` varchar(500) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_model_prices_tool_model` (`tool`,`model`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_model_services",
+    "table": "",
+    "sql": "CREATE TABLE `ag_model_services` (\n  `name` varchar(64) NOT NULL,\n  `title` varchar(100) NOT NULL,\n  `provider` varchar(32) NOT NULL,\n  `base_url` varchar(500) DEFAULT NULL,\n  `api_key_encrypted` text,\n  `enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `models` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `sort` int NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_model_usage",
+    "table": "",
+    "sql": "CREATE TABLE `ag_model_usage` (\n  `id` varchar(64) NOT NULL,\n  `purpose` varchar(16) NOT NULL,\n  `source` varchar(64) NOT NULL,\n  `model_service` varchar(64) NOT NULL,\n  `model` varchar(200) NOT NULL,\n  `input_tokens` bigint NOT NULL DEFAULT '0',\n  `output_tokens` bigint NOT NULL DEFAULT '0',\n  `units` int NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  `cache_read_tokens` bigint NOT NULL DEFAULT '0',\n  `cache_write_tokens` bigint NOT NULL DEFAULT '0',\n  `reasoning_tokens` bigint NOT NULL DEFAULT '0',\n  `day` varchar(10) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_model_usage_created_at` (`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_registration_tokens",
+    "table": "",
+    "sql": "CREATE TABLE `ag_registration_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `trust` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `enabled_tools` json DEFAULT NULL,\n  `slots` int DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `used_at` datetime(3) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `tool_slots` json DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_registration_tokens_token_hash` (`token_hash`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_requests",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_requests` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `responsible_user_id` varchar(64) NOT NULL,\n  `requested_by_user_id` varchar(64) NOT NULL,\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `priority` int NOT NULL DEFAULT '0',\n  `requires` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `fire_at` datetime(3) DEFAULT NULL,\n  `max_attempts` int DEFAULT NULL,\n  `input_type` varchar(32) NOT NULL,\n  `input_actor_kind` varchar(16) NOT NULL,\n  `input_actor_id` varchar(64) NOT NULL,\n  `input_actor_name` varchar(200) NOT NULL,\n  `input_text` text NOT NULL,\n  `input_payload` json DEFAULT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'pending',\n  `settled_by_id` varchar(64) DEFAULT NULL,\n  `settled_at` datetime(3) DEFAULT NULL,\n  `note` text,\n  `expires_at` datetime(3) NOT NULL,\n  `run_id` varchar(64) DEFAULT NULL,\n  `superseded_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `fresh_session` tinyint(1) NOT NULL DEFAULT '0',\n  `purpose` varchar(32) DEFAULT NULL,\n  `comment_run_id` varchar(64) DEFAULT NULL,\n  `comment_root_run_id` varchar(64) DEFAULT NULL,\n  `comment_owner_key` varchar(128) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ag_run_requests_responsible_idx` (`responsible_user_id`,`status`),\n  KEY `ag_run_requests_requested_by_idx` (`requested_by_user_id`,`status`),\n  KEY `ag_run_requests_subject_idx` (`subject_kind`,`subject_id`,`status`),\n  KEY `ag_run_requests_expiry_idx` (`status`,`expires_at`),\n  KEY `agRequestsCommentChain` (`comment_root_run_id`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_runner_variables",
+    "table": "",
+    "sql": "CREATE TABLE `ag_runner_variables` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `name` varchar(128) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_runner_variables_scope_scope_id_name` (`scope`,`scope_id`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_runners",
+    "table": "",
+    "sql": "CREATE TABLE `ag_runners` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `hostname` varchar(255) NOT NULL,\n  `os` varchar(64) NOT NULL,\n  `arch` varchar(64) NOT NULL,\n  `version` varchar(64) NOT NULL,\n  `protocol_version` int NOT NULL,\n  `features` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `tools` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `enabled_tools` json DEFAULT NULL,\n  `trust` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'online',\n  `slots` int NOT NULL DEFAULT '1',\n  `accept_jobs` tinyint(1) NOT NULL DEFAULT '0',\n  `policy` json DEFAULT NULL,\n  `last_seen_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `product` varchar(64) DEFAULT NULL,\n  `tool_slots` json DEFAULT NULL,\n  `load` json DEFAULT NULL,\n  `workspace_usage` json DEFAULT NULL,\n  `variables` json DEFAULT NULL,\n  `quota_usage` json DEFAULT NULL,\n  `quota_revision` int NOT NULL DEFAULT '0',\n  `unavailable_models` json DEFAULT NULL,\n  `quota_limits` json DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_runners_status_last_seen_at` (`status`,`last_seen_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_runs",
+    "table": "",
+    "sql": "CREATE TABLE `ag_runs` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `agent_type` varchar(255) NOT NULL DEFAULT 'runner',\n  `tool` varchar(16) DEFAULT NULL,\n  `model_service` varchar(100) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `effort` varchar(32) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'queued',\n  `priority` int NOT NULL DEFAULT '0',\n  `attempt` int NOT NULL DEFAULT '1',\n  `max_attempts` int NOT NULL DEFAULT '3',\n  `retry_of_run_id` varchar(64) DEFAULT NULL,\n  `parent_run_id` varchar(64) DEFAULT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `requires` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `accepts_input` tinyint(1) NOT NULL DEFAULT '0',\n  `available_at` datetime(3) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `dispatched_at` datetime(3) DEFAULT NULL,\n  `started_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `last_activity_at` datetime(3) DEFAULT NULL,\n  `cancel_requested_at` datetime(3) DEFAULT NULL,\n  `cancelled_by_id` varchar(64) DEFAULT NULL,\n  `failure_reason` varchar(32) DEFAULT NULL,\n  `failure_detail` text,\n  `summary` text,\n  `session_id` varchar(200) DEFAULT NULL,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `directory_key` varchar(1100) DEFAULT NULL,\n  `claim_failures` int NOT NULL DEFAULT '0',\n  `payload_fingerprint` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `team_only_variables` json DEFAULT NULL,\n  `requested_by_user_id` varchar(64) DEFAULT NULL,\n  `confirmed_by_user_id` varchar(64) DEFAULT NULL,\n  `execution_history` json DEFAULT NULL,\n  `git_credential_urls` json DEFAULT NULL,\n  `fresh_session` tinyint(1) NOT NULL DEFAULT '0',\n  `queue_entered_at` datetime(3) DEFAULT NULL,\n  `comment_root_run_id` varchar(64) DEFAULT NULL,\n  `comment_execution` varchar(16) DEFAULT NULL,\n  `comment_owner_key` varchar(128) DEFAULT NULL,\n  `revision` int NOT NULL DEFAULT '1',\n  `runner_pin_id` varchar(255) DEFAULT NULL,\n  `failure_params` json DEFAULT NULL,\n  `runner_preference` varchar(16) DEFAULT NULL,\n  `duration_ms` bigint DEFAULT NULL,\n  `context_used` double DEFAULT NULL,\n  `context_size` double DEFAULT NULL,\n  `context_updated_at` datetime(3) DEFAULT NULL,\n  `context_seq` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_runs_status_priority_created_at` (`status`,`priority`,`created_at`),\n  KEY `idx_ag_runs_agent_id_subject_kind_subject_id_thread_scope` (`agent_id`,`subject_kind`,`subject_id`,`thread_scope`),\n  KEY `idx_ag_runs_subject_kind_subject_id` (`subject_kind`,`subject_id`),\n  KEY `idx_ag_runs_runner_id_status` (`runner_id`,`status`),\n  KEY `idx_ag_runs_parent_run_id` (`parent_run_id`),\n  KEY `idx_ag_runs_agent_id` (`agent_id`),\n  KEY `ag_runs_retry_of` (`retry_of_run_id`),\n  KEY `agRunsCommentChain` (`comment_root_run_id`,`status`),\n  KEY `ag_runs_runner_started_id` (`runner_id`,`started_at`,`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_secret_audits",
+    "table": "",
+    "sql": "CREATE TABLE `ag_secret_audits` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `action` varchar(16) NOT NULL,\n  `names` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `user_id` varchar(64) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `run_id` varchar(64) DEFAULT NULL,\n  `job_id` varchar(64) DEFAULT NULL,\n  `at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_secret_audits_scope_scope_id_at` (`scope`,`scope_id`,`at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_secrets",
+    "table": "",
+    "sql": "CREATE TABLE `ag_secrets` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `name` varchar(128) NOT NULL,\n  `value_encrypted` text NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `team_runners_only` tinyint(1) NOT NULL DEFAULT '0',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_secrets_scope_scope_id_name` (`scope`,`scope_id`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_sessions",
+    "table": "",
+    "sql": "CREATE TABLE `ag_sessions` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `session_id` varchar(200) NOT NULL,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `branch` varchar(255) DEFAULT NULL,\n  `fingerprint` varchar(64) DEFAULT NULL,\n  `poisoned` tinyint(1) NOT NULL DEFAULT '0',\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_sessions_agent_id_runner_id_subject_kind_subject__3pij8t` (`agent_id`,`runner_id`,`subject_kind`,`subject_id`,`thread_scope`),\n  KEY `ag_sessions_subject_idx` (`subject_kind`,`subject_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_settings",
+    "table": "",
+    "sql": "CREATE TABLE `ag_settings` (\n  `key` varchar(64) NOT NULL,\n  `value` json NOT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_shipped_skills",
+    "table": "",
+    "sql": "CREATE TABLE `ag_shipped_skills` (\n  `id` varchar(64) NOT NULL,\n  `app_id` varchar(64) NOT NULL,\n  `app_name` varchar(200) NOT NULL,\n  `name` varchar(64) NOT NULL,\n  `skill_id` varchar(64) DEFAULT NULL,\n  `applied_hash` varchar(64) DEFAULT NULL,\n  `applied_version` varchar(64) DEFAULT NULL,\n  `latest_version` varchar(64) NOT NULL,\n  `latest_hash` varchar(64) DEFAULT NULL,\n  `latest_content` text,\n  `latest_manifest` json DEFAULT NULL,\n  `dismissed_hash` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_shipped_skills_app_id_name` (`app_id`,`name`),\n  UNIQUE KEY `idx_ag_shipped_skills_skill_id` (`skill_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_skill_blobs",
+    "table": "",
+    "sql": "CREATE TABLE `ag_skill_blobs` (\n  `hash` varchar(64) NOT NULL,\n  `size` int NOT NULL,\n  `text` tinyint(1) NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  `last_used_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`hash`),\n  KEY `idx_ag_skill_blobs_last_used_at` (`last_used_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_skills",
+    "table": "",
+    "sql": "CREATE TABLE `ag_skills` (\n  `id` varchar(64) NOT NULL,\n  `slug` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text NOT NULL,\n  `current_version` int NOT NULL DEFAULT '1',\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skills_slug` (`slug`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_tool_subscriptions",
+    "table": "",
+    "sql": "CREATE TABLE `ag_tool_subscriptions` (\n  `tool` varchar(16) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`tool`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_vector_entries",
+    "table": "",
+    "sql": "CREATE TABLE `ag_vector_entries` (\n  `id` varchar(64) NOT NULL,\n  `index_name` varchar(64) NOT NULL,\n  `item_id` varchar(200) NOT NULL,\n  `hash` varchar(64) NOT NULL,\n  `text` text,\n  `variant` varchar(32) DEFAULT NULL,\n  `metadata` json NOT NULL DEFAULT (_utf8mb4'{}'),\n  `state` varchar(16) NOT NULL,\n  `attempts` int NOT NULL DEFAULT '0',\n  `next_at` bigint NOT NULL DEFAULT '0',\n  `error` text,\n  `lease_until` bigint DEFAULT NULL,\n  `leased_by` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_vector_entries_index_name_item_id` (`index_name`,`item_id`),\n  KEY `idx_ag_vector_entries_state_next_at` (`state`,`next_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_vector_indexes",
+    "table": "",
+    "sql": "CREATE TABLE `ag_vector_indexes` (\n  `name` varchar(64) NOT NULL,\n  `collection` varchar(40) NOT NULL,\n  `store_type` varchar(32) NOT NULL,\n  `store_target` varchar(255) NOT NULL,\n  `model_service` varchar(64) NOT NULL,\n  `model` varchar(200) NOT NULL,\n  `dimension` int NOT NULL,\n  `metric` varchar(8) NOT NULL,\n  `status` varchar(16) NOT NULL,\n  `enumerated_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `ready_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`name`),\n  KEY `idx_ag_vector_indexes_collection_status` (`collection`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_workspace_resets",
+    "table": "",
+    "sql": "CREATE TABLE `ag_workspace_resets` (\n  `id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `requested_by_id` varchar(64) DEFAULT NULL,\n  `requested_at` datetime(3) NOT NULL,\n  `consumed_by_run_id` varchar(64) DEFAULT NULL,\n  `consumed_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_workspace_resets_subject_kind_subject_id_consumed_at` (`subject_kind`,`subject_id`,`consumed_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "api_key_events",
+    "table": "",
+    "sql": "CREATE TABLE `api_key_events` (\n  `id` varchar(64) NOT NULL,\n  `identity_id` varchar(64) NOT NULL,\n  `action` varchar(32) NOT NULL,\n  `actor_id` varchar(64) DEFAULT NULL,\n  `details` json DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_api_key_events_identity_created` (`identity_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "api_key_manager_notices",
+    "table": "",
+    "sql": "CREATE TABLE `api_key_manager_notices` (\n  `id` varchar(64) NOT NULL,\n  `identity_id` varchar(64) NOT NULL,\n  `managed_by` json NOT NULL,\n  `actor_id` varchar(64) DEFAULT NULL,\n  `how` varchar(16) NOT NULL,\n  `attempts` int NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_api_key_manager_notices_identity_created` (`identity_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "api_key_prefix_exemptions",
+    "table": "",
+    "sql": "CREATE TABLE `api_key_prefix_exemptions` (\n  `permission_set_key` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`permission_set_key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "api_key_rules",
+    "table": "",
+    "sql": "CREATE TABLE `api_key_rules` (\n  `id` varchar(32) NOT NULL,\n  `allow_same_as_me` tinyint(1) DEFAULT NULL,\n  `personal_max_days` int DEFAULT NULL,\n  `personal_default_days` int DEFAULT NULL,\n  `idle_disable_days` int DEFAULT NULL,\n  `idle_since` datetime(3) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "api_key_system_keys",
+    "table": "",
+    "sql": "CREATE TABLE `api_key_system_keys` (\n  `identity_id` varchar(64) NOT NULL,\n  `key_id` varchar(64) NOT NULL,\n  `owner_id` varchar(64) DEFAULT NULL,\n  `managed_by` json DEFAULT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `reminded_at` datetime(3) DEFAULT NULL,\n  `import_request` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`identity_id`),\n  KEY `idx_api_key_system_keys_key` (`key_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "apikey",
+    "table": "",
+    "sql": "CREATE TABLE `apikey` (\n  `id` varchar(64) NOT NULL,\n  `config_id` varchar(128) NOT NULL DEFAULT 'default',\n  `name` varchar(255) DEFAULT NULL,\n  `prefix` varchar(64) DEFAULT NULL,\n  `start` varchar(64) DEFAULT NULL,\n  `key` varchar(255) NOT NULL,\n  `reference_id` varchar(64) NOT NULL,\n  `refill_interval` int DEFAULT NULL,\n  `refill_amount` int DEFAULT NULL,\n  `last_refill_at` datetime(3) DEFAULT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `rate_limit_enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `rate_limit_time_window` int DEFAULT NULL,\n  `rate_limit_max` int DEFAULT NULL,\n  `request_count` int NOT NULL DEFAULT '0',\n  `remaining` int DEFAULT NULL,\n  `last_request` datetime(3) DEFAULT NULL,\n  `expires_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `permissions` text,\n  `metadata` text,\n  PRIMARY KEY (`id`),\n  KEY `idx_apikey_key` (`key`),\n  KEY `idx_apikey_reference` (`reference_id`),\n  KEY `idx_apikey_config` (`config_id`),\n  KEY `idx_apikey_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_default_access_rules",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_default_access_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` json NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_default_access_rules_key` (`key`),\n  UNIQUE KEY `uq_authorization_default_access_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_permission_set_assignments",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_permission_set_assignments` (\n  `id` varchar(255) NOT NULL,\n  `subject_type` varchar(64) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `permission_set_key` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_permission_set_assignments_subject_set` (`subject_type`,`subject_id`,`permission_set_key`),\n  KEY `idx_authorization_permission_set_assignments_subject` (`subject_type`,`subject_id`),\n  KEY `idx_authorization_permission_set_assignments_set` (`permission_set_key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_permission_sets",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_permission_sets` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `grants` json NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `revision` varchar(64) NOT NULL DEFAULT 'initial',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_permission_sets_key` (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_plugin_grant_journal",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_plugin_grant_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` json NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_restriction_rule_assignments",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_restriction_rule_assignments` (\n  `id` varchar(64) NOT NULL,\n  `restriction_rule_id` varchar(64) NOT NULL,\n  `subject_type` varchar(255) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authz_restrict_assignments_subject` (`restriction_rule_id`,`subject_type`,`subject_id`),\n  KEY `idx_authz_restrict_assignments_rule` (`restriction_rule_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_restriction_rules",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_restriction_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` json NOT NULL,\n  `reason` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_restriction_rules_key` (`key`),\n  KEY `idx_authorization_restriction_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_role_grant_journal",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_role_grant_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` json NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_rule_journal",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_rule_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` json NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_sharing_rule_assignments",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_sharing_rule_assignments` (\n  `id` varchar(64) NOT NULL,\n  `sharing_rule_id` varchar(64) NOT NULL,\n  `subject_type` varchar(255) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authz_sharing_assignments_subject` (`sharing_rule_id`,`subject_type`,`subject_id`),\n  KEY `idx_authz_sharing_assignments_rule` (`sharing_rule_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "authorization_sharing_rules",
+    "table": "",
+    "sql": "CREATE TABLE `authorization_sharing_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` json NOT NULL,\n  `reason` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_sharing_rules_key` (`key`),\n  KEY `idx_authorization_sharing_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "config_entries",
+    "table": "",
+    "sql": "CREATE TABLE `config_entries` (\n  `path` varchar(300) NOT NULL,\n  `value` json DEFAULT NULL,\n  `sealed_value` text,\n  `updated_at` datetime(3) NOT NULL,\n  `updated_by` varchar(300) DEFAULT NULL,\n  PRIMARY KEY (`path`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "config_meta",
+    "table": "",
+    "sql": "CREATE TABLE `config_meta` (\n  `id` varchar(20) NOT NULL,\n  `revision` int NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "config_nodes",
+    "table": "",
+    "sql": "CREATE TABLE `config_nodes` (\n  `node_id` varchar(100) NOT NULL,\n  `store_revision` varchar(40) NOT NULL,\n  `deployment_revision` varchar(40) NOT NULL,\n  `env_revision` varchar(40) NOT NULL,\n  `pending_restart` json DEFAULT NULL,\n  `pending_restart_all` json DEFAULT NULL,\n  `shadowed` json DEFAULT NULL,\n  `errors` json DEFAULT NULL,\n  `started_at` datetime(3) NOT NULL,\n  `reconciled_at` datetime(3) NOT NULL,\n  `heartbeat_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`node_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "department_assignments",
+    "table": "",
+    "sql": "CREATE TABLE `department_assignments` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `department_id` varchar(64) NOT NULL,\n  `job_title_id` varchar(64) DEFAULT NULL,\n  `is_primary` tinyint(1) NOT NULL DEFAULT '0',\n  `is_leader` tinyint(1) NOT NULL DEFAULT '0',\n  `started_at` datetime(3) NOT NULL,\n  `ended_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_department_assignments_userId` (`user_id`,`ended_at`),\n  KEY `idx_department_assignments_departmentId` (`department_id`,`ended_at`),\n  KEY `idx_department_assignments_isLeader` (`is_leader`,`ended_at`),\n  KEY `idx_department_assignments_job_title` (`job_title_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "department_job_titles",
+    "table": "",
+    "sql": "CREATE TABLE `department_job_titles` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(50) NOT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_department_job_titles_name` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "department_scope_entries",
+    "table": "",
+    "sql": "CREATE TABLE `department_scope_entries` (\n  `id` varchar(64) NOT NULL,\n  `ancestor_id` varchar(64) NOT NULL,\n  `department_id` varchar(64) NOT NULL,\n  `mode` varchar(8) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_department_scope_entries_pair` (`ancestor_id`,`department_id`),\n  KEY `idx_department_scope_entries_lookup` (`ancestor_id`,`mode`,`department_id`),\n  KEY `idx_department_scope_entries_department` (`department_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "departments",
+    "table": "",
+    "sql": "CREATE TABLE `departments` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `parent_id` varchar(64) DEFAULT NULL,\n  `sort` int NOT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `deleted_by_id` varchar(64) DEFAULT NULL,\n  `records_disposition` varchar(16) DEFAULT NULL,\n  `records_transferred_to_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_departments_parent` (`parent_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "device_code",
+    "table": "",
+    "sql": "CREATE TABLE `device_code` (\n  `id` varchar(64) NOT NULL,\n  `device_code` varchar(191) NOT NULL,\n  `user_code` varchar(191) NOT NULL,\n  `user_id` varchar(64) DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `status` varchar(32) NOT NULL,\n  `last_polled_at` datetime(3) DEFAULT NULL,\n  `polling_interval` int DEFAULT NULL,\n  `client_id` varchar(255) DEFAULT NULL,\n  `scope` text,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_device_code_device_code` (`device_code`),\n  UNIQUE KEY `uq_device_code_user_code` (`user_code`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "message_broker_inbox",
+    "table": "",
+    "sql": "CREATE TABLE `message_broker_inbox` (\n  `subscription` varchar(255) NOT NULL,\n  `message_id` varchar(255) NOT NULL,\n  `processed_at` bigint NOT NULL,\n  PRIMARY KEY (`subscription`,`message_id`),\n  KEY `idx_message_broker_inbox_processed` (`processed_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "message_broker_outbox",
+    "table": "",
+    "sql": "CREATE TABLE `message_broker_outbox` (\n  `id` bigint NOT NULL,\n  `publisher` varchar(255) NOT NULL,\n  `message_id` varchar(255) NOT NULL,\n  `body` blob NOT NULL,\n  `content_type` varchar(255) DEFAULT NULL,\n  `headers` json NOT NULL,\n  `key` varchar(255) DEFAULT NULL,\n  `correlation_id` varchar(255) DEFAULT NULL,\n  `reply_to` varchar(255) DEFAULT NULL,\n  `type` varchar(255) DEFAULT NULL,\n  `timestamp` bigint NOT NULL,\n  `attempts` int NOT NULL DEFAULT '0',\n  `next_attempt_at` bigint NOT NULL,\n  `last_error` text,\n  `sent_at` bigint DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_message_broker_outbox_pending` (`sent_at`,`next_attempt_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "mutation_receipts",
+    "table": "",
+    "sql": "CREATE TABLE `mutation_receipts` (\n  `id` varchar(64) NOT NULL,\n  `digest` varchar(64) NOT NULL,\n  `result` json DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ix_mutation_receipts_expiry` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_deliveries",
+    "table": "",
+    "sql": "CREATE TABLE `notification_deliveries` (\n  `id` varchar(36) NOT NULL,\n  `notification_id` varchar(36) NOT NULL,\n  `recipient_snapshot` json NOT NULL,\n  `message_snapshot` json NOT NULL,\n  `provider_type` varchar(100) NOT NULL,\n  `attempt_count` int NOT NULL DEFAULT '0',\n  `status` varchar(32) NOT NULL,\n  `next_run_at` datetime(3) DEFAULT NULL,\n  `lease_token` varchar(100) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `last_error` json DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `retry_resolution` json DEFAULT NULL,\n  `provider_idempotency` json DEFAULT NULL,\n  `channel_name` varchar(100) NOT NULL,\n  `channel_type` varchar(100) NOT NULL,\n  `recipient_key` varchar(191) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `notification_deliveries_notification_idx` (`notification_id`),\n  KEY `notification_deliveries_ready_idx` (`status`,`next_run_at`,`created_at`),\n  KEY `notification_deliveries_created_idx` (`created_at`,`id`),\n  KEY `notification_deliveries_recipient_idx` (`recipient_key`),\n  KEY `notification_deliveries_channel_created_idx` (`channel_name`,`created_at`),\n  KEY `notification_deliveries_lease_idx` (`status`,`lease_expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_delivery_attempts",
+    "table": "",
+    "sql": "CREATE TABLE `notification_delivery_attempts` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `sequence` int NOT NULL,\n  `provider_type` varchar(100) NOT NULL,\n  `status` varchar(32) NOT NULL,\n  `started_at` datetime(3) NOT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `provider_message_id` varchar(191) DEFAULT NULL,\n  `error_category` varchar(64) DEFAULT NULL,\n  `error_code` varchar(191) DEFAULT NULL,\n  `error_message` text,\n  `retry_resolution` json DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_attempt_sequence_unique` (`delivery_id`,`sequence`),\n  KEY `notification_attempts_delivery_idx` (`delivery_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_delivery_retry_audits",
+    "table": "",
+    "sql": "CREATE TABLE `notification_delivery_retry_audits` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `resolution` json NOT NULL,\n  `provider_idempotency` json DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `notification_retry_audits_delivery_idx` (`delivery_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_dispatches",
+    "table": "",
+    "sql": "CREATE TABLE `notification_dispatches` (\n  `id` varchar(36) NOT NULL,\n  `source_type` varchar(100) NOT NULL,\n  `source_reference_id` varchar(191) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `idempotency_key` varchar(191) DEFAULT NULL,\n  `request_fingerprint` varchar(80) DEFAULT NULL,\n  `kind` varchar(200) DEFAULT NULL,\n  `skipped` json DEFAULT NULL,\n  `source_label` varchar(191) DEFAULT NULL,\n  `source_path` text,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_dispatch_idempotency_unique` (`idempotency_key`),\n  KEY `notification_dispatches_created_idx` (`created_at`,`id`),\n  KEY `notification_dispatches_kind_created_idx` (`kind`,`created_at`),\n  KEY `notification_dispatches_source_reference_idx` (`source_reference_id`),\n  KEY `notification_dispatches_source_label_idx` (`source_label`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_in_app_items",
+    "table": "",
+    "sql": "CREATE TABLE `notification_in_app_items` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `notification_id` varchar(36) NOT NULL,\n  `user_id` varchar(191) NOT NULL,\n  `title` varchar(500) DEFAULT NULL,\n  `body` text NOT NULL,\n  `action_url` text,\n  `read_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `target` json DEFAULT NULL,\n  `kind` varchar(200) DEFAULT NULL,\n  `category` varchar(100) DEFAULT NULL,\n  `source_type` varchar(100) DEFAULT NULL,\n  `source_id` varchar(191) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_in_app_delivery_unique` (`delivery_id`),\n  KEY `notification_in_app_user_idx` (`user_id`,`read_at`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "notification_preferences",
+    "table": "",
+    "sql": "CREATE TABLE `notification_preferences` (\n  `id` varchar(36) NOT NULL,\n  `user_id` varchar(191) NOT NULL,\n  `kind` varchar(200) NOT NULL,\n  `channel_type` varchar(64) NOT NULL,\n  `enabled` tinyint(1) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_preferences_user_kind_channel_unique` (`user_id`,`kind`,`channel_type`),\n  KEY `notification_preferences_kind_user_idx` (`kind`,`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "schedule_definitions",
+    "table": "",
+    "sql": "CREATE TABLE `schedule_definitions` (\n  `id` varchar(255) NOT NULL,\n  `app_name` varchar(255) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `source_type` varchar(255) NOT NULL,\n  `title` varchar(255) NOT NULL,\n  `description` text,\n  `definition_hash` varchar(255) NOT NULL,\n  `cron` varchar(255) NOT NULL,\n  `timezone` varchar(255) NOT NULL,\n  `from_date` datetime(3) DEFAULT NULL,\n  `to_date` datetime(3) DEFAULT NULL,\n  `run_limit` int DEFAULT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `target_type` varchar(255) NOT NULL,\n  `target_config` json NOT NULL,\n  `lifecycle_state` varchar(255) NOT NULL DEFAULT 'active',\n  `inactive_reason` varchar(255) DEFAULT NULL,\n  `deactivated_at` datetime(3) DEFAULT NULL,\n  `sync_status` varchar(255) NOT NULL DEFAULT 'synced',\n  `sync_error` text,\n  `last_seen_manifest` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `next_run_at` datetime(3) DEFAULT NULL,\n  `last_run_at` datetime(3) DEFAULT NULL,\n  `run_count` int NOT NULL DEFAULT '0',\n  `applied_limit` int DEFAULT NULL,\n  `last_occurrence_id` varchar(255) DEFAULT NULL,\n  `scope` varchar(255) DEFAULT NULL,\n  `job_name` varchar(255) DEFAULT NULL,\n  `backend_name` varchar(255) DEFAULT NULL,\n  `visibility` varchar(255) NOT NULL DEFAULT 'business',\n  `title_i18n` text,\n  `description_i18n` text,\n  `every_ms` int DEFAULT NULL,\n  `overlap` varchar(255) NOT NULL DEFAULT 'skip',\n  `pausable` tinyint(1) NOT NULL DEFAULT '0',\n  `manual_trigger` tinyint(1) NOT NULL DEFAULT '0',\n  `active_lease_token` varchar(255) DEFAULT NULL,\n  `active_occurrence_id` varchar(255) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `scheduled_count` int NOT NULL DEFAULT '0',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_schedule_definitions_app_name_key` (`app_name`,`key`),\n  UNIQUE KEY `schedule_definitions_scope_job_unique` (`app_name`,`scope`,`job_name`),\n  KEY `schedule_definitions_lifecycle_visibility_idx` (`app_name`,`lifecycle_state`,`visibility`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "schedule_occurrences",
+    "table": "",
+    "sql": "CREATE TABLE `schedule_occurrences` (\n  `id` varchar(255) NOT NULL,\n  `schedule_id` varchar(255) NOT NULL,\n  `definition_hash` varchar(255) NOT NULL,\n  `status` varchar(255) NOT NULL,\n  `reason` varchar(255) DEFAULT NULL,\n  `target_type` varchar(255) NOT NULL,\n  `target_receipt` json DEFAULT NULL,\n  `target_reference_type` varchar(255) DEFAULT NULL,\n  `target_reference_id` varchar(255) DEFAULT NULL,\n  `result_summary` json DEFAULT NULL,\n  `execution_count` int NOT NULL DEFAULT '1',\n  `started_at` datetime(3) NOT NULL,\n  `last_started_at` datetime(3) NOT NULL,\n  `accepted_at` datetime(3) DEFAULT NULL,\n  `last_observed_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `scheduled_at` datetime(3) DEFAULT NULL,\n  `trigger_type` varchar(255) NOT NULL DEFAULT 'scheduled',\n  `duration_ms` int DEFAULT NULL,\n  `triggered_by_user_id` varchar(255) DEFAULT NULL,\n  `lease_token` varchar(255) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `attempt` int DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_schedule_occurrences_schedule_id` (`schedule_id`),\n  KEY `schedule_occurrences_scheduled_idx` (`scheduled_at`,`id`),\n  KEY `schedule_occurrences_schedule_scheduled_idx` (`schedule_id`,`scheduled_at`),\n  KEY `schedule_occurrences_status_idx` (`status`),\n  KEY `schedule_occurrences_schedule_status_idx` (`schedule_id`,`status`),\n  KEY `schedule_occurrences_schedule_keyset_idx` (`schedule_id`,`scheduled_at`,`id`),\n  KEY `schedule_occurrences_status_keyset_idx` (`status`,`scheduled_at`,`id`),\n  CONSTRAINT `fk_schedule_occurrences_schedule_id_schedule_definitions` FOREIGN KEY (`schedule_id`) REFERENCES `schedule_definitions` (`id`) ON DELETE RESTRICT\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "schedule_sync_locks",
+    "table": "",
+    "sql": "CREATE TABLE `schedule_sync_locks` (\n  `app_name` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`app_name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "session",
+    "table": "",
+    "sql": "CREATE TABLE `session` (\n  `id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `token` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `ip_address` varchar(128) DEFAULT NULL,\n  `user_agent` text,\n  `user_id` varchar(64) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_session_token` (`token`),\n  KEY `idx_session_user` (`user_id`),\n  KEY `idx_session_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "user",
+    "table": "",
+    "sql": "CREATE TABLE `user` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `username` varchar(255) DEFAULT NULL,\n  `email` varchar(320) NOT NULL,\n  `email_verified` tinyint(1) NOT NULL DEFAULT '0',\n  `image` text,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `disabled_at` datetime(3) DEFAULT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `deleted_by` varchar(64) DEFAULT NULL,\n  `kind` varchar(16) NOT NULL DEFAULT 'person',\n  `description` text,\n  `department_id` varchar(128) DEFAULT NULL,\n  `is_protected` tinyint(1) NOT NULL DEFAULT '0',\n  `level` varchar(64) NOT NULL DEFAULT 'member',\n  `last_disabled_at` datetime(3) DEFAULT NULL,\n  `two_factor_enabled` tinyint(1) DEFAULT '0',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_user_email` (`email`),\n  UNIQUE KEY `uq_user_username` (`username`),\n  KEY `user_department_idx` (`department_id`),\n  KEY `user_protected_idx` (`is_protected`),\n  KEY `user_level_idx` (`level`),\n  KEY `usr_live_created` (`kind`,`deleted_at`,`created_at`),\n  KEY `usr_live_name` (`kind`,`deleted_at`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "user_authorization_journal",
+    "table": "",
+    "sql": "CREATE TABLE `user_authorization_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` json NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "user_invitations",
+    "table": "",
+    "sql": "CREATE TABLE `user_invitations` (\n  `id` varchar(64) NOT NULL,\n  `email` varchar(255) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `role_scopes` json NOT NULL,\n  `data` json NOT NULL,\n  `summary` json NOT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'pending',\n  `invited_by_id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `sent_at` datetime(3) DEFAULT NULL,\n  `send_error` varchar(1000) DEFAULT NULL,\n  `accepted_user_id` varchar(64) DEFAULT NULL,\n  `accepted_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `locale` varchar(35) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_user_invitations_token_hash` (`token_hash`),\n  KEY `idx_user_invitations_email_status` (`email`,`status`),\n  KEY `idx_user_invitations_invited_by_id` (`invited_by_id`),\n  KEY `user_inv_status_created_id` (`status`,`created_at`,`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "user_preferences",
+    "table": "",
+    "sql": "CREATE TABLE `user_preferences` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `key` varchar(100) NOT NULL,\n  `value` text NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_user_preferences_user_id_key` (`user_id`,`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "verification",
+    "table": "",
+    "sql": "CREATE TABLE `verification` (\n  `id` varchar(64) NOT NULL,\n  `identifier` varchar(320) NOT NULL,\n  `value` text NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_verification_identifier` (`identifier`),\n  KEY `idx_verification_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "web_push_subscriptions",
+    "table": "",
+    "sql": "CREATE TABLE `web_push_subscriptions` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `endpoint_hash` varchar(64) NOT NULL,\n  `subscription_sealed` text NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `locale` varchar(100) NOT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT '1',\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_web_push_subscriptions_endpoint_hash` (`endpoint_hash`),\n  KEY `idx_web_push_subscriptions_user_id` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_agent_changes",
+    "table": "",
+    "sql": "CREATE TABLE `ag_agent_changes` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `revision` int NOT NULL,\n  `action` varchar(32) NOT NULL,\n  `actor_user_id` varchar(64) DEFAULT NULL,\n  `changes` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_agent_changes_agent_id_created_at` (`agent_id`,`created_at`),\n  KEY `idx_ag_agent_changes_agent_id` (`agent_id`),\n  CONSTRAINT `fk_ag_agent_changes_agent_id_ag_agents` FOREIGN KEY (`agent_id`) REFERENCES `ag_agents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_agent_users",
+    "table": "",
+    "sql": "CREATE TABLE `ag_agent_users` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_agent_users_agent_id_user_id` (`agent_id`,`user_id`),\n  KEY `idx_ag_agent_users_agent_id` (`agent_id`),\n  CONSTRAINT `fk_ag_agent_users_agent_id_ag_agents` FOREIGN KEY (`agent_id`) REFERENCES `ag_agents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_job_events",
+    "table": "",
+    "sql": "CREATE TABLE `ag_job_events` (\n  `id` varchar(64) NOT NULL,\n  `job_id` varchar(64) NOT NULL,\n  `seq` int NOT NULL,\n  `at` datetime(3) NOT NULL,\n  `type` varchar(16) NOT NULL,\n  `stream` varchar(16) DEFAULT NULL,\n  `phase` varchar(64) DEFAULT NULL,\n  `content` text,\n  `meta` json DEFAULT NULL,\n  `truncated` tinyint(1) NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_job_events_job_id_seq` (`job_id`,`seq`),\n  KEY `idx_ag_job_events_job_id` (`job_id`),\n  CONSTRAINT `fk_ag_job_events_job_id_ag_jobs` FOREIGN KEY (`job_id`) REFERENCES `ag_jobs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_briefs",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_briefs` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `attempt` int NOT NULL,\n  `system` text NOT NULL,\n  `task` text NOT NULL,\n  `context` text NOT NULL,\n  `agent` text NOT NULL,\n  `turn` text NOT NULL,\n  `prompt` text NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_briefs_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_briefs_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_events",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_events` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `seq` int NOT NULL,\n  `at` datetime(3) NOT NULL,\n  `type` varchar(32) NOT NULL,\n  `tool` varchar(200) DEFAULT NULL,\n  `content` text,\n  `input` json DEFAULT NULL,\n  `output` text,\n  `meta` json DEFAULT NULL,\n  `truncated` tinyint(1) NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_events_run_id_seq` (`run_id`,`seq`),\n  KEY `idx_ag_run_events_run_id` (`run_id`),\n  KEY `ag_run_events_run_type_seq` (`run_id`,`type`,`seq`),\n  CONSTRAINT `fk_ag_run_events_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_inputs",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_inputs` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `type` varchar(32) NOT NULL,\n  `actor_kind` varchar(16) NOT NULL,\n  `actor_id` varchar(64) NOT NULL,\n  `actor_name` varchar(200) NOT NULL,\n  `text` text NOT NULL,\n  `payload` json DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `delivered_at` datetime(3) DEFAULT NULL,\n  `handled_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_inputs_run_id_created_at` (`run_id`,`created_at`),\n  KEY `idx_ag_run_inputs_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_inputs_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_repos",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_repos` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `url` varchar(500) NOT NULL,\n  `branch` varchar(255) NOT NULL,\n  `pushed` tinyint(1) NOT NULL DEFAULT '0',\n  `head_sha` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `failure_reason` varchar(64) DEFAULT NULL,\n  `failure_detail` text,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_repos_run_id_url` (`run_id`,`url`),\n  KEY `idx_ag_run_repos_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_repos_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_tokens",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `revoked_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_tokens_token_hash` (`token_hash`),\n  KEY `idx_ag_run_tokens_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_tokens_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_run_usage",
+    "table": "",
+    "sql": "CREATE TABLE `ag_run_usage` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `tool` varchar(16) NOT NULL,\n  `model_service` varchar(64) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `input_tokens` bigint NOT NULL DEFAULT '0',\n  `output_tokens` bigint NOT NULL DEFAULT '0',\n  `cache_read_tokens` bigint NOT NULL DEFAULT '0',\n  `cache_write_tokens` bigint NOT NULL DEFAULT '0',\n  `reasoning_tokens` bigint NOT NULL DEFAULT '0',\n  `created_at` datetime(3) NOT NULL,\n  `day` varchar(10) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_usage_run_id` (`run_id`),\n  KEY `ag_usage_created_run` (`created_at`,`run_id`),\n  CONSTRAINT `fk_ag_run_usage_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_runner_credentials",
+    "table": "",
+    "sql": "CREATE TABLE `ag_runner_credentials` (\n  `id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `key_hash` varchar(64) NOT NULL,\n  `key_prefix` varchar(16) NOT NULL,\n  `revoked_at` datetime(3) DEFAULT NULL,\n  `last_used_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_runner_credentials_key_hash` (`key_hash`),\n  KEY `idx_ag_runner_credentials_runner_id` (`runner_id`),\n  CONSTRAINT `fk_ag_runner_credentials_runner_id_ag_runners` FOREIGN KEY (`runner_id`) REFERENCES `ag_runners` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_skill_attachments",
+    "table": "",
+    "sql": "CREATE TABLE `ag_skill_attachments` (\n  `id` varchar(64) NOT NULL,\n  `skill_id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skill_attachments_scope_scope_id_skill_id` (`scope`,`scope_id`,`skill_id`),\n  KEY `idx_ag_skill_attachments_skill_id` (`skill_id`),\n  CONSTRAINT `fk_ag_skill_attachments_skill_id_ag_skills` FOREIGN KEY (`skill_id`) REFERENCES `ag_skills` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "ag_skill_versions",
+    "table": "",
+    "sql": "CREATE TABLE `ag_skill_versions` (\n  `id` varchar(64) NOT NULL,\n  `skill_id` varchar(64) NOT NULL,\n  `version` int NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text NOT NULL,\n  `content` text NOT NULL,\n  `manifest` json NOT NULL DEFAULT (_utf8mb4'[]'),\n  `note` varchar(500) DEFAULT NULL,\n  `content_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `app_name` varchar(200) DEFAULT NULL,\n  `app_version` varchar(64) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skill_versions_skill_id_version` (`skill_id`,`version`),\n  KEY `idx_ag_skill_versions_content_hash` (`content_hash`),\n  KEY `idx_ag_skill_versions_skill_id` (`skill_id`),\n  CONSTRAINT `fk_ag_skill_versions_skill_id_ag_skills` FOREIGN KEY (`skill_id`) REFERENCES `ag_skills` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "table",
+    "name": "two_factor",
+    "table": "",
+    "sql": "CREATE TABLE `two_factor` (\n  `id` varchar(64) NOT NULL,\n  `secret` varchar(255) NOT NULL,\n  `backup_codes` text NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `verified` tinyint(1) DEFAULT '1',\n  `failed_verification_count` int DEFAULT '0',\n  `locked_until` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_authentication_two_factor_secret` (`secret`),\n  KEY `idx_authentication_two_factor_user` (`user_id`),\n  CONSTRAINT `fk_authentication_two_factor_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci"
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_collection_metadata",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_collection_metadata_cache_8f1e6afc",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_migration_lock",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "__nocobase_migrations_name_unique",
+    "table": "__nocobase_migrations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_migrations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_seed_lock",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "__nocobase_seeds_name_unique",
+    "table": "__nocobase_seeds",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "__nocobase_seeds",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_account_user",
+    "table": "account",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "account",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_account_provider_account",
+    "table": "account",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_agent_changes_agent_id",
+    "table": "ag_agent_changes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_agent_changes_agent_id_created_at",
+    "table": "ag_agent_changes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_agent_changes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_agent_users_agent_id",
+    "table": "ag_agent_users",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_agent_users_agent_id_user_id",
+    "table": "ag_agent_users",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_agent_users",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_agents_source_status",
+    "table": "ag_agents",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_agents_archived_at",
+    "table": "ag_agents",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_agents",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_authorization_journal",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_chat_attachments_conversation_idx",
+    "table": "ag_chat_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_chat_attachments_uploader_idx",
+    "table": "ag_chat_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_chat_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_chat_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_conversation_links_kind_idx",
+    "table": "ag_conversation_links",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_conversation_links_target_uq",
+    "table": "ag_conversation_links",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_conversation_links",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_conversation_messages_conversation_id_seq",
+    "table": "ag_conversation_messages",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_conversation_messages_run_id_run_event_seq",
+    "table": "ag_conversation_messages",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_conversation_messages",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_conversation_share_user_uq",
+    "table": "ag_conversation_shares",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_conversation_shares",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_conversations_user_id_archived_at_last_message_at",
+    "table": "ag_conversations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_conversations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_discovery_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_download_tokens_token_hash",
+    "table": "ag_download_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_download_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_job_events_job_id",
+    "table": "ag_job_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_job_events_job_id_seq",
+    "table": "ag_job_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_job_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_jobs_kind_created_at",
+    "table": "ag_jobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_jobs_runner_id_status",
+    "table": "ag_jobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_jobs_status_priority_created_at",
+    "table": "ag_jobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_jobs_subject_kind_subject_id",
+    "table": "ag_jobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_jobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_model_prices_tool_model",
+    "table": "ag_model_prices",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_model_prices",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_model_services",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_model_usage_created_at",
+    "table": "ag_model_usage",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_model_usage",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_registration_tokens_token_hash",
+    "table": "ag_registration_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_registration_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_briefs_run_id",
+    "table": "ag_run_briefs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_briefs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_run_events_run_type_seq",
+    "table": "ag_run_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_events_run_id",
+    "table": "ag_run_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_events_run_id_seq",
+    "table": "ag_run_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_inputs_run_id",
+    "table": "ag_run_inputs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_inputs_run_id_created_at",
+    "table": "ag_run_inputs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_inputs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_repos_run_id",
+    "table": "ag_run_repos",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_repos_run_id_url",
+    "table": "ag_run_repos",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_repos",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_run_requests_expiry_idx",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_run_requests_requested_by_idx",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_run_requests_responsible_idx",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_run_requests_subject_idx",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "agRequestsCommentChain",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_requests",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_tokens_run_id",
+    "table": "ag_run_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_tokens_token_hash",
+    "table": "ag_run_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_tokens",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_usage_created_run",
+    "table": "ag_run_usage",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_run_usage_run_id",
+    "table": "ag_run_usage",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_run_usage",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runner_credentials_key_hash",
+    "table": "ag_runner_credentials",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runner_credentials_runner_id",
+    "table": "ag_runner_credentials",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_runner_credentials",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runner_variables_scope_scope_id_name",
+    "table": "ag_runner_variables",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_runner_variables",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runners_status_last_seen_at",
+    "table": "ag_runners",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_runners",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_runs_retry_of",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_runs_runner_started_id",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "agRunsCommentChain",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_agent_id",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_agent_id_subject_kind_subject_id_thread_scope",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_parent_run_id",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_runner_id_status",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_status_priority_created_at",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_runs_subject_kind_subject_id",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_runs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_secret_audits_scope_scope_id_at",
+    "table": "ag_secret_audits",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_secret_audits",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_secrets_scope_scope_id_name",
+    "table": "ag_secrets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_secrets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ag_sessions_subject_idx",
+    "table": "ag_sessions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_sessions_agent_id_runner_id_subject_kind_subject__3pij8t",
+    "table": "ag_sessions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_sessions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_settings",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_shipped_skills_app_id_name",
+    "table": "ag_shipped_skills",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_shipped_skills_skill_id",
+    "table": "ag_shipped_skills",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_shipped_skills",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_attachments_scope_scope_id_skill_id",
+    "table": "ag_skill_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_attachments_skill_id",
+    "table": "ag_skill_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_skill_attachments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_blobs_last_used_at",
+    "table": "ag_skill_blobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_skill_blobs",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_versions_content_hash",
+    "table": "ag_skill_versions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_versions_skill_id",
+    "table": "ag_skill_versions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skill_versions_skill_id_version",
+    "table": "ag_skill_versions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_skill_versions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_skills_slug",
+    "table": "ag_skills",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_skills",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_tool_subscriptions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_vector_entries_index_name_item_id",
+    "table": "ag_vector_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_vector_entries_state_next_at",
+    "table": "ag_vector_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_vector_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_vector_indexes_collection_status",
+    "table": "ag_vector_indexes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_vector_indexes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_ag_workspace_resets_subject_kind_subject_id_consumed_at",
+    "table": "ag_workspace_resets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "ag_workspace_resets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_api_key_events_identity_created",
+    "table": "api_key_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "api_key_events",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_api_key_manager_notices_identity_created",
+    "table": "api_key_manager_notices",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "api_key_manager_notices",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "api_key_prefix_exemptions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "api_key_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_api_key_system_keys_key",
+    "table": "api_key_system_keys",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "api_key_system_keys",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_apikey_config",
+    "table": "apikey",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_apikey_expires_at",
+    "table": "apikey",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_apikey_key",
+    "table": "apikey",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_apikey_reference",
+    "table": "apikey",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "apikey",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_default_access_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_default_access_rules_key",
+    "table": "authorization_default_access_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_default_access_rules_resource",
+    "table": "authorization_default_access_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authorization_permission_set_assignments_set",
+    "table": "authorization_permission_set_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authorization_permission_set_assignments_subject",
+    "table": "authorization_permission_set_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_permission_set_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_permission_set_assignments_subject_set",
+    "table": "authorization_permission_set_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_permission_sets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_permission_sets_key",
+    "table": "authorization_permission_sets",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_plugin_grant_journal",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authz_restrict_assignments_rule",
+    "table": "authorization_restriction_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_restriction_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authz_restrict_assignments_subject",
+    "table": "authorization_restriction_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authorization_restriction_rules_resource",
+    "table": "authorization_restriction_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_restriction_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_restriction_rules_key",
+    "table": "authorization_restriction_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_role_grant_journal",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_rule_journal",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authz_sharing_assignments_rule",
+    "table": "authorization_sharing_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_sharing_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authz_sharing_assignments_subject",
+    "table": "authorization_sharing_rule_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authorization_sharing_rules_resource",
+    "table": "authorization_sharing_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "authorization_sharing_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_authorization_sharing_rules_key",
+    "table": "authorization_sharing_rules",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "config_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "config_meta",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "config_nodes",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_assignments_departmentId",
+    "table": "department_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_assignments_isLeader",
+    "table": "department_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_assignments_job_title",
+    "table": "department_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_assignments_userId",
+    "table": "department_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "department_assignments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "department_job_titles",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_department_job_titles_name",
+    "table": "department_job_titles",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_scope_entries_department",
+    "table": "department_scope_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_department_scope_entries_lookup",
+    "table": "department_scope_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "department_scope_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_department_scope_entries_pair",
+    "table": "department_scope_entries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_departments_parent",
+    "table": "departments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "departments",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "device_code",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_device_code_device_code",
+    "table": "device_code",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_device_code_user_code",
+    "table": "device_code",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_message_broker_inbox_processed",
+    "table": "message_broker_inbox",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "message_broker_inbox",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_message_broker_outbox_pending",
+    "table": "message_broker_outbox",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "message_broker_outbox",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "ix_mutation_receipts_expiry",
+    "table": "mutation_receipts",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "mutation_receipts",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_channel_created_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_created_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_lease_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_notification_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_ready_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_deliveries_recipient_idx",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_deliveries",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_attempt_sequence_unique",
+    "table": "notification_delivery_attempts",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_attempts_delivery_idx",
+    "table": "notification_delivery_attempts",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_delivery_attempts",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_retry_audits_delivery_idx",
+    "table": "notification_delivery_retry_audits",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_delivery_retry_audits",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_dispatch_idempotency_unique",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_dispatches_created_idx",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_dispatches_kind_created_idx",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_dispatches_source_label_idx",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_dispatches_source_reference_idx",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_dispatches",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_in_app_delivery_unique",
+    "table": "notification_in_app_items",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_in_app_user_idx",
+    "table": "notification_in_app_items",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_in_app_items",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_preferences_kind_user_idx",
+    "table": "notification_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "notification_preferences_user_kind_channel_unique",
+    "table": "notification_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "notification_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_schedule_definitions_app_name_key",
+    "table": "schedule_definitions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "schedule_definitions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_definitions_lifecycle_visibility_idx",
+    "table": "schedule_definitions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_definitions_scope_job_unique",
+    "table": "schedule_definitions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_schedule_occurrences_schedule_id",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_schedule_keyset_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_schedule_scheduled_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_schedule_status_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_scheduled_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_status_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "schedule_occurrences_status_keyset_idx",
+    "table": "schedule_occurrences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "schedule_sync_locks",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_session_expires_at",
+    "table": "session",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_session_user",
+    "table": "session",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "session",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_session_token",
+    "table": "session",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authentication_two_factor_secret",
+    "table": "two_factor",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_authentication_two_factor_user",
+    "table": "two_factor",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "two_factor",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_user_email",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "uq_user_username",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "user_department_idx",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "user_level_idx",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "user_protected_idx",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "usr_live_created",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "usr_live_name",
+    "table": "user",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "user_authorization_journal",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_user_invitations_email_status",
+    "table": "user_invitations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_user_invitations_invited_by_id",
+    "table": "user_invitations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_user_invitations_token_hash",
+    "table": "user_invitations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "user_invitations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "user_inv_status_created_id",
+    "table": "user_invitations",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_user_preferences_user_id_key",
+    "table": "user_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "user_preferences",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_verification_expires_at",
+    "table": "verification",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_verification_identifier",
+    "table": "verification",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "verification",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_web_push_subscriptions_endpoint_hash",
+    "table": "web_push_subscriptions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "idx_web_push_subscriptions_user_id",
+    "table": "web_push_subscriptions",
+    "sql": ""
+  },
+  {
+    "type": "index",
+    "name": "PRIMARY",
+    "table": "web_push_subscriptions",
+    "sql": ""
+  }
+]

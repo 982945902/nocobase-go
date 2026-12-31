@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>设备报修台</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #f4f6fa;
+      color: #182740;
+      font:
+        15px/1.6 system-ui,
+        sans-serif;
+    }
+    main {
+      max-width: 1120px;
+      margin: auto;
+      padding: 5vh 4vw;
+    }
+    header,
+    nav,
+    article,
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header,
+    article {
+      justify-content: space-between;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    small,
+    time {
+      color: #64748b;
+    }
+    small {
+      letter-spacing: 2px;
+      font-weight: 600;
+    }
+    button,
+    input,
+    select {
+      font: inherit;
+      padding: 10px 15px;
+      border-radius: 9px;
+      border: 1px solid #d8e0eb;
+      background: white;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover {
+      border-color: #3061d4;
+    }
+    .primary,
+    [aria-pressed='true'] {
+      color: white;
+      background: #254eca;
+      border-color: #254eca;
+    }
+    nav {
+      margin: 32px 0 18px;
+    }
+    nav input {
+      margin-left: auto;
+      min-width: 0;
+    }
+    article,
+    dialog,
+    #empty {
+      background: white;
+      border: 1px solid #dfe5ed;
+      border-radius: 15px;
+      padding: 22px;
+      margin-bottom: 12px;
+    }
+    article > div {
+      flex: 1;
+      min-width: 190px;
+      overflow-wrap: anywhere;
+    }
+    article p {
+      font-size: 17px;
+      font-weight: 650;
+      margin: 5px 0;
+    }
+    b {
+      font-size: 13px;
+      color: #215ba1;
+      background: #e8f2ff;
+      border-radius: 6px;
+      padding: 4px 9px;
+    }
+    .urgent {
+      color: #bc3f21;
+      background: #ffede7;
+    }
+    dialog {
+      margin: auto;
+      width: min(460px, 94vw);
+      color: inherit;
+    }
+    dialog::backdrop {
+      background: #13244566;
+    }
+    label {
+      display: block;
+      margin: 14px 0;
+    }
+    label > * {
+      display: block;
+      width: 100%;
+      margin-top: 5px;
+    }
+    li {
+      margin: 12px 0;
+      overflow-wrap: anywhere;
+    }
+    time {
+      display: block;
+      font-size: 13px;
+    }
+    #empty {
+      text-align: center;
+      padding: 60px 12px;
+    }
+    #empty p {
+      margin-bottom: 18px;
+    }
+    #detail {
+      overflow-wrap: anywhere;
+    }
+    output {
+      display: block;
+      color: #ae351e;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    @media (max-width: 700px) {
+      nav input {
+        width: 100%;
+      }
+      nav {
+        gap: 6px;
+      }
+      nav button {
+        padding: 8px;
+      }
+      article {
+        padding: 14px;
+      }
+      article > div {
+        flex-basis: 100%;
+      }
+    }
+  </style>
+  <main>
+    <header>
+      <div>
+        <small>FACILITIES / 01</small>
+        <h1>设备报修台</h1>
+      </div>
+      <button class="primary" id="newTicket">＋ 新建报修</button>
+    </header>
+    <nav aria-label="工单状态">
+      <input
+        id="search"
+        type="search"
+        placeholder="搜索编号、设备、地点或人员"
+        aria-label="搜索工单"
+      />
+    </nav>
+    <output id="error"></output>
+    <section id="list" aria-live="polite"></section>
+  </main>
+  <dialog id="create">
+    <form>
+      <h2>新建报修</h2>
+      <label
+        >设备和故障<input
+          name="title"
+          required
+          maxlength="200"
+          placeholder="例如，投影仪无法开机" /></label
+      ><label>位置<input name="location" required maxlength="200" /></label
+      ><label>报修人<input name="reporter" required maxlength="200" /></label
+      ><label
+        >优先级<select name="priority">
+          <option>普通</option>
+          <option>紧急</option>
+        </select></label
+      ><output></output>
+      <div class="row">
+        <button class="primary">提交报修</button
+        ><button type="button" onclick="this.closest('dialog').close()">
+          取消
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="detail">
+    <form>
+      <h2></h2>
+      <p></p>
+      <ol></ol>
+      <label><span></span><input name="note" maxlength="200" required /></label
+      ><output></output>
+      <div class="row">
+        <button class="primary"></button><button id="reject">退回维修</button
+        ><button type="button" onclick="this.closest('dialog').close()">
+          返回
+        </button>
+      </div>
+    </form>
+  </dialog>
+  <script>
+    const $ = (s) => document.querySelector(s),
+      create = $('#create'),
+      detail = $('#detail'),
+      list = $('#list'),
+      search = $('#search');
+    const steps = ['全部', '待接单', '处理中', '待验收', '已关闭'];
+    let selected = '全部',
+      tickets = [],
+      events = [],
+      current;
+    function el(tag, text) {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      return node;
+    }
+    function date(t) {
+      return new Date(t.createdAt).toLocaleString('zh-CN', { hour12: false });
+    }
+    function start() {
+      create.querySelector('form').reset();
+      create.querySelector('output').textContent = '';
+      create.showModal();
+    }
+    $('#newTicket').onclick = start;
+    const filters = steps.map((s) => {
+      const button = el('button', s);
+      button.onclick = () => {
+        selected = s;
+        render();
+      };
+      $('nav').insertBefore(button, search);
+      return button;
+    });
+    search.oninput = render;
+    function render() {
+      list.replaceChildren();
+      const rows = tickets.filter((t) =>
+        ['#' + t.id, t.title, t.location, t.reporter, t.assignee]
+          .join(' ')
+          .toLowerCase()
+          .includes(search.value.trim().toLowerCase()),
+      );
+      filters.forEach((b, i) => {
+        b.setAttribute('aria-pressed', selected === steps[i]);
+        b.textContent =
+          steps[i] +
+          ' ' +
+          rows.filter((t) => !i || t.status === steps[i]).length;
+      });
+      for (const t of rows) {
+        if (selected !== '全部' && t.status !== selected) continue;
+        const card = el('article', ''),
+          info = el('div', ''),
+          btn = el('button', '查看处理');
+        info.append(
+          el('small', '#' + t.id + ' · ' + date(t)),
+          el('p', t.title),
+          el(
+            'span',
+            t.location +
+              ' · ' +
+              t.reporter +
+              ' 报修 · ' +
+              (t.assignee || '尚未接单'),
+          ),
+        );
+        card.append(info);
+        if (t.priority === '紧急') {
+          const urgent = el('b', '紧急');
+          urgent.className = 'urgent';
+          card.append(urgent);
+        }
+        card.append(el('b', t.status), btn);
+        btn.onclick = () => openTicket(t);
+        list.append(card);
+      }
+      if (!list.children.length) {
+        const box = el('div', '');
+        box.id = 'empty';
+        box.append(
+          el(
+            'p',
+            tickets.length
+              ? '没有匹配的工单'
+              : '还没有工单，先登记一台需要维修的设备。',
+          ),
+        );
+        const btn = el('button', tickets.length ? '清除筛选' : '登记故障');
+        btn.onclick = tickets.length
+          ? () => {
+              selected = '全部';
+              search.value = '';
+              render();
+            }
+          : start;
+        box.append(btn);
+        list.append(box);
+      }
+    }
+    function openTicket(t) {
+      current = t;
+      detail.querySelector('form').reset();
+      $('#detail output').textContent = '';
+      $('#detail h2').textContent = '#' + t.id + ' ' + t.title;
+      $('#detail p').textContent =
+        t.location + ' · ' + t.priority + ' · ' + t.status;
+      $('#detail ol').replaceChildren(
+        ...events
+          .filter((e) => e.ticketId === t.id)
+          .map((e) => {
+            const item = el('li', e.status + ' · ' + e.note);
+            item.append(el('time', date(e)));
+            return item;
+          }),
+      );
+      const i = steps.indexOf(t.status);
+      $('#detail label span').textContent = [
+        '',
+        '接单人',
+        '维修结果',
+        '验收意见或退回原因',
+        '重开原因',
+      ][i];
+      $('#detail .primary').textContent = [
+        '',
+        '接单',
+        '提交验收',
+        '验收并关闭',
+        '重新打开',
+      ][i];
+      $('#reject').hidden = i !== 3;
+      detail.showModal();
+    }
+    async function load() {
+      try {
+        const response = await fetch('/tickets');
+        if (!response.ok) throw Error('读取失败，请刷新');
+        const data = await response.json();
+        tickets = data.tickets.sort((a, b) => b.id - a.id);
+        events = data.events.sort((a, b) => a.id - b.id);
+        render();
+        $('#error').textContent = '';
+      } catch (e) {
+        $('#error').textContent = e.message;
+      }
+    }
+    for (const dialog of [create, detail])
+      dialog.querySelector('form').onsubmit = async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const body = Object.fromEntries(new FormData(form));
+        if (dialog === detail) {
+          body.id = current.id;
+          body.revision = current.revision;
+          body.status =
+            e.submitter === $('#reject')
+              ? '处理中'
+              : {
+                  待接单: '处理中',
+                  处理中: '待验收',
+                  待验收: '已关闭',
+                  已关闭: '处理中',
+                }[current.status];
+        }
+        const buttons = form.querySelectorAll('button');
+        buttons.forEach((b) => (b.disabled = true));
+        try {
+          const response = await fetch('/tickets', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body),
+          });
+          const result = await response.json();
+          if (!response.ok) throw Error(result.error);
+          dialog.close();
+          selected = '全部';
+          search.value = '';
+          await load();
+        } catch (e) {
+          form.querySelector('output').textContent = e.message;
+        } finally {
+          buttons.forEach((b) => (b.disabled = false));
+        }
+      };
+    load();
+  </script>
+</html>

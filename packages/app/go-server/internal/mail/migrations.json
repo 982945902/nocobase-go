@@ -1,0 +1,2154 @@
+[
+  {
+    "name": "202609030001_create_mail_tables",
+    "hash": "729cf929d5681cd1d361bbb133059158bb33e22786e5634a42a7507c5fcce4fc",
+    "sqliteUp": [
+      "create table \"mail_credentials\" (\"reference\" varchar(100) not null, \"value\" text not null, \"purpose\" varchar(30) not null default 'account', \"expires_at\" text, \"refresh_lease_token\" varchar(100), \"refresh_lease_expires_at\" text, \"created_at\" text not null, \"updated_at\" text not null, constraint \"idx_mail_credentials_reference\" primary key (\"reference\"))",
+      "create index \"mail_credentials_expiry_idx\" on \"mail_credentials\" (\"expires_at\")",
+      "create table \"mail_outbound_attachments\" (\"id\" char(36), \"user_id\" varchar(255) not null, \"disk\" varchar(100) not null, \"key\" varchar(667) not null, \"file_name\" varchar(500) not null, \"content_type\" varchar(255) not null, \"size\" integer not null, \"created_at\" text not null, \"expires_at\" text not null, constraint \"idx_mail_outbound_attachments_id\" primary key (\"id\"))",
+      "create unique index \"mail_outbound_attachments_disk_key_unique\" on \"mail_outbound_attachments\" (\"disk\", \"key\")",
+      "create index \"mail_outbound_attachments_expiry_idx\" on \"mail_outbound_attachments\" (\"expires_at\")",
+      "create table \"mail_templates\" (\"id\" char(36), \"name\" varchar(255) not null, \"subject\" varchar(2000) not null, \"text\" text, \"html\" text, \"owner_id\" varchar(255) not null, \"created_at\" text not null, \"updated_at\" text not null, constraint \"idx_mail_templates_id\" primary key (\"id\"))",
+      "create unique index \"mail_templates_owner_name_unique\" on \"mail_templates\" (\"owner_id\", \"name\")",
+      "create table \"mail_authorization_states\" (\"state_hash\" varchar(64) not null, \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"redirect_uri\" varchar(2000) not null, \"verifier_credential_reference\" varchar(100) not null, \"scopes\" json not null, \"expires_at\" text not null, \"consumed_at\" text, \"initial_sync_received_after\" text, \"created_at\" text not null, constraint \"idx_mail_authorization_states_state_hash\" primary key (\"state_hash\"))",
+      "create index \"mail_authorization_states_expiry_idx\" on \"mail_authorization_states\" (\"expires_at\", \"consumed_at\")",
+      "create table \"mail_accounts\" (\"id\" char(36), \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"credential_reference\" varchar(500) not null, \"authorization_subject\" varchar(255), \"scopes\" json not null, \"status\" varchar(50) not null, \"initial_sync_received_after\" text, \"automatic_sync_interval_minutes\" integer not null default '5', \"created_at\" text not null, \"updated_at\" text not null, constraint \"idx_mail_accounts_id\" primary key (\"id\"))",
+      "create unique index \"mail_accounts_provider_address_unique\" on \"mail_accounts\" (\"provider_type\", \"provider_name\", \"address\")",
+      "create unique index \"mail_accounts_provider_subject_unique\" on \"mail_accounts\" (\"provider_type\", \"provider_name\", \"authorization_subject\")",
+      "create index \"mail_accounts_user_status_idx\" on \"mail_accounts\" (\"user_id\", \"status\")",
+      "create table \"mail_account_removals\" (\"account_id\" char(36), \"failed\" boolean not null default '0', \"available_at\" text not null, \"lease_token\" varchar(100), \"lease_expires_at\" text, constraint \"idx_mail_account_removals_account_id\" primary key (\"account_id\"))",
+      "create index \"mail_account_removals_ready_idx\" on \"mail_account_removals\" (\"available_at\")",
+      "create table \"mail_push_subscriptions\" (\"account_id\" char(36), \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"provider_subscription_id\" varchar(412), \"configuration_fingerprint\" varchar(64), \"renew_after\" text, \"expires_at\" text, \"lease_token\" varchar(100), \"lease_expires_at\" text, \"updated_at\" text not null, constraint \"fk_mail_push_subscriptions_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_push_subscriptions_account_id\" primary key (\"account_id\"))",
+      "create unique index \"mail_push_subscriptions_provider_unique\" on \"mail_push_subscriptions\" (\"provider_type\", \"provider_name\", \"provider_subscription_id\")",
+      "create index \"mail_push_subscriptions_renew_idx\" on \"mail_push_subscriptions\" (\"renew_after\")",
+      "create table \"mail_push_pending\" (\"account_id\" char(36), \"request_token\" varchar(100) not null, \"requested_at\" text not null, constraint \"fk_mail_push_pending_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_push_pending_account_id\" primary key (\"account_id\"))",
+      "create table \"mail_identities\" (\"id\" char(36), \"account_id\" char(36) not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"primary_for_account_id\" char(36), \"can_send\" boolean not null default '1', constraint \"fk_mail_identities_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_identities_id\" primary key (\"id\"))",
+      "create unique index \"mail_identities_account_address_unique\" on \"mail_identities\" (\"account_id\", \"address\")",
+      "create unique index \"mail_identities_primary_account_unique\" on \"mail_identities\" (\"primary_for_account_id\")",
+      "create index \"idx_mail_identities_account_id\" on \"mail_identities\" (\"account_id\")",
+      "create table \"mail_signatures\" (\"id\" char(36), \"account_id\" char(36) not null, \"identity_id\" char(36) not null, \"name\" varchar(255) not null, \"text\" text not null, \"html\" text, \"default_for_identity_id\" char(36), \"default_for_account_id\" char(36), \"created_at\" text not null, \"updated_at\" text not null, constraint \"mail_signatures_account_fk\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete NO ACTION, constraint \"fk_mail_signatures_identity_id_mail_identities\" foreign key(\"identity_id\") references \"mail_identities\"(\"id\") on delete CASCADE, constraint \"idx_mail_signatures_id\" primary key (\"id\"))",
+      "create unique index \"mail_signatures_account_name_unique\" on \"mail_signatures\" (\"account_id\", \"name\")",
+      "create unique index \"mail_signatures_identity_name_unique\" on \"mail_signatures\" (\"identity_id\", \"name\")",
+      "create unique index \"mail_signatures_default_account_unique\" on \"mail_signatures\" (\"default_for_account_id\")",
+      "create unique index \"mail_signatures_default_identity_unique\" on \"mail_signatures\" (\"default_for_identity_id\")",
+      "create index \"idx_mail_signatures_identity_id\" on \"mail_signatures\" (\"identity_id\")",
+      "create table \"mail_folders\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_folder_id\" varchar(500) not null, \"type\" varchar(50) not null, \"name\" varchar(500) not null, \"unread_count\" integer, \"kind\" varchar(20) not null, constraint \"fk_mail_folders_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_folders_id\" primary key (\"id\"))",
+      "create unique index \"mail_folders_account_provider_unique\" on \"mail_folders\" (\"account_id\", \"provider_folder_id\")",
+      "create index \"idx_mail_folders_account_id\" on \"mail_folders\" (\"account_id\")",
+      "create table \"mail_messages\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_message_id\" varchar(500) not null, \"provider_draft_id\" varchar(500), \"provider_draft_message_id\" varchar(500), \"internet_message_id\" varchar(1000), \"provider_conversation_id\" varchar(500), \"sender\" json, \"sender_search\" text, \"recipients_search\" text, \"recipients\" json not null, \"reply_to\" json not null, \"in_reply_to\" varchar(1000), \"references\" json not null, \"subject\" varchar(2000) not null, \"preview\" text, \"text\" text, \"html\" text, \"note\" text, \"content_status\" varchar(20) not null default 'complete', \"content_error\" varchar(100), \"size\" integer, \"received_at\" text, \"sent_at\" text, \"sort_at\" text not null, \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"draft\" boolean not null default '0', \"todo\" boolean not null default '0', \"attachments\" json not null, \"draft_conflict\" json, \"draft_source\" text null, \"scheduled_submission_id\" varchar(255) null, \"remote_draft_fingerprint\" varchar(64) null, \"created_at\" text not null, \"updated_at\" text not null, constraint \"fk_mail_messages_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_messages_id\" primary key (\"id\"))",
+      "create unique index \"mail_messages_account_provider_unique\" on \"mail_messages\" (\"account_id\", \"provider_message_id\")",
+      "create index \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "create index \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "create index \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "create index \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "create index \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "create table \"mail_draft_states\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_message_id\" varchar(255) not null, \"revision\" integer not null default '0', \"closed\" boolean not null default '0', constraint \"fk_mail_draft_states_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_draft_states_id\" primary key (\"id\"))",
+      "create unique index \"mail_draft_states_identity\" on \"mail_draft_states\" (\"account_id\", \"provider_message_id\")",
+      "create table \"mail_message_folders\" (\"account_id\" char(36) not null, \"message_id\" char(36) not null, \"provider_folder_id\" varchar(500) not null, constraint \"fk_mail_message_folders_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete NO ACTION, constraint \"fk_mail_message_folders_message_id_mail_messages\" foreign key(\"message_id\") references \"mail_messages\"(\"id\") on delete CASCADE, constraint \"mail_message_folders_pk\" primary key (\"message_id\", \"provider_folder_id\"))",
+      "create index \"mail_message_folders_account_folder_idx\" on \"mail_message_folders\" (\"account_id\", \"provider_folder_id\", \"message_id\")",
+      "create index \"idx_mail_message_folders_account_id\" on \"mail_message_folders\" (\"account_id\")",
+      "create index \"idx_mail_message_folders_message_id\" on \"mail_message_folders\" (\"message_id\")",
+      "create table \"mail_sync_states\" (\"account_id\" char(36), \"cursor\" json not null, \"last_synced_at\" text not null, constraint \"fk_mail_sync_states_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_sync_states_account_id\" primary key (\"account_id\"))",
+      "create table \"mail_sync_runs\" (\"id\" char(36), \"account_id\" char(36) not null, \"requested_by\" varchar(255) not null, \"mode\" varchar(20) not null, \"phase\" varchar(20) not null, \"status\" varchar(20) not null, \"active_key\" varchar(255), \"revision\" integer not null default '0', \"policy\" json not null, \"processed_messages\" integer not null default '0', \"processed_pages\" integer not null default '0', \"history_cursor\" text, \"history_started_at\" text, \"history_complete\" boolean not null default '0', \"recovering\" boolean not null default '0', \"pending_messages\" integer not null default '0', \"folder_cursor\" text, \"baseline_cursor\" json, \"change_cursor\" json, \"lease_token\" varchar(100), \"lease_expires_at\" text, \"error\" json, \"created_at\" text not null, \"updated_at\" text not null, \"completed_at\" text, constraint \"fk_mail_sync_runs_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_sync_runs_id\" primary key (\"id\"))",
+      "create unique index \"mail_sync_runs_active_account_unique\" on \"mail_sync_runs\" (\"active_key\")",
+      "create index \"mail_sync_runs_account_created_idx\" on \"mail_sync_runs\" (\"account_id\", \"created_at\")",
+      "create index \"mail_sync_runs_account_status_idx\" on \"mail_sync_runs\" (\"account_id\", \"status\")",
+      "create index \"mail_sync_runs_recovery_idx\" on \"mail_sync_runs\" (\"status\", \"updated_at\", \"id\")",
+      "create index \"idx_mail_sync_runs_account_id\" on \"mail_sync_runs\" (\"account_id\")",
+      "create table \"mail_sync_tombstones\" (\"run_id\" char(36) not null, \"provider_message_id\" varchar(500) not null, constraint \"fk_mail_sync_tombstones_run_id_mail_sync_runs\" foreign key(\"run_id\") references \"mail_sync_runs\"(\"id\") on delete CASCADE, constraint \"mail_sync_tombstones_pk\" primary key (\"run_id\", \"provider_message_id\"))",
+      "create index \"idx_mail_sync_tombstones_run_id\" on \"mail_sync_tombstones\" (\"run_id\")",
+      "create table \"mail_submissions\" (\"id\" char(36), \"account_id\" char(36) not null, \"idempotency_key\" varchar(255) not null, \"request_fingerprint\" varchar(64) not null, \"status\" varchar(20) not null, \"provider_message_id\" varchar(500), \"scheduled_at\" text, \"requested_by\" varchar(255), \"compose_input\" json, \"error\" json, \"lease_token\" varchar(100), \"lease_expires_at\" text, \"created_at\" text not null, \"updated_at\" text not null, constraint \"fk_mail_submissions_account_id_mail_accounts\" foreign key(\"account_id\") references \"mail_accounts\"(\"id\") on delete CASCADE, constraint \"idx_mail_submissions_id\" primary key (\"id\"))",
+      "create unique index \"mail_submissions_idempotency_unique\" on \"mail_submissions\" (\"account_id\", \"idempotency_key\")",
+      "create index \"mail_submissions_account_created_idx\" on \"mail_submissions\" (\"account_id\", \"created_at\")",
+      "create index \"mail_submissions_expired_idx\" on \"mail_submissions\" (\"status\", \"lease_expires_at\")",
+      "create index \"idx_mail_submissions_account_id\" on \"mail_submissions\" (\"account_id\")",
+      "create table \"mail_outbox\" (\"id\" char(36), \"type\" varchar(50) not null, \"aggregate_id\" char(36) not null, \"deduplication_key\" varchar(500) not null, \"payload\" json not null, \"status\" varchar(20) not null, \"attempts\" integer not null default '0', \"available_at\" text not null, \"lease_token\" varchar(100), \"lease_expires_at\" text, \"created_at\" text not null, \"published_at\" text, constraint \"idx_mail_outbox_id\" primary key (\"id\"))",
+      "create unique index \"mail_outbox_deduplication_unique\" on \"mail_outbox\" (\"deduplication_key\")",
+      "create index \"mail_outbox_aggregate_idx\" on \"mail_outbox\" (\"aggregate_id\")",
+      "create index \"mail_outbox_ready_idx\" on \"mail_outbox\" (\"status\", \"available_at\")",
+      "create index \"mail_outbox_retention_idx\" on \"mail_outbox\" (\"status\", \"published_at\")",
+      "create table \"mail_labels\" (\"id\" char(36), \"owner_id\" varchar(255) not null, \"name\" varchar(255) not null, \"color\" varchar(30) not null default 'blue', \"created_at\" text not null, \"updated_at\" text not null, constraint \"idx_mail_labels_id\" primary key (\"id\"))",
+      "create unique index \"mail_labels_owner_name_unique\" on \"mail_labels\" (\"owner_id\", \"name\")",
+      "create table \"mail_message_labels\" (\"message_id\" char(36) not null, \"label_id\" char(36) not null, constraint \"fk_mail_message_labels_message_id_mail_messages\" foreign key(\"message_id\") references \"mail_messages\"(\"id\") on delete CASCADE, constraint \"fk_mail_message_labels_label_id_mail_labels\" foreign key(\"label_id\") references \"mail_labels\"(\"id\") on delete CASCADE, constraint \"mail_message_labels_pk\" primary key (\"message_id\", \"label_id\"))",
+      "create index \"mail_message_labels_label_idx\" on \"mail_message_labels\" (\"label_id\", \"message_id\")",
+      "create index \"idx_mail_message_labels_message_id\" on \"mail_message_labels\" (\"message_id\")",
+      "create index \"idx_mail_message_labels_label_id\" on \"mail_message_labels\" (\"label_id\")"
+    ],
+    "sqliteDown": [
+      "drop table \"mail_message_labels\"",
+      "drop table \"mail_labels\"",
+      "drop table \"mail_outbox\"",
+      "drop table \"mail_submissions\"",
+      "drop table \"mail_sync_tombstones\"",
+      "drop table \"mail_sync_runs\"",
+      "drop table \"mail_sync_states\"",
+      "drop table \"mail_message_folders\"",
+      "drop table \"mail_draft_states\"",
+      "drop table \"mail_messages\"",
+      "drop table \"mail_folders\"",
+      "drop table \"mail_signatures\"",
+      "drop table \"mail_identities\"",
+      "drop table \"mail_push_pending\"",
+      "drop table \"mail_push_subscriptions\"",
+      "drop table \"mail_account_removals\"",
+      "drop table \"mail_accounts\"",
+      "drop table \"mail_authorization_states\"",
+      "drop table \"mail_templates\"",
+      "drop table \"mail_outbound_attachments\"",
+      "drop table \"mail_credentials\""
+    ],
+    "postgresUp": [
+      "create table \"mail_credentials\" (\"reference\" varchar(100) not null, \"value\" text not null, \"purpose\" varchar(30) not null default 'account', \"expires_at\" timestamp(3) with time zone, \"refresh_lease_token\" varchar(100), \"refresh_lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_credentials_reference\" primary key (\"reference\"))",
+      "create index \"mail_credentials_expiry_idx\" on \"mail_credentials\" (\"expires_at\")",
+      "create table \"mail_outbound_attachments\" (\"id\" uuid, \"user_id\" varchar(255) not null, \"disk\" varchar(100) not null, \"key\" varchar(667) not null, \"file_name\" varchar(500) not null, \"content_type\" varchar(255) not null, \"size\" integer not null, \"created_at\" timestamp(3) with time zone not null, \"expires_at\" timestamp(3) with time zone not null, constraint \"idx_mail_outbound_attachments_id\" primary key (\"id\"))",
+      "alter table \"mail_outbound_attachments\" add constraint \"mail_outbound_attachments_disk_key_unique\" unique (\"disk\", \"key\")",
+      "create index \"mail_outbound_attachments_expiry_idx\" on \"mail_outbound_attachments\" (\"expires_at\")",
+      "create table \"mail_templates\" (\"id\" uuid, \"name\" varchar(255) not null, \"subject\" varchar(2000) not null, \"text\" text, \"html\" text, \"owner_id\" varchar(255) not null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_templates_id\" primary key (\"id\"))",
+      "alter table \"mail_templates\" add constraint \"mail_templates_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_authorization_states\" (\"state_hash\" varchar(64) not null, \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"redirect_uri\" varchar(2000) not null, \"verifier_credential_reference\" varchar(100) not null, \"scopes\" json not null, \"expires_at\" timestamp(3) with time zone not null, \"consumed_at\" timestamp(3) with time zone, \"initial_sync_received_after\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, constraint \"idx_mail_authorization_states_state_hash\" primary key (\"state_hash\"))",
+      "create index \"mail_authorization_states_expiry_idx\" on \"mail_authorization_states\" (\"expires_at\", \"consumed_at\")",
+      "create table \"mail_accounts\" (\"id\" uuid, \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"credential_reference\" varchar(500) not null, \"authorization_subject\" varchar(255), \"scopes\" json not null, \"status\" varchar(50) not null, \"initial_sync_received_after\" timestamp(3) with time zone, \"automatic_sync_interval_minutes\" integer not null default '5', \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_accounts_id\" primary key (\"id\"))",
+      "alter table \"mail_accounts\" add constraint \"mail_accounts_provider_address_unique\" unique (\"provider_type\", \"provider_name\", \"address\")",
+      "alter table \"mail_accounts\" add constraint \"mail_accounts_provider_subject_unique\" unique (\"provider_type\", \"provider_name\", \"authorization_subject\")",
+      "create index \"mail_accounts_user_status_idx\" on \"mail_accounts\" (\"user_id\", \"status\")",
+      "create table \"mail_account_removals\" (\"account_id\" uuid, \"failed\" boolean not null default '0', \"available_at\" timestamp(3) with time zone not null, \"lease_token\" varchar(100), \"lease_expires_at\" timestamp(3) with time zone, constraint \"idx_mail_account_removals_account_id\" primary key (\"account_id\"))",
+      "create index \"mail_account_removals_ready_idx\" on \"mail_account_removals\" (\"available_at\")",
+      "create table \"mail_push_subscriptions\" (\"account_id\" uuid, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"provider_subscription_id\" varchar(412), \"configuration_fingerprint\" varchar(64), \"renew_after\" timestamp(3) with time zone, \"expires_at\" timestamp(3) with time zone, \"lease_token\" varchar(100), \"lease_expires_at\" timestamp(3) with time zone, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_push_subscriptions_account_id\" primary key (\"account_id\"))",
+      "alter table \"mail_push_subscriptions\" add constraint \"mail_push_subscriptions_provider_unique\" unique (\"provider_type\", \"provider_name\", \"provider_subscription_id\")",
+      "alter table \"mail_push_subscriptions\" add constraint \"fk_mail_push_subscriptions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_push_subscriptions_renew_idx\" on \"mail_push_subscriptions\" (\"renew_after\")",
+      "create table \"mail_push_pending\" (\"account_id\" uuid, \"request_token\" varchar(100) not null, \"requested_at\" timestamp(3) with time zone not null, constraint \"idx_mail_push_pending_account_id\" primary key (\"account_id\"))",
+      "alter table \"mail_push_pending\" add constraint \"fk_mail_push_pending_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_identities\" (\"id\" uuid, \"account_id\" uuid not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"primary_for_account_id\" uuid, \"can_send\" boolean not null default '1', constraint \"idx_mail_identities_id\" primary key (\"id\"))",
+      "alter table \"mail_identities\" add constraint \"mail_identities_account_address_unique\" unique (\"account_id\", \"address\")",
+      "alter table \"mail_identities\" add constraint \"mail_identities_primary_account_unique\" unique (\"primary_for_account_id\")",
+      "alter table \"mail_identities\" add constraint \"fk_mail_identities_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_identities_account_id\" on \"mail_identities\" (\"account_id\")",
+      "create table \"mail_signatures\" (\"id\" uuid, \"account_id\" uuid not null, \"identity_id\" uuid not null, \"name\" varchar(255) not null, \"text\" text not null, \"html\" text, \"default_for_identity_id\" uuid, \"default_for_account_id\" uuid, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_signatures_id\" primary key (\"id\"))",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_name_unique\" unique (\"account_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_identity_name_unique\" unique (\"identity_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_account_unique\" unique (\"default_for_account_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_identity_unique\" unique (\"default_for_identity_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_fk\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete NO ACTION",
+      "alter table \"mail_signatures\" add constraint \"fk_mail_signatures_identity_id_mail_identities\" foreign key (\"identity_id\") references \"mail_identities\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_signatures_identity_id\" on \"mail_signatures\" (\"identity_id\")",
+      "create table \"mail_folders\" (\"id\" uuid, \"account_id\" uuid not null, \"provider_folder_id\" varchar(500) not null, \"type\" varchar(50) not null, \"name\" varchar(500) not null, \"unread_count\" integer, \"kind\" varchar(20) not null, constraint \"idx_mail_folders_id\" primary key (\"id\"))",
+      "alter table \"mail_folders\" add constraint \"mail_folders_account_provider_unique\" unique (\"account_id\", \"provider_folder_id\")",
+      "alter table \"mail_folders\" add constraint \"fk_mail_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_folders_account_id\" on \"mail_folders\" (\"account_id\")",
+      "create table \"mail_messages\" (\"id\" uuid, \"account_id\" uuid not null, \"provider_message_id\" varchar(500) not null, \"provider_draft_id\" varchar(500), \"provider_draft_message_id\" varchar(500), \"internet_message_id\" varchar(1000), \"provider_conversation_id\" varchar(500), \"sender\" json, \"sender_search\" text, \"recipients_search\" text, \"recipients\" json not null, \"reply_to\" json not null, \"in_reply_to\" varchar(1000), \"references\" json not null, \"subject\" varchar(2000) not null, \"preview\" text, \"text\" text, \"html\" text, \"note\" text, \"content_status\" varchar(20) not null default 'complete', \"content_error\" varchar(100), \"size\" integer, \"received_at\" timestamp(3) with time zone, \"sent_at\" timestamp(3) with time zone, \"sort_at\" timestamp(3) with time zone not null, \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"draft\" boolean not null default '0', \"todo\" boolean not null default '0', \"attachments\" json not null, \"draft_conflict\" json, \"draft_source\" text null, \"scheduled_submission_id\" varchar(255) null, \"remote_draft_fingerprint\" varchar(64) null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_messages_id\" primary key (\"id\"))",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_provider_unique\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_messages\" add constraint \"fk_mail_messages_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "create index \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "create index \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "create index \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "create index \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "create table \"mail_draft_states\" (\"id\" uuid, \"account_id\" uuid not null, \"provider_message_id\" varchar(255) not null, \"revision\" integer not null default '0', \"closed\" boolean not null default '0', constraint \"idx_mail_draft_states_id\" primary key (\"id\"))",
+      "alter table \"mail_draft_states\" add constraint \"mail_draft_states_identity\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_draft_states\" add constraint \"fk_mail_draft_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_message_folders\" (\"account_id\" uuid not null, \"message_id\" uuid not null, \"provider_folder_id\" varchar(500) not null, constraint \"mail_message_folders_pk\" primary key (\"message_id\", \"provider_folder_id\"))",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete NO ACTION",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_folders_account_folder_idx\" on \"mail_message_folders\" (\"account_id\", \"provider_folder_id\", \"message_id\")",
+      "create index \"idx_mail_message_folders_account_id\" on \"mail_message_folders\" (\"account_id\")",
+      "create index \"idx_mail_message_folders_message_id\" on \"mail_message_folders\" (\"message_id\")",
+      "create table \"mail_sync_states\" (\"account_id\" uuid, \"cursor\" json not null, \"last_synced_at\" timestamp(3) with time zone not null, constraint \"idx_mail_sync_states_account_id\" primary key (\"account_id\"))",
+      "alter table \"mail_sync_states\" add constraint \"fk_mail_sync_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_sync_runs\" (\"id\" uuid, \"account_id\" uuid not null, \"requested_by\" varchar(255) not null, \"mode\" varchar(20) not null, \"phase\" varchar(20) not null, \"status\" varchar(20) not null, \"active_key\" varchar(255), \"revision\" integer not null default '0', \"policy\" json not null, \"processed_messages\" integer not null default '0', \"processed_pages\" integer not null default '0', \"history_cursor\" text, \"history_started_at\" timestamp(3) with time zone, \"history_complete\" boolean not null default '0', \"recovering\" boolean not null default '0', \"pending_messages\" integer not null default '0', \"folder_cursor\" text, \"baseline_cursor\" json, \"change_cursor\" json, \"lease_token\" varchar(100), \"lease_expires_at\" timestamp(3) with time zone, \"error\" json, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, \"completed_at\" timestamp(3) with time zone, constraint \"idx_mail_sync_runs_id\" primary key (\"id\"))",
+      "alter table \"mail_sync_runs\" add constraint \"mail_sync_runs_active_account_unique\" unique (\"active_key\")",
+      "alter table \"mail_sync_runs\" add constraint \"fk_mail_sync_runs_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_sync_runs_account_created_idx\" on \"mail_sync_runs\" (\"account_id\", \"created_at\")",
+      "create index \"mail_sync_runs_account_status_idx\" on \"mail_sync_runs\" (\"account_id\", \"status\")",
+      "create index \"mail_sync_runs_recovery_idx\" on \"mail_sync_runs\" (\"status\", \"updated_at\", \"id\")",
+      "create index \"idx_mail_sync_runs_account_id\" on \"mail_sync_runs\" (\"account_id\")",
+      "create table \"mail_sync_tombstones\" (\"run_id\" uuid not null, \"provider_message_id\" varchar(500) not null, constraint \"mail_sync_tombstones_pk\" primary key (\"run_id\", \"provider_message_id\"))",
+      "alter table \"mail_sync_tombstones\" add constraint \"fk_mail_sync_tombstones_run_id_mail_sync_runs\" foreign key (\"run_id\") references \"mail_sync_runs\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_sync_tombstones_run_id\" on \"mail_sync_tombstones\" (\"run_id\")",
+      "create table \"mail_submissions\" (\"id\" uuid, \"account_id\" uuid not null, \"idempotency_key\" varchar(255) not null, \"request_fingerprint\" varchar(64) not null, \"status\" varchar(20) not null, \"provider_message_id\" varchar(500), \"scheduled_at\" timestamp(3) with time zone, \"requested_by\" varchar(255), \"compose_input\" json, \"error\" json, \"lease_token\" varchar(100), \"lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_submissions_id\" primary key (\"id\"))",
+      "alter table \"mail_submissions\" add constraint \"mail_submissions_idempotency_unique\" unique (\"account_id\", \"idempotency_key\")",
+      "alter table \"mail_submissions\" add constraint \"fk_mail_submissions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_submissions_account_created_idx\" on \"mail_submissions\" (\"account_id\", \"created_at\")",
+      "create index \"mail_submissions_expired_idx\" on \"mail_submissions\" (\"status\", \"lease_expires_at\")",
+      "create index \"idx_mail_submissions_account_id\" on \"mail_submissions\" (\"account_id\")",
+      "create table \"mail_outbox\" (\"id\" uuid, \"type\" varchar(50) not null, \"aggregate_id\" uuid not null, \"deduplication_key\" varchar(500) not null, \"payload\" json not null, \"status\" varchar(20) not null, \"attempts\" integer not null default '0', \"available_at\" timestamp(3) with time zone not null, \"lease_token\" varchar(100), \"lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"published_at\" timestamp(3) with time zone, constraint \"idx_mail_outbox_id\" primary key (\"id\"))",
+      "alter table \"mail_outbox\" add constraint \"mail_outbox_deduplication_unique\" unique (\"deduplication_key\")",
+      "create index \"mail_outbox_aggregate_idx\" on \"mail_outbox\" (\"aggregate_id\")",
+      "create index \"mail_outbox_ready_idx\" on \"mail_outbox\" (\"status\", \"available_at\")",
+      "create index \"mail_outbox_retention_idx\" on \"mail_outbox\" (\"status\", \"published_at\")",
+      "create table \"mail_labels\" (\"id\" uuid, \"owner_id\" varchar(255) not null, \"name\" varchar(255) not null, \"color\" varchar(30) not null default 'blue', \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_labels_id\" primary key (\"id\"))",
+      "alter table \"mail_labels\" add constraint \"mail_labels_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_message_labels\" (\"message_id\" uuid not null, \"label_id\" uuid not null, constraint \"mail_message_labels_pk\" primary key (\"message_id\", \"label_id\"))",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_label_id_mail_labels\" foreign key (\"label_id\") references \"mail_labels\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_labels_label_idx\" on \"mail_message_labels\" (\"label_id\", \"message_id\")",
+      "create index \"idx_mail_message_labels_message_id\" on \"mail_message_labels\" (\"message_id\")",
+      "create index \"idx_mail_message_labels_label_id\" on \"mail_message_labels\" (\"label_id\")"
+    ],
+    "postgresDown": [
+      "drop table \"mail_message_labels\"",
+      "drop table \"mail_labels\"",
+      "drop table \"mail_outbox\"",
+      "drop table \"mail_submissions\"",
+      "drop table \"mail_sync_tombstones\"",
+      "drop table \"mail_sync_runs\"",
+      "drop table \"mail_sync_states\"",
+      "drop table \"mail_message_folders\"",
+      "drop table \"mail_draft_states\"",
+      "drop table \"mail_messages\"",
+      "drop table \"mail_folders\"",
+      "drop table \"mail_signatures\"",
+      "drop table \"mail_identities\"",
+      "drop table \"mail_push_pending\"",
+      "drop table \"mail_push_subscriptions\"",
+      "drop table \"mail_account_removals\"",
+      "drop table \"mail_accounts\"",
+      "drop table \"mail_authorization_states\"",
+      "drop table \"mail_templates\"",
+      "drop table \"mail_outbound_attachments\"",
+      "drop table \"mail_credentials\""
+    ],
+    "metadataUp": {
+      "mailCredentials": {
+        "version": 1,
+        "name": "mailCredentials",
+        "fields": {
+          "reference": {
+            "type": "string"
+          },
+          "value": {
+            "type": "text"
+          },
+          "purpose": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "refreshLeaseToken": {
+            "type": "string"
+          },
+          "refreshLeaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailOutboundAttachments": {
+        "version": 1,
+        "name": "mailOutboundAttachments",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "disk": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          },
+          "fileName": {
+            "type": "string"
+          },
+          "contentType": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailTemplates": {
+        "version": 1,
+        "name": "mailTemplates",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "text": {
+            "type": "text"
+          },
+          "html": {
+            "type": "text"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailAuthorizationStates": {
+        "version": 1,
+        "name": "mailAuthorizationStates",
+        "fields": {
+          "stateHash": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "redirectUri": {
+            "type": "string"
+          },
+          "verifierCredentialReference": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "consumedAt": {
+            "type": "datetimeTz"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailAccounts": {
+        "version": 1,
+        "name": "mailAccounts",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "credentialReference": {
+            "type": "string"
+          },
+          "authorizationSubject": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "status": {
+            "type": "string"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "automaticSyncIntervalMinutes": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailAccountRemovals": {
+        "version": 1,
+        "name": "mailAccountRemovals",
+        "fields": {
+          "accountId": {
+            "type": "uuid"
+          },
+          "failed": {
+            "type": "boolean"
+          },
+          "availableAt": {
+            "type": "datetimeTz"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailPushSubscriptions": {
+        "version": 1,
+        "name": "mailPushSubscriptions",
+        "fields": {
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "providerSubscriptionId": {
+            "type": "string"
+          },
+          "configurationFingerprint": {
+            "type": "string"
+          },
+          "renewAfter": {
+            "type": "datetimeTz"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailPushPending": {
+        "version": 1,
+        "name": "mailPushPending",
+        "fields": {
+          "accountId": {
+            "type": "uuid"
+          },
+          "requestToken": {
+            "type": "string"
+          },
+          "requestedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailIdentities": {
+        "version": 1,
+        "name": "mailIdentities",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "address": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "primaryForAccountId": {
+            "type": "uuid"
+          },
+          "canSend": {
+            "type": "boolean"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailSignatures": {
+        "version": 1,
+        "name": "mailSignatures",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "identityId": {
+            "type": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "text": {
+            "type": "text"
+          },
+          "html": {
+            "type": "text"
+          },
+          "defaultForIdentityId": {
+            "type": "uuid"
+          },
+          "defaultForAccountId": {
+            "type": "uuid"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "identity": {
+            "type": "belongsTo",
+            "target": "mailIdentities",
+            "targetKey": "id",
+            "foreignKey": "identityId"
+          }
+        }
+      },
+      "mailFolders": {
+        "version": 1,
+        "name": "mailFolders",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerFolderId": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "unreadCount": {
+            "type": "integer"
+          },
+          "kind": {
+            "type": "string"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailMessages": {
+        "version": 1,
+        "name": "mailMessages",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerMessageId": {
+            "type": "string"
+          },
+          "providerDraftId": {
+            "type": "string"
+          },
+          "providerDraftMessageId": {
+            "type": "string"
+          },
+          "internetMessageId": {
+            "type": "string"
+          },
+          "providerConversationId": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "json"
+          },
+          "senderSearch": {
+            "type": "text"
+          },
+          "recipientsSearch": {
+            "type": "text"
+          },
+          "recipients": {
+            "type": "json"
+          },
+          "replyTo": {
+            "type": "json"
+          },
+          "inReplyTo": {
+            "type": "string"
+          },
+          "references": {
+            "type": "json"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "text"
+          },
+          "text": {
+            "type": "text"
+          },
+          "html": {
+            "type": "text"
+          },
+          "note": {
+            "type": "text"
+          },
+          "contentStatus": {
+            "type": "string"
+          },
+          "contentError": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "receivedAt": {
+            "type": "datetimeTz"
+          },
+          "sentAt": {
+            "type": "datetimeTz"
+          },
+          "sortAt": {
+            "type": "datetimeTz"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "todo": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "json"
+          },
+          "draftConflict": {
+            "type": "json"
+          },
+          "draftSource": {
+            "type": "text"
+          },
+          "scheduledSubmissionId": {
+            "type": "string"
+          },
+          "remoteDraftFingerprint": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailDraftStates": {
+        "version": 1,
+        "name": "mailDraftStates",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerMessageId": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "closed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "mailMessageFolders": {
+        "version": 1,
+        "name": "mailMessageFolders",
+        "fields": {
+          "accountId": {
+            "type": "uuid"
+          },
+          "messageId": {
+            "type": "uuid"
+          },
+          "providerFolderId": {
+            "type": "string"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          },
+          "message": {
+            "type": "belongsTo",
+            "target": "mailMessages",
+            "targetKey": "id",
+            "foreignKey": "messageId"
+          }
+        }
+      },
+      "mailSyncStates": {
+        "version": 1,
+        "name": "mailSyncStates",
+        "fields": {
+          "accountId": {
+            "type": "uuid"
+          },
+          "cursor": {
+            "type": "json"
+          },
+          "lastSyncedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailSyncRuns": {
+        "version": 1,
+        "name": "mailSyncRuns",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "activeKey": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "policy": {
+            "type": "json"
+          },
+          "processedMessages": {
+            "type": "integer"
+          },
+          "processedPages": {
+            "type": "integer"
+          },
+          "historyCursor": {
+            "type": "text"
+          },
+          "historyStartedAt": {
+            "type": "datetimeTz"
+          },
+          "historyComplete": {
+            "type": "boolean"
+          },
+          "recovering": {
+            "type": "boolean"
+          },
+          "pendingMessages": {
+            "type": "integer"
+          },
+          "folderCursor": {
+            "type": "text"
+          },
+          "baselineCursor": {
+            "type": "json"
+          },
+          "changeCursor": {
+            "type": "json"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "error": {
+            "type": "json"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "completedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailSyncTombstones": {
+        "version": 1,
+        "name": "mailSyncTombstones",
+        "fields": {
+          "runId": {
+            "type": "uuid"
+          },
+          "providerMessageId": {
+            "type": "string"
+          }
+        },
+        "relations": {
+          "run": {
+            "type": "belongsTo",
+            "target": "mailSyncRuns",
+            "targetKey": "id",
+            "foreignKey": "runId"
+          }
+        }
+      },
+      "mailSubmissions": {
+        "version": 1,
+        "name": "mailSubmissions",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "idempotencyKey": {
+            "type": "string"
+          },
+          "requestFingerprint": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "providerMessageId": {
+            "type": "string"
+          },
+          "scheduledAt": {
+            "type": "datetimeTz"
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "composeInput": {
+            "type": "json"
+          },
+          "error": {
+            "type": "json"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailOutbox": {
+        "version": 1,
+        "name": "mailOutbox",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "type": {
+            "type": "string"
+          },
+          "aggregateId": {
+            "type": "uuid"
+          },
+          "deduplicationKey": {
+            "type": "string"
+          },
+          "payload": {
+            "type": "json"
+          },
+          "status": {
+            "type": "string"
+          },
+          "attempts": {
+            "type": "integer"
+          },
+          "availableAt": {
+            "type": "datetimeTz"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "publishedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailLabels": {
+        "version": 1,
+        "name": "mailLabels",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "ownerId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      },
+      "mailMessageLabels": {
+        "version": 1,
+        "name": "mailMessageLabels",
+        "fields": {
+          "messageId": {
+            "type": "uuid"
+          },
+          "labelId": {
+            "type": "uuid"
+          }
+        },
+        "relations": {
+          "message": {
+            "type": "belongsTo",
+            "target": "mailMessages",
+            "targetKey": "id",
+            "foreignKey": "messageId"
+          },
+          "label": {
+            "type": "belongsTo",
+            "target": "mailLabels",
+            "targetKey": "id",
+            "foreignKey": "labelId"
+          }
+        }
+      }
+    },
+    "metadataDown": {
+      "mailCredentials": null,
+      "mailOutboundAttachments": null,
+      "mailTemplates": null,
+      "mailAuthorizationStates": null,
+      "mailAccounts": null,
+      "mailAccountRemovals": null,
+      "mailPushSubscriptions": null,
+      "mailPushPending": null,
+      "mailIdentities": null,
+      "mailSignatures": null,
+      "mailFolders": null,
+      "mailMessages": null,
+      "mailDraftStates": null,
+      "mailMessageFolders": null,
+      "mailSyncStates": null,
+      "mailSyncRuns": null,
+      "mailSyncTombstones": null,
+      "mailSubmissions": null,
+      "mailOutbox": null,
+      "mailLabels": null,
+      "mailMessageLabels": null
+    }
+  },
+  {
+    "name": "202609200001_backfill_mail_conversations",
+    "hash": "32be2bd3fed90efbb34aa3ea77d24ce4cd8c193cdb7593f00e82e31a8b68cc08",
+    "sqliteUp": [],
+    "sqliteDown": [],
+    "postgresUp": [],
+    "postgresDown": [],
+    "metadataUp": {},
+    "metadataDown": {}
+  },
+  {
+    "name": "202609210001_normalize_mail_folders",
+    "hash": "cbad6233f37995a195da4616c2619d01b9036f8b5f7ef751eb6924f03503aec0",
+    "sqliteUp": [],
+    "sqliteDown": [],
+    "postgresUp": [],
+    "postgresDown": [],
+    "metadataUp": {},
+    "metadataDown": {}
+  },
+  {
+    "name": "202609260001_add_mail_sync_retry_attempts",
+    "hash": "e25cd0ddcff5775a68976b610f13d6ce68ba015dfe79770b59ec2479b2866cf8",
+    "sqliteUp": [
+      "alter table \"mail_sync_runs\" add column \"retry_attempts\" integer not null default '0'"
+    ],
+    "sqliteDown": [
+      "ALTER TABLE mail_sync_runs DROP COLUMN retry_attempts"
+    ],
+    "postgresUp": [
+      "alter table \"mail_sync_runs\" add column \"retry_attempts\" integer not null default '0'"
+    ],
+    "postgresDown": [
+      "alter table \"mail_sync_runs\" drop column \"retry_attempts\""
+    ],
+    "metadataUp": {
+      "mailSyncRuns": {
+        "version": 1,
+        "name": "mailSyncRuns",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "activeKey": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "policy": {
+            "type": "json"
+          },
+          "processedMessages": {
+            "type": "integer"
+          },
+          "processedPages": {
+            "type": "integer"
+          },
+          "historyCursor": {
+            "type": "text"
+          },
+          "historyStartedAt": {
+            "type": "datetimeTz"
+          },
+          "historyComplete": {
+            "type": "boolean"
+          },
+          "recovering": {
+            "type": "boolean"
+          },
+          "pendingMessages": {
+            "type": "integer"
+          },
+          "folderCursor": {
+            "type": "text"
+          },
+          "baselineCursor": {
+            "type": "json"
+          },
+          "changeCursor": {
+            "type": "json"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "error": {
+            "type": "json"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "completedAt": {
+            "type": "datetimeTz"
+          },
+          "retryAttempts": {
+            "type": "integer"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      }
+    },
+    "metadataDown": {
+      "mailSyncRuns": {
+        "version": 1,
+        "name": "mailSyncRuns",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "requestedBy": {
+            "type": "string"
+          },
+          "mode": {
+            "type": "string"
+          },
+          "phase": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "activeKey": {
+            "type": "string"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "policy": {
+            "type": "json"
+          },
+          "processedMessages": {
+            "type": "integer"
+          },
+          "processedPages": {
+            "type": "integer"
+          },
+          "historyCursor": {
+            "type": "text"
+          },
+          "historyStartedAt": {
+            "type": "datetimeTz"
+          },
+          "historyComplete": {
+            "type": "boolean"
+          },
+          "recovering": {
+            "type": "boolean"
+          },
+          "pendingMessages": {
+            "type": "integer"
+          },
+          "folderCursor": {
+            "type": "text"
+          },
+          "baselineCursor": {
+            "type": "json"
+          },
+          "changeCursor": {
+            "type": "json"
+          },
+          "leaseToken": {
+            "type": "string"
+          },
+          "leaseExpiresAt": {
+            "type": "datetimeTz"
+          },
+          "error": {
+            "type": "json"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "completedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "202610090001_mail_create_message_participants",
+    "hash": "8cbc894973a532c79aacb638cce4a687d316e1ba7f0043a7ed7d13b268b61155",
+    "sqliteUp": [
+      "create table \"mail_message_participants\" (\"message_id\" char(36) not null, \"account_id\" char(36) not null, \"role\" varchar(4) not null, \"address\" varchar(320) not null, \"domain\" varchar(253) not null, constraint \"fk_mail_message_participants_message_id_mail_messages\" foreign key(\"message_id\") references \"mail_messages\"(\"id\") on delete CASCADE, constraint \"mail_participants_pk\" primary key (\"message_id\", \"role\", \"address\"))",
+      "create index \"mail_participants_address_idx\" on \"mail_message_participants\" (\"account_id\", \"address\", \"message_id\")",
+      "create index \"mail_participants_domain_idx\" on \"mail_message_participants\" (\"account_id\", \"domain\", \"message_id\")"
+    ],
+    "sqliteDown": [
+      "drop table \"mail_message_participants\""
+    ],
+    "postgresUp": [
+      "create table \"mail_message_participants\" (\"message_id\" uuid not null, \"account_id\" uuid not null, \"role\" varchar(4) not null, \"address\" varchar(320) not null, \"domain\" varchar(253) not null, constraint \"mail_participants_pk\" primary key (\"message_id\", \"role\", \"address\"))",
+      "alter table \"mail_message_participants\" add constraint \"fk_mail_message_participants_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_participants_address_idx\" on \"mail_message_participants\" (\"account_id\", \"address\", \"message_id\")",
+      "create index \"mail_participants_domain_idx\" on \"mail_message_participants\" (\"account_id\", \"domain\", \"message_id\")"
+    ],
+    "postgresDown": [
+      "drop table \"mail_message_participants\""
+    ],
+    "metadataUp": {
+      "mailMessageParticipants": {
+        "version": 1,
+        "name": "mailMessageParticipants",
+        "fields": {
+          "messageId": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "role": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "domain": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "metadataDown": {
+      "mailMessageParticipants": null
+    }
+  },
+  {
+    "name": "202610250001_mail_imap_message_locations",
+    "hash": "f6acd8d5eb6f70a99bf725b33930720f4510d5da11d7744d1e26c2125526854a",
+    "sqliteUp": [
+      "alter table \"mail_messages\" add column \"imap_id_source\" varchar(20)",
+      "alter table \"mail_messages\" add column \"provider_draft_message_id_source\" varchar(20)",
+      "alter table \"mail_messages\" add column \"imap_orphan_run_id\" char(36)",
+      "CREATE TABLE \"mail_rebuild_mail_messages\" (\"id\" char(36), \"account_id\" char(36) NOT NULL, \"provider_message_id\" varchar(500) NOT NULL, \"provider_draft_id\" varchar(500), \"provider_draft_message_id\" varchar(500), \"internet_message_id\" text, \"provider_conversation_id\" varchar(500), \"sender\" json, \"sender_search\" text, \"recipients_search\" text, \"recipients\" json NOT NULL, \"reply_to\" json NOT NULL, \"in_reply_to\" varchar(1000), \"references\" json NOT NULL, \"subject\" varchar(2000) NOT NULL, \"preview\" text, \"text\" text, \"html\" text, \"note\" text, \"content_status\" varchar(20) NOT NULL DEFAULT 'complete', \"content_error\" varchar(100), \"size\" integer, \"received_at\" text, \"sent_at\" text, \"sort_at\" text NOT NULL, \"read\" boolean NOT NULL DEFAULT '0', \"starred\" boolean NOT NULL DEFAULT '0', \"draft\" boolean NOT NULL DEFAULT '0', \"todo\" boolean NOT NULL DEFAULT '0', \"attachments\" json NOT NULL, \"draft_conflict\" json, \"draft_source\" text NULL, \"scheduled_submission_id\" varchar(255) NULL, \"remote_draft_fingerprint\" varchar(64) NULL, \"created_at\" text NOT NULL, \"updated_at\" text NOT NULL, \"imap_id_source\" varchar(20), \"provider_draft_message_id_source\" varchar(20), \"imap_orphan_run_id\" char(36), CONSTRAINT \"fk_mail_messages_account_id_mail_accounts\" FOREIGN KEY (\"account_id\") REFERENCES \"mail_accounts\" (\"id\") ON DELETE CASCADE, CONSTRAINT \"idx_mail_messages_id\" PRIMARY KEY (\"id\"))",
+      "CREATE UNIQUE INDEX \"mail_messages_account_provider_unique\" on \"mail_messages\" (\"account_id\", \"provider_message_id\")",
+      "CREATE INDEX \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "CREATE INDEX \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "CREATE INDEX \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "CREATE INDEX \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "create unique index \"mail_messages_account_id_unique\" on \"mail_messages\" (\"account_id\", \"id\")",
+      "create table \"mail_message_imap_locations\" (\"id\" char(36), \"account_id\" char(36) not null, \"message_id\" char(36) not null, \"provider_folder_id\" varchar(500) not null, \"uid_validity\" varchar(10) not null, \"uid\" bigint not null, \"status\" varchar(10) not null, \"invalidation_reason\" varchar(40), \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"received_at\" text, \"created_at\" text not null, \"updated_at\" text not null, constraint \"mail_imap_locations_message_fk\" foreign key(\"account_id\", \"message_id\") references \"mail_messages\"(\"account_id\", \"id\") on delete CASCADE, constraint \"idx_mail_message_imap_locations_id\" primary key (\"id\"))",
+      "create unique index \"mail_imap_locations_tuple_unique\" on \"mail_message_imap_locations\" (\"account_id\", \"provider_folder_id\", \"uid_validity\", \"uid\")",
+      "create index \"mail_imap_locations_message_idx\" on \"mail_message_imap_locations\" (\"account_id\", \"message_id\")"
+    ],
+    "sqliteDown": [
+      "drop table \"mail_message_imap_locations\"",
+      "CREATE TABLE \"mail_rebuild_mail_messages\" (\"id\" char(36), \"account_id\" char(36) NOT NULL, \"provider_message_id\" varchar(500) NOT NULL, \"provider_draft_id\" varchar(500), \"provider_draft_message_id\" varchar(500), \"internet_message_id\" varchar(1000), \"provider_conversation_id\" varchar(500), \"sender\" json, \"sender_search\" text, \"recipients_search\" text, \"recipients\" json NOT NULL, \"reply_to\" json NOT NULL, \"in_reply_to\" varchar(1000), \"references\" json NOT NULL, \"subject\" varchar(2000) NOT NULL, \"preview\" text, \"text\" text, \"html\" text, \"note\" text, \"content_status\" varchar(20) NOT NULL DEFAULT 'complete', \"content_error\" varchar(100), \"size\" integer, \"received_at\" text, \"sent_at\" text, \"sort_at\" text NOT NULL, \"read\" boolean NOT NULL DEFAULT '0', \"starred\" boolean NOT NULL DEFAULT '0', \"draft\" boolean NOT NULL DEFAULT '0', \"todo\" boolean NOT NULL DEFAULT '0', \"attachments\" json NOT NULL, \"draft_conflict\" json, \"draft_source\" text NULL, \"scheduled_submission_id\" varchar(255) NULL, \"remote_draft_fingerprint\" varchar(64) NULL, \"created_at\" text NOT NULL, \"updated_at\" text NOT NULL, CONSTRAINT \"fk_mail_messages_account_id_mail_accounts\" FOREIGN KEY (\"account_id\") REFERENCES \"mail_accounts\" (\"id\") ON DELETE CASCADE, CONSTRAINT \"idx_mail_messages_id\" PRIMARY KEY (\"id\"))",
+      "CREATE UNIQUE INDEX \"mail_messages_account_provider_unique\" on \"mail_messages\" (\"account_id\", \"provider_message_id\")",
+      "CREATE INDEX \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "CREATE INDEX \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "CREATE INDEX \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "CREATE INDEX \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "CREATE INDEX \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "CREATE UNIQUE INDEX \"mail_messages_account_id_unique\" on \"mail_messages\" (\"account_id\", \"id\")",
+      "drop index \"mail_messages_account_id_unique\""
+    ],
+    "postgresUp": [
+      "alter table \"mail_messages\" add column \"imap_id_source\" varchar(20), add column \"provider_draft_message_id_source\" varchar(20), add column \"imap_orphan_run_id\" uuid",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" drop default",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" drop not null",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" type text using (\"internet_message_id\"::text)",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_id_unique\" unique (\"account_id\", \"id\")",
+      "create table \"mail_message_imap_locations\" (\"id\" uuid, \"account_id\" uuid not null, \"message_id\" uuid not null, \"provider_folder_id\" varchar(500) not null, \"uid_validity\" varchar(10) not null, \"uid\" bigint not null, \"status\" varchar(10) not null, \"invalidation_reason\" varchar(40), \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"received_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_message_imap_locations_id\" primary key (\"id\"))",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_tuple_unique\" unique (\"account_id\", \"provider_folder_id\", \"uid_validity\", \"uid\")",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_message_fk\" foreign key (\"account_id\", \"message_id\") references \"mail_messages\" (\"account_id\", \"id\") on delete CASCADE",
+      "create index \"mail_imap_locations_message_idx\" on \"mail_message_imap_locations\" (\"account_id\", \"message_id\")"
+    ],
+    "postgresDown": [
+      "drop table \"mail_message_imap_locations\"",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" drop default",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" drop not null",
+      "alter table \"mail_messages\" alter column \"internet_message_id\" type varchar(1000) using (\"internet_message_id\"::varchar(1000))",
+      "alter table \"mail_messages\" drop column \"imap_id_source\"",
+      "alter table \"mail_messages\" drop column \"provider_draft_message_id_source\"",
+      "alter table \"mail_messages\" drop column \"imap_orphan_run_id\"",
+      "alter table \"mail_messages\" drop constraint \"mail_messages_account_id_unique\""
+    ],
+    "metadataUp": {
+      "mailMessages": {
+        "version": 1,
+        "name": "mailMessages",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerMessageId": {
+            "type": "string"
+          },
+          "providerDraftId": {
+            "type": "string"
+          },
+          "providerDraftMessageId": {
+            "type": "string"
+          },
+          "providerConversationId": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "json"
+          },
+          "senderSearch": {
+            "type": "text"
+          },
+          "recipientsSearch": {
+            "type": "text"
+          },
+          "recipients": {
+            "type": "json"
+          },
+          "replyTo": {
+            "type": "json"
+          },
+          "inReplyTo": {
+            "type": "string"
+          },
+          "references": {
+            "type": "json"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "text"
+          },
+          "text": {
+            "type": "text"
+          },
+          "html": {
+            "type": "text"
+          },
+          "note": {
+            "type": "text"
+          },
+          "contentStatus": {
+            "type": "string"
+          },
+          "contentError": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "receivedAt": {
+            "type": "datetimeTz"
+          },
+          "sentAt": {
+            "type": "datetimeTz"
+          },
+          "sortAt": {
+            "type": "datetimeTz"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "todo": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "json"
+          },
+          "draftConflict": {
+            "type": "json"
+          },
+          "draftSource": {
+            "type": "text"
+          },
+          "scheduledSubmissionId": {
+            "type": "string"
+          },
+          "remoteDraftFingerprint": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "internetMessageId": {
+            "type": "text"
+          },
+          "imapIdSource": {
+            "type": "string"
+          },
+          "providerDraftMessageIdSource": {
+            "type": "string"
+          },
+          "imapOrphanRunId": {
+            "type": "uuid"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailMessageImapLocations": {
+        "version": 1,
+        "name": "mailMessageImapLocations",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "messageId": {
+            "type": "uuid"
+          },
+          "providerFolderId": {
+            "type": "string"
+          },
+          "uidValidity": {
+            "type": "string"
+          },
+          "uid": {
+            "type": "bigInt"
+          },
+          "status": {
+            "type": "string"
+          },
+          "invalidationReason": {
+            "type": "string"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "receivedAt": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        }
+      }
+    },
+    "metadataDown": {
+      "mailMessages": {
+        "version": 1,
+        "name": "mailMessages",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "providerMessageId": {
+            "type": "string"
+          },
+          "providerDraftId": {
+            "type": "string"
+          },
+          "providerDraftMessageId": {
+            "type": "string"
+          },
+          "providerConversationId": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "json"
+          },
+          "senderSearch": {
+            "type": "text"
+          },
+          "recipientsSearch": {
+            "type": "text"
+          },
+          "recipients": {
+            "type": "json"
+          },
+          "replyTo": {
+            "type": "json"
+          },
+          "inReplyTo": {
+            "type": "string"
+          },
+          "references": {
+            "type": "json"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "text"
+          },
+          "text": {
+            "type": "text"
+          },
+          "html": {
+            "type": "text"
+          },
+          "note": {
+            "type": "text"
+          },
+          "contentStatus": {
+            "type": "string"
+          },
+          "contentError": {
+            "type": "string"
+          },
+          "size": {
+            "type": "integer"
+          },
+          "receivedAt": {
+            "type": "datetimeTz"
+          },
+          "sentAt": {
+            "type": "datetimeTz"
+          },
+          "sortAt": {
+            "type": "datetimeTz"
+          },
+          "read": {
+            "type": "boolean"
+          },
+          "starred": {
+            "type": "boolean"
+          },
+          "draft": {
+            "type": "boolean"
+          },
+          "todo": {
+            "type": "boolean"
+          },
+          "attachments": {
+            "type": "json"
+          },
+          "draftConflict": {
+            "type": "json"
+          },
+          "draftSource": {
+            "type": "text"
+          },
+          "scheduledSubmissionId": {
+            "type": "string"
+          },
+          "remoteDraftFingerprint": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "internetMessageId": {
+            "type": "string"
+          }
+        },
+        "relations": {
+          "account": {
+            "type": "belongsTo",
+            "target": "mailAccounts",
+            "targetKey": "id",
+            "foreignKey": "accountId"
+          }
+        }
+      },
+      "mailMessageImapLocations": null
+    }
+  },
+  {
+    "name": "202611180001_mail_account_sync_folders",
+    "hash": "6536f6825fc9bd1af63662435d0e79b8191bf5907c750c9f371525a1730b55a2",
+    "sqliteUp": [
+      "alter table \"mail_accounts\" add column \"sync_folder_ids\" json",
+      "alter table \"mail_authorization_states\" add column \"sync_folder_ids\" json"
+    ],
+    "sqliteDown": [
+      "ALTER TABLE mail_authorization_states DROP COLUMN sync_folder_ids",
+      "ALTER TABLE mail_accounts DROP COLUMN sync_folder_ids"
+    ],
+    "postgresUp": [
+      "alter table \"mail_accounts\" add column \"sync_folder_ids\" json",
+      "alter table \"mail_authorization_states\" add column \"sync_folder_ids\" json"
+    ],
+    "postgresDown": [
+      "alter table \"mail_authorization_states\" drop column \"sync_folder_ids\"",
+      "alter table \"mail_accounts\" drop column \"sync_folder_ids\""
+    ],
+    "metadataUp": {
+      "mailAuthorizationStates": {
+        "version": 1,
+        "name": "mailAuthorizationStates",
+        "fields": {
+          "stateHash": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "redirectUri": {
+            "type": "string"
+          },
+          "verifierCredentialReference": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "consumedAt": {
+            "type": "datetimeTz"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "syncFolderIds": {
+            "type": "json"
+          }
+        },
+        "relations": {}
+      },
+      "mailAccounts": {
+        "version": 1,
+        "name": "mailAccounts",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "credentialReference": {
+            "type": "string"
+          },
+          "authorizationSubject": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "status": {
+            "type": "string"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "automaticSyncIntervalMinutes": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          },
+          "syncFolderIds": {
+            "type": "json"
+          }
+        },
+        "relations": {}
+      }
+    },
+    "metadataDown": {
+      "mailAuthorizationStates": {
+        "version": 1,
+        "name": "mailAuthorizationStates",
+        "fields": {
+          "stateHash": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "redirectUri": {
+            "type": "string"
+          },
+          "verifierCredentialReference": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "consumedAt": {
+            "type": "datetimeTz"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {}
+      },
+      "mailAccounts": {
+        "version": 1,
+        "name": "mailAccounts",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "displayName": {
+            "type": "string"
+          },
+          "credentialReference": {
+            "type": "string"
+          },
+          "authorizationSubject": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "status": {
+            "type": "string"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "automaticSyncIntervalMinutes": {
+            "type": "integer"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "updatedAt": {
+            "type": "datetimeTz"
+          }
+        },
+        "relations": {}
+      }
+    }
+  },
+  {
+    "name": "202611210001_mail_log_created_indexes",
+    "hash": "7e1e0d8518c3cc8ae054ad6cd7df676bd014d4759ec6541522737c9756d9b3cc",
+    "sqliteUp": [
+      "create index \"mail_sync_runs_created_id_idx\" on \"mail_sync_runs\" (\"created_at\", \"id\")",
+      "create index \"mail_submissions_created_id_idx\" on \"mail_submissions\" (\"created_at\", \"id\")"
+    ],
+    "sqliteDown": [
+      "drop index \"mail_submissions_created_id_idx\"",
+      "drop index \"mail_sync_runs_created_id_idx\""
+    ],
+    "postgresUp": [
+      "create index \"mail_sync_runs_created_id_idx\" on \"mail_sync_runs\" (\"created_at\", \"id\")",
+      "create index \"mail_submissions_created_id_idx\" on \"mail_submissions\" (\"created_at\", \"id\")"
+    ],
+    "postgresDown": [
+      "drop index \"mail_submissions_created_id_idx\"",
+      "drop index \"mail_sync_runs_created_id_idx\""
+    ],
+    "metadataUp": {},
+    "metadataDown": {}
+  },
+  {
+    "name": "202612130002_mail_grants",
+    "hash": "31480925424976d319ff5c7defda5ac1777a378766965f902694cf9e547dfef6",
+    "sqliteUp": [
+      "create table \"mail_authorization_journal\" (\"key\" varchar(128) not null, \"value\" json not null, \"updated_at\" text not null, constraint \"idx_mail_authorization_journal_key\" primary key (\"key\"))"
+    ],
+    "sqliteDown": [
+      "drop table \"mail_authorization_journal\""
+    ],
+    "postgresUp": [
+      "create table \"mail_authorization_journal\" (\"key\" varchar(128) not null, \"value\" json not null, \"updated_at\" timestamp(3) without time zone not null, constraint \"idx_mail_authorization_journal_key\" primary key (\"key\"))"
+    ],
+    "postgresDown": [
+      "drop table \"mail_authorization_journal\""
+    ],
+    "metadataUp": {
+      "mailAuthorizationJournal": {
+        "version": 1,
+        "name": "mailAuthorizationJournal",
+        "fields": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "json"
+          },
+          "updatedAt": {
+            "type": "datetime"
+          }
+        }
+      }
+    },
+    "metadataDown": {
+      "mailAuthorizationJournal": null
+    }
+  },
+  {
+    "name": "202612180001_mail_authorization_browser_binding",
+    "hash": "fece7ade4cb3058330e11fb37a6de03424bacf9b5b21f7b32206899a02cd53b3",
+    "sqliteUp": [
+      "alter table \"mail_authorization_states\" add column \"browser_binding_hash\" varchar(64)"
+    ],
+    "sqliteDown": [
+      "ALTER TABLE mail_authorization_states DROP COLUMN browser_binding_hash"
+    ],
+    "postgresUp": [
+      "alter table \"mail_authorization_states\" add column \"browser_binding_hash\" varchar(64)"
+    ],
+    "postgresDown": [
+      "alter table \"mail_authorization_states\" drop column \"browser_binding_hash\""
+    ],
+    "metadataUp": {
+      "mailAuthorizationStates": {
+        "version": 1,
+        "name": "mailAuthorizationStates",
+        "fields": {
+          "stateHash": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "redirectUri": {
+            "type": "string"
+          },
+          "verifierCredentialReference": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "consumedAt": {
+            "type": "datetimeTz"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "syncFolderIds": {
+            "type": "json"
+          },
+          "browserBindingHash": {
+            "type": "string"
+          }
+        },
+        "relations": {}
+      }
+    },
+    "metadataDown": {
+      "mailAuthorizationStates": {
+        "version": 1,
+        "name": "mailAuthorizationStates",
+        "fields": {
+          "stateHash": {
+            "type": "string"
+          },
+          "userId": {
+            "type": "string"
+          },
+          "providerType": {
+            "type": "string"
+          },
+          "providerName": {
+            "type": "string"
+          },
+          "redirectUri": {
+            "type": "string"
+          },
+          "verifierCredentialReference": {
+            "type": "string"
+          },
+          "scopes": {
+            "type": "json"
+          },
+          "expiresAt": {
+            "type": "datetimeTz"
+          },
+          "consumedAt": {
+            "type": "datetimeTz"
+          },
+          "initialSyncReceivedAfter": {
+            "type": "datetimeTz"
+          },
+          "createdAt": {
+            "type": "datetimeTz"
+          },
+          "syncFolderIds": {
+            "type": "json"
+          }
+        },
+        "relations": {}
+      }
+    }
+  },
+  {
+    "name": "202612180002_mail_storage_limits",
+    "hash": "a60f6bcd9a12d463058e8f292823f814ae0978417288e21b46c9ba88637926a1",
+    "sqliteUp": [
+      "CREATE TABLE \"mail_rebuild_mail_draft_states\" (\"id\" char(36), \"account_id\" char(36) NOT NULL, \"provider_message_id\" varchar(500) NOT NULL, \"revision\" integer NOT NULL DEFAULT '0', \"closed\" boolean NOT NULL DEFAULT '0', CONSTRAINT \"fk_mail_draft_states_account_id_mail_accounts\" FOREIGN KEY (\"account_id\") REFERENCES \"mail_accounts\" (\"id\") ON DELETE CASCADE, CONSTRAINT \"idx_mail_draft_states_id\" PRIMARY KEY (\"id\"))",
+      "CREATE UNIQUE INDEX \"mail_draft_states_identity\" on \"mail_draft_states\" (\"account_id\", \"provider_message_id\")",
+      "create index \"mail_submit_actor_status_idx\" on \"mail_submissions\" (\"requested_by\", \"status\", \"id\")"
+    ],
+    "sqliteDown": [
+      "drop index \"mail_submit_actor_status_idx\"",
+      "CREATE TABLE \"mail_rebuild_mail_draft_states\" (\"id\" char(36), \"account_id\" char(36) NOT NULL, \"provider_message_id\" varchar(255) NOT NULL, \"revision\" integer NOT NULL DEFAULT '0', \"closed\" boolean NOT NULL DEFAULT '0', CONSTRAINT \"fk_mail_draft_states_account_id_mail_accounts\" FOREIGN KEY (\"account_id\") REFERENCES \"mail_accounts\" (\"id\") ON DELETE CASCADE, CONSTRAINT \"idx_mail_draft_states_id\" PRIMARY KEY (\"id\"))",
+      "CREATE UNIQUE INDEX \"mail_draft_states_identity\" on \"mail_draft_states\" (\"account_id\", \"provider_message_id\")"
+    ],
+    "postgresUp": [
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" drop default",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" drop not null",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" type varchar(500) using (\"provider_message_id\"::varchar(500))",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" set not null",
+      "create index \"mail_submit_actor_status_idx\" on \"mail_submissions\" (\"requested_by\", \"status\", \"id\")"
+    ],
+    "postgresDown": [
+      "drop index \"mail_submit_actor_status_idx\"",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" drop default",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" drop not null",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" type varchar(255) using (\"provider_message_id\"::varchar(255))",
+      "alter table \"mail_draft_states\" alter column \"provider_message_id\" set not null"
+    ],
+    "metadataUp": {
+      "mailDraftStates": {
+        "version": 1,
+        "name": "mailDraftStates",
+        "fields": {
+          "id": {
+            "type": "uuid"
+          },
+          "accountId": {
+            "type": "uuid"
+          },
+          "revision": {
+            "type": "integer"
+          },
+          "closed": {
+            "type": "boolean"
+          },
+          "providerMessageId": {
+            "type": "string"
+          }
+        },
+        "relations": {}
+      }
+    },
+    "metadataDown": {}
+  },
+  {
+    "name": "202612240001_mail_message_list_indexes",
+    "hash": "da80b6e19854f4c9d9ef045c4f05743a09bb9655a696b1dad0751ea93de7702a",
+    "sqliteUp": [
+      "create index \"mail_messages_account_draft_read_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_draft_copy_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"provider_draft_message_id\")"
+    ],
+    "sqliteDown": [
+      "drop index \"mail_messages_account_draft_copy_idx\"",
+      "drop index \"mail_messages_account_draft_read_idx\""
+    ],
+    "postgresUp": [
+      "create index \"mail_messages_account_draft_read_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_draft_copy_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"provider_draft_message_id\")"
+    ],
+    "postgresDown": [
+      "drop index \"mail_messages_account_draft_copy_idx\"",
+      "drop index \"mail_messages_account_draft_read_idx\""
+    ],
+    "metadataUp": {},
+    "metadataDown": {}
+  }
+]

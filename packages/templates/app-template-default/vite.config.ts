@@ -31,6 +31,19 @@ export default createAppViteConfig(async (environment) => {
     root: __dirname,
     ...(command === 'build' ? { base: env.CDN_BASE_URL?.trim() || './' } : {}),
     plugins: [
+      env.VITE_CUSTOMER_FEEDBACK === 'true' && {
+        name: 'customer-feedback',
+        transformIndexHtml: {
+          order: 'pre',
+          handler: () => [
+            {
+              tag: 'script',
+              attrs: { src: '/customer-feedback.js', defer: true },
+              injectTo: 'body',
+            },
+          ],
+        },
+      },
       ...(await loadAppVitePlugins({ appRoot: __dirname, environment })),
       ...(devClientConfig ? [devClientConfig] : []),
     ],

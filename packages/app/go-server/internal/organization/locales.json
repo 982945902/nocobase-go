@@ -1,0 +1,254 @@
+{
+  "en-US": {
+    "head": "Department manager",
+    "member": "Member",
+    "join": [
+      "Join: {path}",
+      "Join: {path} (primary)",
+      "Join: {path}, as department manager",
+      "Join: {path} (primary), as department manager"
+    ],
+    "leave": "Leave: {path}",
+    "main": "Primary department changes to: {path}",
+    "becomeHead": "Becomes department manager: {path}",
+    "leaveHead": "No longer department manager: {path}",
+    "headReplaced": "{person}, the current department manager of “{department}”, becomes a regular member",
+    "noHead": "“{department}” will have no department manager",
+    "noDepartment": "{person} will no longer belong to any department and will appear under “No department”",
+    "fromNone": "{person}: No department → {to}",
+    "transferEnd": "{person}: {from} → {to}, leaves {from}",
+    "transferKeep": "{person}: {from} → {to}, keeps {from} as another department",
+    "skipped": "{person}: the primary department is already here, skipped"
+  },
+  "zh-CN": {
+    "head": "部门负责人",
+    "member": "成员",
+    "join": [
+      "加入：{path}",
+      "加入：{path}（主部门）",
+      "加入：{path}，担任负责人",
+      "加入：{path}（主部门），担任负责人"
+    ],
+    "leave": "移出：{path}",
+    "main": "主部门改为：{path}",
+    "becomeHead": "设为负责人：{path}",
+    "leaveHead": "不再是负责人：{path}",
+    "headReplaced": "「{department}」现在的负责人{person}会改为普通成员",
+    "noHead": "「{department}」将没有负责人",
+    "noDepartment": "{person}不再属于任何部门，会出现在「未分配部门」里",
+    "fromNone": "{person}：未分配部门 → {to}",
+    "transferEnd": "{person}：{from} → {to}，移出{from}",
+    "transferKeep": "{person}：{from} → {to}，{from}保留为其他部门",
+    "skipped": "{person}：主部门已经是这里，跳过"
+  },
+  "zh-TW": {
+    "head": "部門負責人",
+    "member": "成員",
+    "join": [
+      "加入：{path}",
+      "加入：{path}（主要部門）",
+      "加入：{path}，擔任負責人",
+      "加入：{path}（主要部門），擔任負責人"
+    ],
+    "leave": "移出：{path}",
+    "main": "主要部門改為：{path}",
+    "becomeHead": "設為負責人：{path}",
+    "leaveHead": "不再是負責人：{path}",
+    "headReplaced": "「{department}」目前的負責人{person}會改為一般成員",
+    "noHead": "「{department}」將沒有負責人",
+    "noDepartment": "{person}不再屬於任何部門，會出現在「未分配部門」中",
+    "fromNone": "{person}：未分配部門 → {to}",
+    "transferEnd": "{person}：{from} → {to}，移出{from}",
+    "transferKeep": "{person}：{from} → {to}，{from}保留為其他部門",
+    "skipped": "{person}：主要部門已經是這裡，略過"
+  },
+  "ja-JP": {
+    "head": "部署責任者",
+    "member": "メンバー",
+    "join": [
+      "追加：{path}",
+      "追加：{path}（主所属）",
+      "追加：{path}、部署責任者に設定",
+      "追加：{path}（主所属）、部署責任者に設定"
+    ],
+    "leave": "外れる部署：{path}",
+    "main": "新しい主所属：{path}",
+    "becomeHead": "部署責任者に設定：{path}",
+    "leaveHead": "部署責任者から外す：{path}",
+    "headReplaced": "「{department}」の現在の責任者「{person}」は、一般のメンバーになります",
+    "noHead": "「{department}」の部署責任者がいなくなります",
+    "noDepartment": "「{person}」はどの部署にも所属しなくなり、「部署未所属」に表示されます",
+    "fromNone": "{person}：部署未所属 → {to}",
+    "transferEnd": "{person}：{from} → {to}（{from}から外す）",
+    "transferKeep": "{person}：{from} → {to}（{from}はその他の所属として残す）",
+    "skipped": "{person}：すでに主所属のためスキップ"
+  },
+  "es-ES": {
+    "head": "Responsable del departamento",
+    "member": "Miembro",
+    "join": [
+      "Se une a: {path}",
+      "Se une a: {path} (principal)",
+      "Se une a: {path}, como responsable",
+      "Se une a: {path} (principal), como responsable"
+    ],
+    "leave": "Sale de: {path}",
+    "main": "El departamento principal pasa a ser: {path}",
+    "becomeHead": "Pasa a ser responsable: {path}",
+    "leaveHead": "Deja de ser responsable: {path}",
+    "headReplaced": "{person}, responsable actual de «{department}», pasa a ser miembro",
+    "noHead": "«{department}» se quedará sin responsable",
+    "noDepartment": "{person} ya no pertenecerá a ningún departamento y aparecerá en «Sin departamento»",
+    "fromNone": "{person}: Sin departamento → {to}",
+    "transferEnd": "{person}: {from} → {to}, sale de {from}",
+    "transferKeep": "{person}: {from} → {to}, mantiene {from} como otro departamento",
+    "skipped": "{person}: el departamento principal ya es este, se omite"
+  },
+  "pt-BR": {
+    "head": "Responsável pelo departamento",
+    "member": "Membro",
+    "join": [
+      "Entra em: {path}",
+      "Entra em: {path} (principal)",
+      "Entra em: {path}, como responsável",
+      "Entra em: {path} (principal), como responsável"
+    ],
+    "leave": "Sai de: {path}",
+    "main": "O departamento principal passa a ser: {path}",
+    "becomeHead": "Passa a ser responsável: {path}",
+    "leaveHead": "Deixa de ser responsável: {path}",
+    "headReplaced": "{person}, responsável atual de “{department}”, passa a ser membro",
+    "noHead": "“{department}” ficará sem responsável",
+    "noDepartment": "{person} não pertencerá mais a nenhum departamento e aparecerá em “Sem departamento”",
+    "fromNone": "{person}: Sem departamento → {to}",
+    "transferEnd": "{person}: {from} → {to}, sai de {from}",
+    "transferKeep": "{person}: {from} → {to}, mantém {from} como outro departamento",
+    "skipped": "{person}: o departamento principal já é este, ignorado"
+  },
+  "fr-FR": {
+    "head": "Responsable du service",
+    "member": "Membre",
+    "join": [
+      "Rejoint : {path}",
+      "Rejoint : {path} (principal)",
+      "Rejoint : {path}, comme responsable",
+      "Rejoint : {path} (principal), comme responsable"
+    ],
+    "leave": "Quitte : {path}",
+    "main": "Le service principal devient : {path}",
+    "becomeHead": "Devient responsable : {path}",
+    "leaveHead": "N’est plus responsable : {path}",
+    "headReplaced": "{person}, responsable actuel de « {department} », devient simple membre",
+    "noHead": "« {department} » n’aura plus de responsable",
+    "noDepartment": "{person} n’appartiendra plus à aucun service et apparaîtra dans « Sans service »",
+    "fromNone": "{person} : Sans service → {to}",
+    "transferEnd": "{person} : {from} → {to}, quitte {from}",
+    "transferKeep": "{person} : {from} → {to}, garde {from} comme autre service",
+    "skipped": "{person} : le service principal est déjà celui-ci, ignoré"
+  },
+  "de-DE": {
+    "head": "Abteilungsleitung",
+    "member": "Mitglied",
+    "join": [
+      "Beitritt: {path}",
+      "Beitritt: {path} (Hauptabteilung)",
+      "Beitritt: {path}, als Abteilungsleitung",
+      "Beitritt: {path} (Hauptabteilung), als Abteilungsleitung"
+    ],
+    "leave": "Austritt: {path}",
+    "main": "Neue Hauptabteilung: {path}",
+    "becomeHead": "Wird Abteilungsleitung: {path}",
+    "leaveHead": "Nicht mehr Abteilungsleitung: {path}",
+    "headReplaced": "{person}, die aktuelle Abteilungsleitung von „{department}“, wird normales Mitglied",
+    "noHead": "„{department}“ hat danach keine Abteilungsleitung",
+    "noDepartment": "{person} gehört danach keiner Abteilung mehr an und erscheint unter „Ohne Abteilung“",
+    "fromNone": "{person}: Ohne Abteilung → {to}",
+    "transferEnd": "{person}: {from} → {to}, verlässt {from}",
+    "transferKeep": "{person}: {from} → {to}, behält {from} als weitere Abteilung",
+    "skipped": "{person}: Die Hauptabteilung ist bereits diese, übersprungen"
+  },
+  "vi-VN": {
+    "head": "Trưởng phòng ban",
+    "member": "Thành viên",
+    "join": [
+      "Tham gia: {path}",
+      "Tham gia: {path} (chính)",
+      "Tham gia: {path}, làm trưởng phòng ban",
+      "Tham gia: {path} (chính), làm trưởng phòng ban"
+    ],
+    "leave": "Rời khỏi: {path}",
+    "main": "Phòng ban chính đổi thành: {path}",
+    "becomeHead": "Trở thành trưởng phòng ban: {path}",
+    "leaveHead": "Không còn là trưởng phòng ban: {path}",
+    "headReplaced": "{person}, trưởng phòng ban hiện tại của “{department}”, trở thành thành viên thường",
+    "noHead": "“{department}” sẽ không có trưởng phòng ban",
+    "noDepartment": "{person} sẽ không còn thuộc phòng ban nào và xuất hiện trong “Chưa có phòng ban”",
+    "fromNone": "{person}: Chưa có phòng ban → {to}",
+    "transferEnd": "{person}: {from} → {to}, rời {from}",
+    "transferKeep": "{person}: {from} → {to}, giữ {from} làm phòng ban khác",
+    "skipped": "{person}: phòng ban chính đã là phòng ban này, bỏ qua"
+  },
+  "ru-RU": {
+    "head": "Руководитель отдела",
+    "member": "Сотрудник",
+    "join": [
+      "Добавление в отдел: {path}",
+      "Добавление в отдел: {path} (основной)",
+      "Добавление в отдел: {path}, руководитель",
+      "Добавление в отдел: {path} (основной), руководитель"
+    ],
+    "leave": "Исключение из отдела: {path}",
+    "main": "Новый основной отдел: {path}",
+    "becomeHead": "Назначение руководителем: {path}",
+    "leaveHead": "Снятие с должности руководителя: {path}",
+    "headReplaced": "Текущий руководитель отдела «{department}» ({person}) станет обычным сотрудником",
+    "noHead": "Отдел «{department}» останется без руководителя",
+    "noDepartment": "{person}: сотрудник не будет состоять ни в одном отделе и появится в списке «Без отдела»",
+    "fromNone": "{person}: Без отдела → {to}",
+    "transferEnd": "{person}: {from} → {to}, исключение из отдела «{from}»",
+    "transferKeep": "{person}: {from} → {to}, «{from}» останется дополнительным отделом",
+    "skipped": "{person}: этот отдел уже основной, изменений не будет"
+  },
+  "ko-KR": {
+    "head": "부서장",
+    "member": "구성원",
+    "join": [
+      "추가: {path}",
+      "추가: {path}(주 소속)",
+      "추가: {path}, 부서장으로 지정",
+      "추가: {path}(주 소속), 부서장으로 지정"
+    ],
+    "leave": "제외: {path}",
+    "main": "새 주 소속: {path}",
+    "becomeHead": "부서장으로 지정: {path}",
+    "leaveHead": "부서장 지정 해제: {path}",
+    "headReplaced": "“{department}” 부서의 현재 부서장인 “{person}” 구성원이 일반 구성원이 됩니다",
+    "noHead": "“{department}” 부서의 부서장이 공석이 됩니다",
+    "noDepartment": "“{person}” 구성원은 모든 부서에서 제외되어 “부서 없음”에 표시됩니다",
+    "fromNone": "{person}: 부서 없음 → {to}",
+    "transferEnd": "{person}: {from} → {to}, {from}에서 제외",
+    "transferKeep": "{person}: {from} → {to}, {from}: 다른 소속 부서로 유지",
+    "skipped": "{person}: 이미 주 소속 부서이므로 건너뜀"
+  },
+  "id-ID": {
+    "head": "Manajer departemen",
+    "member": "Anggota",
+    "join": [
+      "Bergabung: {path}",
+      "Bergabung: {path} (utama)",
+      "Bergabung: {path}, sebagai manajer departemen",
+      "Bergabung: {path} (utama), sebagai manajer departemen"
+    ],
+    "leave": "Keluar: {path}",
+    "main": "Departemen utama menjadi: {path}",
+    "becomeHead": "Menjadi manajer departemen: {path}",
+    "leaveHead": "Tidak lagi manajer departemen: {path}",
+    "headReplaced": "{person}, manajer departemen “{department}” saat ini, menjadi anggota biasa",
+    "noHead": "“{department}” tidak akan memiliki manajer departemen",
+    "noDepartment": "{person} tidak lagi termasuk departemen mana pun dan akan muncul di “Tanpa departemen”",
+    "fromNone": "{person}: Tanpa departemen → {to}",
+    "transferEnd": "{person}: {from} → {to}, keluar dari {from}",
+    "transferKeep": "{person}: {from} → {to}, mempertahankan {from} sebagai departemen lain",
+    "skipped": "{person}: departemen utama sudah di sini, dilewati"
+  }
+}

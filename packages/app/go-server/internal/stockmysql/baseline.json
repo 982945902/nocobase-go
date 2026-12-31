@@ -1,0 +1,3300 @@
+{
+  "version": 1,
+  "appVersion": "3.0.0-beta.15",
+  "schema": [
+    {
+      "type": "table",
+      "name": "__nocobase_collection_metadata",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_collection_metadata` (\n  `name` varchar(191) NOT NULL,\n  `document` text NOT NULL,\n  `revision` bigint(20) NOT NULL,\n  `created_at` datetime NOT NULL,\n  `updated_at` datetime NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "__nocobase_collection_metadata_cache_8f1e6afc",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_collection_metadata_cache_8f1e6afc` (\n  `id` int(11) NOT NULL,\n  `version` varchar(36) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "__nocobase_migration_lock",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_migration_lock` (\n  `id` int(11) NOT NULL,\n  `locked_by` varchar(191) NOT NULL,\n  `locked_at` datetime NOT NULL,\n  `heartbeat_at` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "__nocobase_migrations",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_migrations` (\n  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `package_name` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `batch` int(11) NOT NULL,\n  `checksum` varchar(128) NOT NULL,\n  `executed_at` datetime NOT NULL,\n  `duration_ms` int(11) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `__nocobase_migrations_name_unique` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "__nocobase_seed_lock",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_seed_lock` (\n  `id` int(11) NOT NULL,\n  `locked_by` varchar(191) NOT NULL,\n  `locked_at` datetime NOT NULL,\n  `heartbeat_at` datetime DEFAULT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "__nocobase_seeds",
+      "table": "",
+      "sql": "CREATE TABLE `__nocobase_seeds` (\n  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,\n  `package_name` varchar(191) NOT NULL,\n  `name` varchar(191) NOT NULL,\n  `checksum` varchar(128) NOT NULL,\n  `executed_at` datetime NOT NULL,\n  `duration_ms` int(11) DEFAULT NULL,\n  `status` varchar(16) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `__nocobase_seeds_name_unique` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "account",
+      "table": "",
+      "sql": "CREATE TABLE `account` (\n  `id` varchar(64) NOT NULL,\n  `account_id` varchar(320) NOT NULL,\n  `provider_id` varchar(128) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `access_token` text DEFAULT NULL,\n  `refresh_token` text DEFAULT NULL,\n  `id_token` text DEFAULT NULL,\n  `access_token_expires_at` datetime(3) DEFAULT NULL,\n  `refresh_token_expires_at` datetime(3) DEFAULT NULL,\n  `scope` text DEFAULT NULL,\n  `password` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_account_provider_account` (`provider_id`,`account_id`),\n  KEY `idx_account_user` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_agents",
+      "table": "",
+      "sql": "CREATE TABLE `ag_agents` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text DEFAULT NULL,\n  `name_text` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`name_text`)),\n  `description_text` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`description_text`)),\n  `avatar` varchar(500) DEFAULT NULL,\n  `type` varchar(255) NOT NULL DEFAULT 'runner',\n  `model_entries` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`model_entries`)),\n  `instructions` text DEFAULT NULL,\n  `runner_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`runner_ids`)),\n  `actions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`actions`)),\n  `confirm_changes` varchar(255) NOT NULL DEFAULT 'larger',\n  `access` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `owner_user_id` varchar(64) NOT NULL,\n  `max_concurrent_runs` int(11) NOT NULL DEFAULT 2,\n  `max_attempts` int(11) NOT NULL DEFAULT 3,\n  `tool_policy` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tool_policy`)),\n  `last_claim_at` datetime(3) DEFAULT NULL,\n  `archived_at` datetime(3) DEFAULT NULL,\n  `revision` int(11) NOT NULL DEFAULT 1,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `source` varchar(16) DEFAULT NULL,\n  `status` varchar(16) NOT NULL DEFAULT 'enabled',\n  `tool` varchar(16) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `last_reported_at` datetime(3) DEFAULT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `chat_roles` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`chat_roles`)),\n  `action_scope` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_agents_archived_at` (`archived_at`),\n  KEY `ag_agents_source_status` (`source`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_authorization_journal",
+      "table": "",
+      "sql": "CREATE TABLE `ag_authorization_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_chat_attachments",
+      "table": "",
+      "sql": "CREATE TABLE `ag_chat_attachments` (\n  `id` char(36) NOT NULL,\n  `disk` varchar(255) NOT NULL,\n  `key` text NOT NULL,\n  `filename` text NOT NULL,\n  `ext` varchar(32) NOT NULL,\n  `mime_type` varchar(255) NOT NULL,\n  `size` bigint(20) NOT NULL,\n  `uploader_id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) DEFAULT NULL,\n  `message_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ag_chat_attachments_conversation_idx` (`conversation_id`,`message_id`),\n  KEY `ag_chat_attachments_uploader_idx` (`uploader_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_chat_preferences",
+      "table": "",
+      "sql": "CREATE TABLE `ag_chat_preferences` (\n  `user_id` varchar(64) NOT NULL,\n  `default_agent_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `online_agent` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`online_agent`)),\n  `runner_preference` varchar(16) DEFAULT NULL,\n  `effort` varchar(32) DEFAULT NULL,\n  PRIMARY KEY (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_conversation_links",
+      "table": "",
+      "sql": "CREATE TABLE `ag_conversation_links` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `kind` varchar(64) NOT NULL,\n  `target_id` varchar(255) NOT NULL,\n  `origin` varchar(16) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `ag_conversation_links_target_uq` (`conversation_id`,`kind`,`target_id`),\n  KEY `ag_conversation_links_kind_idx` (`kind`,`target_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_conversation_messages",
+      "table": "",
+      "sql": "CREATE TABLE `ag_conversation_messages` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `seq` int(11) NOT NULL,\n  `role` varchar(16) NOT NULL,\n  `content` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`content`)),\n  `search_text` text NOT NULL,\n  `tool_calls` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tool_calls`)),\n  `attachments` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`attachments`)),\n  `work_context` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`work_context`)),\n  `metadata` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '{}' CHECK (json_valid(`metadata`)),\n  `run_id` varchar(64) DEFAULT NULL,\n  `run_event_seq` int(11) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_conversation_messages_conversation_id_seq` (`conversation_id`,`seq`),\n  UNIQUE KEY `idx_ag_conversation_messages_run_id_run_event_seq` (`run_id`,`run_event_seq`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_conversation_shares",
+      "table": "",
+      "sql": "CREATE TABLE `ag_conversation_shares` (\n  `id` varchar(64) NOT NULL,\n  `conversation_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `cutoff_seq` int(11) NOT NULL,\n  `snapshot_at` datetime(3) NOT NULL,\n  `title` varchar(400) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `ag_conversation_share_user_uq` (`conversation_id`,`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_conversations",
+      "table": "",
+      "sql": "CREATE TABLE `ag_conversations` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL DEFAULT '0',\n  `mode` varchar(255) NOT NULL DEFAULT 'runner',\n  `model_service` varchar(100) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `fallback_from_agent_id` varchar(64) DEFAULT NULL,\n  `title` varchar(200) DEFAULT NULL,\n  `title_source` varchar(16) NOT NULL,\n  `category` varchar(16) NOT NULL,\n  `source` varchar(16) NOT NULL,\n  `read` tinyint(1) NOT NULL DEFAULT 1,\n  `thread` int(11) NOT NULL DEFAULT 0,\n  `last_seq` int(11) NOT NULL DEFAULT 0,\n  `sync_run_id` varchar(64) DEFAULT NULL,\n  `sync_seq` int(11) NOT NULL DEFAULT 0,\n  `last_message_at` datetime(3) NOT NULL,\n  `archived_at` datetime(3) DEFAULT NULL,\n  `locked_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `metadata` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`metadata`)),\n  `show_in_chat_list` tinyint(1) NOT NULL DEFAULT 1,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `seen_seq` int(11) NOT NULL DEFAULT 0,\n  `needs_you` varchar(16) DEFAULT NULL,\n  `needs_you_seq` int(11) DEFAULT NULL,\n  `needs_you_text` text DEFAULT NULL,\n  `noticed_seq` int(11) DEFAULT NULL,\n  `project_id` varchar(64) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_conversations_user_id_archived_at_last_message_at` (`user_id`,`archived_at`,`last_message_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_discovery_preferences",
+      "table": "",
+      "sql": "CREATE TABLE `ag_discovery_preferences` (\n  `key` varchar(256) NOT NULL,\n  `ignored` tinyint(1) NOT NULL DEFAULT 0,\n  `revision` int(11) NOT NULL DEFAULT 0,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_download_tokens",
+      "table": "",
+      "sql": "CREATE TABLE `ag_download_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `target` varchar(64) DEFAULT NULL,\n  `downloads` int(11) NOT NULL DEFAULT 0,\n  `expires_at` datetime(3) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_download_tokens_token_hash` (`token_hash`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_jobs",
+      "table": "",
+      "sql": "CREATE TABLE `ag_jobs` (\n  `id` varchar(64) NOT NULL,\n  `kind` varchar(64) NOT NULL,\n  `executor` varchar(32) NOT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'queued',\n  `priority` int(11) NOT NULL DEFAULT 0,\n  `attempt` int(11) NOT NULL DEFAULT 1,\n  `max_attempts` int(11) NOT NULL DEFAULT 2,\n  `title` varchar(500) DEFAULT NULL,\n  `subject_kind` varchar(32) DEFAULT NULL,\n  `subject_id` varchar(64) DEFAULT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `via` varchar(16) NOT NULL,\n  `runner_ids` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`runner_ids`)),\n  `runner_id` varchar(64) DEFAULT NULL,\n  `held_by` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`held_by`)),\n  `spec` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`spec`)),\n  `requires` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`requires`)),\n  `result` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`result`)),\n  `exit_code` int(11) DEFAULT NULL,\n  `sha` varchar(64) DEFAULT NULL,\n  `available_at` datetime(3) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `dispatched_at` datetime(3) DEFAULT NULL,\n  `started_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `last_activity_at` datetime(3) DEFAULT NULL,\n  `cancel_requested_at` datetime(3) DEFAULT NULL,\n  `cancelled_by_id` varchar(64) DEFAULT NULL,\n  `failure_reason` varchar(32) DEFAULT NULL,\n  `failure_detail` text DEFAULT NULL,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `claim_failures` int(11) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_jobs_status_priority_created_at` (`status`,`priority`,`created_at`),\n  KEY `idx_ag_jobs_runner_id_status` (`runner_id`,`status`),\n  KEY `idx_ag_jobs_subject_kind_subject_id` (`subject_kind`,`subject_id`),\n  KEY `idx_ag_jobs_kind_created_at` (`kind`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_model_prices",
+      "table": "",
+      "sql": "CREATE TABLE `ag_model_prices` (\n  `id` varchar(64) NOT NULL,\n  `tool` varchar(16) NOT NULL,\n  `model_service` varchar(64) DEFAULT NULL,\n  `model` varchar(200) NOT NULL,\n  `input_per_m` double NOT NULL DEFAULT 0,\n  `output_per_m` double NOT NULL DEFAULT 0,\n  `cache_read_per_m` double NOT NULL DEFAULT 0,\n  `cache_write_per_m` double NOT NULL DEFAULT 0,\n  `currency` varchar(8) NOT NULL,\n  `note` varchar(500) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_model_prices_tool_model` (`tool`,`model`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_model_services",
+      "table": "",
+      "sql": "CREATE TABLE `ag_model_services` (\n  `name` varchar(64) NOT NULL,\n  `title` varchar(100) NOT NULL,\n  `provider` varchar(32) NOT NULL,\n  `base_url` varchar(500) DEFAULT NULL,\n  `api_key_encrypted` text DEFAULT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `models` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`models`)),\n  `sort` int(11) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_model_usage",
+      "table": "",
+      "sql": "CREATE TABLE `ag_model_usage` (\n  `id` varchar(64) NOT NULL,\n  `purpose` varchar(16) NOT NULL,\n  `source` varchar(64) NOT NULL,\n  `model_service` varchar(64) NOT NULL,\n  `model` varchar(200) NOT NULL,\n  `input_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `output_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `units` int(11) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  `cache_read_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `cache_write_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `reasoning_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `day` varchar(10) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_model_usage_created_at` (`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_registration_tokens",
+      "table": "",
+      "sql": "CREATE TABLE `ag_registration_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `trust` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `enabled_tools` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`enabled_tools`)),\n  `slots` int(11) DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `used_at` datetime(3) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `tool_slots` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tool_slots`)),\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_registration_tokens_token_hash` (`token_hash`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_requests",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_requests` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `responsible_user_id` varchar(64) NOT NULL,\n  `requested_by_user_id` varchar(64) NOT NULL,\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `priority` int(11) NOT NULL DEFAULT 0,\n  `requires` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`requires`)),\n  `fire_at` datetime(3) DEFAULT NULL,\n  `max_attempts` int(11) DEFAULT NULL,\n  `input_type` varchar(32) NOT NULL,\n  `input_actor_kind` varchar(16) NOT NULL,\n  `input_actor_id` varchar(64) NOT NULL,\n  `input_actor_name` varchar(200) NOT NULL,\n  `input_text` text NOT NULL,\n  `input_payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`input_payload`)),\n  `status` varchar(255) NOT NULL DEFAULT 'pending',\n  `settled_by_id` varchar(64) DEFAULT NULL,\n  `settled_at` datetime(3) DEFAULT NULL,\n  `note` text DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `run_id` varchar(64) DEFAULT NULL,\n  `superseded_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `fresh_session` tinyint(1) NOT NULL DEFAULT 0,\n  `purpose` varchar(32) DEFAULT NULL,\n  `comment_run_id` varchar(64) DEFAULT NULL,\n  `comment_root_run_id` varchar(64) DEFAULT NULL,\n  `comment_owner_key` varchar(128) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ag_run_requests_responsible_idx` (`responsible_user_id`,`status`),\n  KEY `ag_run_requests_requested_by_idx` (`requested_by_user_id`,`status`),\n  KEY `ag_run_requests_subject_idx` (`subject_kind`,`subject_id`,`status`),\n  KEY `ag_run_requests_expiry_idx` (`status`,`expires_at`),\n  KEY `agRequestsCommentChain` (`comment_root_run_id`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_runner_variables",
+      "table": "",
+      "sql": "CREATE TABLE `ag_runner_variables` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `name` varchar(128) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_runner_variables_scope_scope_id_name` (`scope`,`scope_id`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_runners",
+      "table": "",
+      "sql": "CREATE TABLE `ag_runners` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `hostname` varchar(255) NOT NULL,\n  `os` varchar(64) NOT NULL,\n  `arch` varchar(64) NOT NULL,\n  `version` varchar(64) NOT NULL,\n  `protocol_version` int(11) NOT NULL,\n  `features` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`features`)),\n  `tools` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`tools`)),\n  `enabled_tools` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`enabled_tools`)),\n  `trust` varchar(255) NOT NULL DEFAULT 'ownerOnly',\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'online',\n  `slots` int(11) NOT NULL DEFAULT 1,\n  `accept_jobs` tinyint(1) NOT NULL DEFAULT 0,\n  `policy` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`policy`)),\n  `last_seen_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `product` varchar(64) DEFAULT NULL,\n  `tool_slots` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tool_slots`)),\n  `load` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`load`)),\n  `workspace_usage` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`workspace_usage`)),\n  `variables` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`variables`)),\n  `quota_usage` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`quota_usage`)),\n  `quota_revision` int(11) NOT NULL DEFAULT 0,\n  `unavailable_models` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`unavailable_models`)),\n  `quota_limits` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`quota_limits`)),\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_runners_status_last_seen_at` (`status`,`last_seen_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_runs",
+      "table": "",
+      "sql": "CREATE TABLE `ag_runs` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `agent_type` varchar(255) NOT NULL DEFAULT 'runner',\n  `tool` varchar(16) DEFAULT NULL,\n  `model_service` varchar(100) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `effort` varchar(32) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `status` varchar(255) NOT NULL DEFAULT 'queued',\n  `priority` int(11) NOT NULL DEFAULT 0,\n  `attempt` int(11) NOT NULL DEFAULT 1,\n  `max_attempts` int(11) NOT NULL DEFAULT 3,\n  `retry_of_run_id` varchar(64) DEFAULT NULL,\n  `parent_run_id` varchar(64) DEFAULT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `owner_user_id` varchar(64) DEFAULT NULL,\n  `requires` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`requires`)),\n  `accepts_input` tinyint(1) NOT NULL DEFAULT 0,\n  `available_at` datetime(3) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `dispatched_at` datetime(3) DEFAULT NULL,\n  `started_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `last_activity_at` datetime(3) DEFAULT NULL,\n  `cancel_requested_at` datetime(3) DEFAULT NULL,\n  `cancelled_by_id` varchar(64) DEFAULT NULL,\n  `failure_reason` varchar(32) DEFAULT NULL,\n  `failure_detail` text DEFAULT NULL,\n  `summary` text DEFAULT NULL,\n  `session_id` varchar(200) DEFAULT NULL,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `directory_key` varchar(1100) DEFAULT NULL,\n  `claim_failures` int(11) NOT NULL DEFAULT 0,\n  `payload_fingerprint` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `team_only_variables` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`team_only_variables`)),\n  `requested_by_user_id` varchar(64) DEFAULT NULL,\n  `confirmed_by_user_id` varchar(64) DEFAULT NULL,\n  `execution_history` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`execution_history`)),\n  `git_credential_urls` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`git_credential_urls`)),\n  `fresh_session` tinyint(1) NOT NULL DEFAULT 0,\n  `queue_entered_at` datetime(3) DEFAULT NULL,\n  `comment_root_run_id` varchar(64) DEFAULT NULL,\n  `comment_execution` varchar(16) DEFAULT NULL,\n  `comment_owner_key` varchar(128) DEFAULT NULL,\n  `revision` int(11) NOT NULL DEFAULT 1,\n  `runner_pin_id` varchar(255) DEFAULT NULL,\n  `failure_params` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`failure_params`)),\n  `runner_preference` varchar(16) DEFAULT NULL,\n  `duration_ms` bigint(20) DEFAULT NULL,\n  `context_used` double DEFAULT NULL,\n  `context_size` double DEFAULT NULL,\n  `context_updated_at` datetime(3) DEFAULT NULL,\n  `context_seq` int(11) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_runs_status_priority_created_at` (`status`,`priority`,`created_at`),\n  KEY `idx_ag_runs_agent_id_subject_kind_subject_id_thread_scope` (`agent_id`,`subject_kind`,`subject_id`,`thread_scope`),\n  KEY `idx_ag_runs_subject_kind_subject_id` (`subject_kind`,`subject_id`),\n  KEY `idx_ag_runs_runner_id_status` (`runner_id`,`status`),\n  KEY `idx_ag_runs_parent_run_id` (`parent_run_id`),\n  KEY `idx_ag_runs_agent_id` (`agent_id`),\n  KEY `ag_runs_retry_of` (`retry_of_run_id`),\n  KEY `agRunsCommentChain` (`comment_root_run_id`,`status`),\n  KEY `ag_runs_runner_started_id` (`runner_id`,`started_at`,`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_secret_audits",
+      "table": "",
+      "sql": "CREATE TABLE `ag_secret_audits` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `action` varchar(16) NOT NULL,\n  `names` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`names`)),\n  `user_id` varchar(64) DEFAULT NULL,\n  `runner_id` varchar(64) DEFAULT NULL,\n  `run_id` varchar(64) DEFAULT NULL,\n  `job_id` varchar(64) DEFAULT NULL,\n  `at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_secret_audits_scope_scope_id_at` (`scope`,`scope_id`,`at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_secrets",
+      "table": "",
+      "sql": "CREATE TABLE `ag_secrets` (\n  `id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `name` varchar(128) NOT NULL,\n  `value_encrypted` text NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `team_runners_only` tinyint(1) NOT NULL DEFAULT 0,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_secrets_scope_scope_id_name` (`scope`,`scope_id`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_sessions",
+      "table": "",
+      "sql": "CREATE TABLE `ag_sessions` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `thread_scope` varchar(64) NOT NULL,\n  `session_id` varchar(200) NOT NULL,\n  `work_dir` varchar(1024) DEFAULT NULL,\n  `branch` varchar(255) DEFAULT NULL,\n  `fingerprint` varchar(64) DEFAULT NULL,\n  `poisoned` tinyint(1) NOT NULL DEFAULT 0,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_sessions_agent_id_runner_id_subject_kind_subject__3pij8t` (`agent_id`,`runner_id`,`subject_kind`,`subject_id`,`thread_scope`),\n  KEY `ag_sessions_subject_idx` (`subject_kind`,`subject_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_settings",
+      "table": "",
+      "sql": "CREATE TABLE `ag_settings` (\n  `key` varchar(64) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_shipped_skills",
+      "table": "",
+      "sql": "CREATE TABLE `ag_shipped_skills` (\n  `id` varchar(64) NOT NULL,\n  `app_id` varchar(64) NOT NULL,\n  `app_name` varchar(200) NOT NULL,\n  `name` varchar(64) NOT NULL,\n  `skill_id` varchar(64) DEFAULT NULL,\n  `applied_hash` varchar(64) DEFAULT NULL,\n  `applied_version` varchar(64) DEFAULT NULL,\n  `latest_version` varchar(64) NOT NULL,\n  `latest_hash` varchar(64) DEFAULT NULL,\n  `latest_content` text DEFAULT NULL,\n  `latest_manifest` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`latest_manifest`)),\n  `dismissed_hash` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_shipped_skills_app_id_name` (`app_id`,`name`),\n  UNIQUE KEY `idx_ag_shipped_skills_skill_id` (`skill_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_skill_blobs",
+      "table": "",
+      "sql": "CREATE TABLE `ag_skill_blobs` (\n  `hash` varchar(64) NOT NULL,\n  `size` int(11) NOT NULL,\n  `text` tinyint(1) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  `last_used_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`hash`),\n  KEY `idx_ag_skill_blobs_last_used_at` (`last_used_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_skills",
+      "table": "",
+      "sql": "CREATE TABLE `ag_skills` (\n  `id` varchar(64) NOT NULL,\n  `slug` varchar(64) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text NOT NULL,\n  `current_version` int(11) NOT NULL DEFAULT 1,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skills_slug` (`slug`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_tool_subscriptions",
+      "table": "",
+      "sql": "CREATE TABLE `ag_tool_subscriptions` (\n  `tool` varchar(16) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`tool`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_vector_entries",
+      "table": "",
+      "sql": "CREATE TABLE `ag_vector_entries` (\n  `id` varchar(64) NOT NULL,\n  `index_name` varchar(64) NOT NULL,\n  `item_id` varchar(200) NOT NULL,\n  `hash` varchar(64) NOT NULL,\n  `text` text DEFAULT NULL,\n  `variant` varchar(32) DEFAULT NULL,\n  `metadata` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '{}' CHECK (json_valid(`metadata`)),\n  `state` varchar(16) NOT NULL,\n  `attempts` int(11) NOT NULL DEFAULT 0,\n  `next_at` bigint(20) NOT NULL DEFAULT 0,\n  `error` text DEFAULT NULL,\n  `lease_until` bigint(20) DEFAULT NULL,\n  `leased_by` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_vector_entries_index_name_item_id` (`index_name`,`item_id`),\n  KEY `idx_ag_vector_entries_state_next_at` (`state`,`next_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_vector_indexes",
+      "table": "",
+      "sql": "CREATE TABLE `ag_vector_indexes` (\n  `name` varchar(64) NOT NULL,\n  `collection` varchar(40) NOT NULL,\n  `store_type` varchar(32) NOT NULL,\n  `store_target` varchar(255) NOT NULL,\n  `model_service` varchar(64) NOT NULL,\n  `model` varchar(200) NOT NULL,\n  `dimension` int(11) NOT NULL,\n  `metric` varchar(8) NOT NULL,\n  `status` varchar(16) NOT NULL,\n  `enumerated_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `ready_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`name`),\n  KEY `idx_ag_vector_indexes_collection_status` (`collection`,`status`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_workspace_resets",
+      "table": "",
+      "sql": "CREATE TABLE `ag_workspace_resets` (\n  `id` varchar(64) NOT NULL,\n  `subject_kind` varchar(32) NOT NULL,\n  `subject_id` varchar(64) NOT NULL,\n  `requested_by_id` varchar(64) DEFAULT NULL,\n  `requested_at` datetime(3) NOT NULL,\n  `consumed_by_run_id` varchar(64) DEFAULT NULL,\n  `consumed_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_workspace_resets_subject_kind_subject_id_consumed_at` (`subject_kind`,`subject_id`,`consumed_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "api_key_events",
+      "table": "",
+      "sql": "CREATE TABLE `api_key_events` (\n  `id` varchar(64) NOT NULL,\n  `identity_id` varchar(64) NOT NULL,\n  `action` varchar(32) NOT NULL,\n  `actor_id` varchar(64) DEFAULT NULL,\n  `details` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`details`)),\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_api_key_events_identity_created` (`identity_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "api_key_manager_notices",
+      "table": "",
+      "sql": "CREATE TABLE `api_key_manager_notices` (\n  `id` varchar(64) NOT NULL,\n  `identity_id` varchar(64) NOT NULL,\n  `managed_by` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`managed_by`)),\n  `actor_id` varchar(64) DEFAULT NULL,\n  `how` varchar(16) NOT NULL,\n  `attempts` int(11) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_api_key_manager_notices_identity_created` (`identity_id`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "api_key_prefix_exemptions",
+      "table": "",
+      "sql": "CREATE TABLE `api_key_prefix_exemptions` (\n  `permission_set_key` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`permission_set_key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "api_key_rules",
+      "table": "",
+      "sql": "CREATE TABLE `api_key_rules` (\n  `id` varchar(32) NOT NULL,\n  `allow_same_as_me` tinyint(1) DEFAULT NULL,\n  `personal_max_days` int(11) DEFAULT NULL,\n  `personal_default_days` int(11) DEFAULT NULL,\n  `idle_disable_days` int(11) DEFAULT NULL,\n  `idle_since` datetime(3) DEFAULT NULL,\n  `updated_by_id` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "api_key_system_keys",
+      "table": "",
+      "sql": "CREATE TABLE `api_key_system_keys` (\n  `identity_id` varchar(64) NOT NULL,\n  `key_id` varchar(64) NOT NULL,\n  `owner_id` varchar(64) DEFAULT NULL,\n  `managed_by` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`managed_by`)),\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `reminded_at` datetime(3) DEFAULT NULL,\n  `import_request` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`identity_id`),\n  KEY `idx_api_key_system_keys_key` (`key_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "apikey",
+      "table": "",
+      "sql": "CREATE TABLE `apikey` (\n  `id` varchar(64) NOT NULL,\n  `config_id` varchar(128) NOT NULL DEFAULT 'default',\n  `name` varchar(255) DEFAULT NULL,\n  `prefix` varchar(64) DEFAULT NULL,\n  `start` varchar(64) DEFAULT NULL,\n  `key` varchar(255) NOT NULL,\n  `reference_id` varchar(64) NOT NULL,\n  `refill_interval` int(11) DEFAULT NULL,\n  `refill_amount` int(11) DEFAULT NULL,\n  `last_refill_at` datetime(3) DEFAULT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `rate_limit_enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `rate_limit_time_window` int(11) DEFAULT NULL,\n  `rate_limit_max` int(11) DEFAULT NULL,\n  `request_count` int(11) NOT NULL DEFAULT 0,\n  `remaining` int(11) DEFAULT NULL,\n  `last_request` datetime(3) DEFAULT NULL,\n  `expires_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `permissions` text DEFAULT NULL,\n  `metadata` text DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_apikey_key` (`key`),\n  KEY `idx_apikey_reference` (`reference_id`),\n  KEY `idx_apikey_config` (`config_id`),\n  KEY `idx_apikey_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_default_access_rules",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_default_access_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`actions`)),\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_default_access_rules_key` (`key`),\n  UNIQUE KEY `uq_authorization_default_access_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_permission_set_assignments",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_permission_set_assignments` (\n  `id` varchar(255) NOT NULL,\n  `subject_type` varchar(64) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `permission_set_key` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_permission_set_assignments_subject_set` (`subject_type`,`subject_id`,`permission_set_key`),\n  KEY `idx_authorization_permission_set_assignments_subject` (`subject_type`,`subject_id`),\n  KEY `idx_authorization_permission_set_assignments_set` (`permission_set_key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_permission_sets",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_permission_sets` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `grants` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`grants`)),\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `revision` varchar(64) NOT NULL DEFAULT 'initial',\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_permission_sets_key` (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_plugin_grant_journal",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_plugin_grant_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_restriction_rule_assignments",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_restriction_rule_assignments` (\n  `id` varchar(64) NOT NULL,\n  `restriction_rule_id` varchar(64) NOT NULL,\n  `subject_type` varchar(255) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authz_restrict_assignments_subject` (`restriction_rule_id`,`subject_type`,`subject_id`),\n  KEY `idx_authz_restrict_assignments_rule` (`restriction_rule_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_restriction_rules",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_restriction_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`actions`)),\n  `reason` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_restriction_rules_key` (`key`),\n  KEY `idx_authorization_restriction_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_role_grant_journal",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_role_grant_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_rule_journal",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_rule_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_sharing_rule_assignments",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_sharing_rule_assignments` (\n  `id` varchar(64) NOT NULL,\n  `sharing_rule_id` varchar(64) NOT NULL,\n  `subject_type` varchar(255) NOT NULL,\n  `subject_id` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authz_sharing_assignments_subject` (`sharing_rule_id`,`subject_type`,`subject_id`),\n  KEY `idx_authz_sharing_assignments_rule` (`sharing_rule_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "authorization_sharing_rules",
+      "table": "",
+      "sql": "CREATE TABLE `authorization_sharing_rules` (\n  `id` varchar(64) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `title` varchar(255) DEFAULT NULL,\n  `resource_type` varchar(255) NOT NULL,\n  `resource_id` varchar(255) NOT NULL,\n  `actions` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`actions`)),\n  `reason` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_authorization_sharing_rules_key` (`key`),\n  KEY `idx_authorization_sharing_rules_resource` (`resource_type`,`resource_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "config_entries",
+      "table": "",
+      "sql": "CREATE TABLE `config_entries` (\n  `path` varchar(300) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`value`)),\n  `sealed_value` text DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `updated_by` varchar(300) DEFAULT NULL,\n  PRIMARY KEY (`path`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "config_meta",
+      "table": "",
+      "sql": "CREATE TABLE `config_meta` (\n  `id` varchar(20) NOT NULL,\n  `revision` int(11) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "config_nodes",
+      "table": "",
+      "sql": "CREATE TABLE `config_nodes` (\n  `node_id` varchar(100) NOT NULL,\n  `store_revision` varchar(40) NOT NULL,\n  `deployment_revision` varchar(40) NOT NULL,\n  `env_revision` varchar(40) NOT NULL,\n  `pending_restart` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`pending_restart`)),\n  `pending_restart_all` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`pending_restart_all`)),\n  `shadowed` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`shadowed`)),\n  `errors` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`errors`)),\n  `started_at` datetime(3) NOT NULL,\n  `reconciled_at` datetime(3) NOT NULL,\n  `heartbeat_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`node_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "department_assignments",
+      "table": "",
+      "sql": "CREATE TABLE `department_assignments` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `department_id` varchar(64) NOT NULL,\n  `job_title_id` varchar(64) DEFAULT NULL,\n  `is_primary` tinyint(1) NOT NULL DEFAULT 0,\n  `is_leader` tinyint(1) NOT NULL DEFAULT 0,\n  `started_at` datetime(3) NOT NULL,\n  `ended_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_department_assignments_userId` (`user_id`,`ended_at`),\n  KEY `idx_department_assignments_departmentId` (`department_id`,`ended_at`),\n  KEY `idx_department_assignments_isLeader` (`is_leader`,`ended_at`),\n  KEY `idx_department_assignments_job_title` (`job_title_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "department_job_titles",
+      "table": "",
+      "sql": "CREATE TABLE `department_job_titles` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(50) NOT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_department_job_titles_name` (`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "department_scope_entries",
+      "table": "",
+      "sql": "CREATE TABLE `department_scope_entries` (\n  `id` varchar(64) NOT NULL,\n  `ancestor_id` varchar(64) NOT NULL,\n  `department_id` varchar(64) NOT NULL,\n  `mode` varchar(8) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_department_scope_entries_pair` (`ancestor_id`,`department_id`),\n  KEY `idx_department_scope_entries_lookup` (`ancestor_id`,`mode`,`department_id`),\n  KEY `idx_department_scope_entries_department` (`department_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "departments",
+      "table": "",
+      "sql": "CREATE TABLE `departments` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `parent_id` varchar(64) DEFAULT NULL,\n  `sort` int(11) NOT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `deleted_by_id` varchar(64) DEFAULT NULL,\n  `records_disposition` varchar(16) DEFAULT NULL,\n  `records_transferred_to_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_departments_parent` (`parent_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "device_code",
+      "table": "",
+      "sql": "CREATE TABLE `device_code` (\n  `id` varchar(64) NOT NULL,\n  `device_code` varchar(191) NOT NULL,\n  `user_code` varchar(191) NOT NULL,\n  `user_id` varchar(64) DEFAULT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `status` varchar(32) NOT NULL,\n  `last_polled_at` datetime(3) DEFAULT NULL,\n  `polling_interval` int(11) DEFAULT NULL,\n  `client_id` varchar(255) DEFAULT NULL,\n  `scope` text DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_device_code_device_code` (`device_code`),\n  UNIQUE KEY `uq_device_code_user_code` (`user_code`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "message_broker_inbox",
+      "table": "",
+      "sql": "CREATE TABLE `message_broker_inbox` (\n  `subscription` varchar(255) NOT NULL,\n  `message_id` varchar(255) NOT NULL,\n  `processed_at` bigint(20) NOT NULL,\n  PRIMARY KEY (`subscription`,`message_id`),\n  KEY `idx_message_broker_inbox_processed` (`processed_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "message_broker_outbox",
+      "table": "",
+      "sql": "CREATE TABLE `message_broker_outbox` (\n  `id` bigint(20) NOT NULL,\n  `publisher` varchar(255) NOT NULL,\n  `message_id` varchar(255) NOT NULL,\n  `body` blob NOT NULL,\n  `content_type` varchar(255) DEFAULT NULL,\n  `headers` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`headers`)),\n  `key` varchar(255) DEFAULT NULL,\n  `correlation_id` varchar(255) DEFAULT NULL,\n  `reply_to` varchar(255) DEFAULT NULL,\n  `type` varchar(255) DEFAULT NULL,\n  `timestamp` bigint(20) NOT NULL,\n  `attempts` int(11) NOT NULL DEFAULT 0,\n  `next_attempt_at` bigint(20) NOT NULL,\n  `last_error` text DEFAULT NULL,\n  `sent_at` bigint(20) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_message_broker_outbox_pending` (`sent_at`,`next_attempt_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "mutation_receipts",
+      "table": "",
+      "sql": "CREATE TABLE `mutation_receipts` (\n  `id` varchar(64) NOT NULL,\n  `digest` varchar(64) NOT NULL,\n  `result` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`result`)),\n  `expires_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `ix_mutation_receipts_expiry` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_deliveries",
+      "table": "",
+      "sql": "CREATE TABLE `notification_deliveries` (\n  `id` varchar(36) NOT NULL,\n  `notification_id` varchar(36) NOT NULL,\n  `recipient_snapshot` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`recipient_snapshot`)),\n  `message_snapshot` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`message_snapshot`)),\n  `provider_type` varchar(100) NOT NULL,\n  `attempt_count` int(11) NOT NULL DEFAULT 0,\n  `status` varchar(32) NOT NULL,\n  `next_run_at` datetime(3) DEFAULT NULL,\n  `lease_token` varchar(100) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `last_error` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`last_error`)),\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `retry_resolution` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`retry_resolution`)),\n  `provider_idempotency` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`provider_idempotency`)),\n  `channel_name` varchar(100) NOT NULL,\n  `channel_type` varchar(100) NOT NULL,\n  `recipient_key` varchar(191) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `notification_deliveries_notification_idx` (`notification_id`),\n  KEY `notification_deliveries_ready_idx` (`status`,`next_run_at`,`created_at`),\n  KEY `notification_deliveries_created_idx` (`created_at`,`id`),\n  KEY `notification_deliveries_recipient_idx` (`recipient_key`),\n  KEY `notification_deliveries_channel_created_idx` (`channel_name`,`created_at`),\n  KEY `notification_deliveries_lease_idx` (`status`,`lease_expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_delivery_attempts",
+      "table": "",
+      "sql": "CREATE TABLE `notification_delivery_attempts` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `sequence` int(11) NOT NULL,\n  `provider_type` varchar(100) NOT NULL,\n  `status` varchar(32) NOT NULL,\n  `started_at` datetime(3) NOT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `provider_message_id` varchar(191) DEFAULT NULL,\n  `error_category` varchar(64) DEFAULT NULL,\n  `error_code` varchar(191) DEFAULT NULL,\n  `error_message` text DEFAULT NULL,\n  `retry_resolution` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`retry_resolution`)),\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_attempt_sequence_unique` (`delivery_id`,`sequence`),\n  KEY `notification_attempts_delivery_idx` (`delivery_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_delivery_retry_audits",
+      "table": "",
+      "sql": "CREATE TABLE `notification_delivery_retry_audits` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `resolution` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`resolution`)),\n  `provider_idempotency` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`provider_idempotency`)),\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `notification_retry_audits_delivery_idx` (`delivery_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_dispatches",
+      "table": "",
+      "sql": "CREATE TABLE `notification_dispatches` (\n  `id` varchar(36) NOT NULL,\n  `source_type` varchar(100) NOT NULL,\n  `source_reference_id` varchar(191) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `idempotency_key` varchar(191) DEFAULT NULL,\n  `request_fingerprint` varchar(80) DEFAULT NULL,\n  `kind` varchar(200) DEFAULT NULL,\n  `skipped` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`skipped`)),\n  `source_label` varchar(191) DEFAULT NULL,\n  `source_path` text DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_dispatch_idempotency_unique` (`idempotency_key`),\n  KEY `notification_dispatches_created_idx` (`created_at`,`id`),\n  KEY `notification_dispatches_kind_created_idx` (`kind`,`created_at`),\n  KEY `notification_dispatches_source_reference_idx` (`source_reference_id`),\n  KEY `notification_dispatches_source_label_idx` (`source_label`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_in_app_items",
+      "table": "",
+      "sql": "CREATE TABLE `notification_in_app_items` (\n  `id` varchar(36) NOT NULL,\n  `delivery_id` varchar(36) NOT NULL,\n  `notification_id` varchar(36) NOT NULL,\n  `user_id` varchar(191) NOT NULL,\n  `title` varchar(500) DEFAULT NULL,\n  `body` text NOT NULL,\n  `action_url` text DEFAULT NULL,\n  `read_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `target` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`target`)),\n  `kind` varchar(200) DEFAULT NULL,\n  `category` varchar(100) DEFAULT NULL,\n  `source_type` varchar(100) DEFAULT NULL,\n  `source_id` varchar(191) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_in_app_delivery_unique` (`delivery_id`),\n  KEY `notification_in_app_user_idx` (`user_id`,`read_at`,`created_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "notification_preferences",
+      "table": "",
+      "sql": "CREATE TABLE `notification_preferences` (\n  `id` varchar(36) NOT NULL,\n  `user_id` varchar(191) NOT NULL,\n  `kind` varchar(200) NOT NULL,\n  `channel_type` varchar(64) NOT NULL,\n  `enabled` tinyint(1) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `notification_preferences_user_kind_channel_unique` (`user_id`,`kind`,`channel_type`),\n  KEY `notification_preferences_kind_user_idx` (`kind`,`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "schedule_definitions",
+      "table": "",
+      "sql": "CREATE TABLE `schedule_definitions` (\n  `id` varchar(255) NOT NULL,\n  `app_name` varchar(255) NOT NULL,\n  `key` varchar(255) NOT NULL,\n  `source_type` varchar(255) NOT NULL,\n  `title` varchar(255) NOT NULL,\n  `description` text DEFAULT NULL,\n  `definition_hash` varchar(255) NOT NULL,\n  `cron` varchar(255) NOT NULL,\n  `timezone` varchar(255) NOT NULL,\n  `from_date` datetime(3) DEFAULT NULL,\n  `to_date` datetime(3) DEFAULT NULL,\n  `run_limit` int(11) DEFAULT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `target_type` varchar(255) NOT NULL,\n  `target_config` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`target_config`)),\n  `lifecycle_state` varchar(255) NOT NULL DEFAULT 'active',\n  `inactive_reason` varchar(255) DEFAULT NULL,\n  `deactivated_at` datetime(3) DEFAULT NULL,\n  `sync_status` varchar(255) NOT NULL DEFAULT 'synced',\n  `sync_error` text DEFAULT NULL,\n  `last_seen_manifest` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `next_run_at` datetime(3) DEFAULT NULL,\n  `last_run_at` datetime(3) DEFAULT NULL,\n  `run_count` int(11) NOT NULL DEFAULT 0,\n  `applied_limit` int(11) DEFAULT NULL,\n  `last_occurrence_id` varchar(255) DEFAULT NULL,\n  `scope` varchar(255) DEFAULT NULL,\n  `job_name` varchar(255) DEFAULT NULL,\n  `backend_name` varchar(255) DEFAULT NULL,\n  `visibility` varchar(255) NOT NULL DEFAULT 'business',\n  `title_i18n` text DEFAULT NULL,\n  `description_i18n` text DEFAULT NULL,\n  `every_ms` int(11) DEFAULT NULL,\n  `overlap` varchar(255) NOT NULL DEFAULT 'skip',\n  `pausable` tinyint(1) NOT NULL DEFAULT 0,\n  `manual_trigger` tinyint(1) NOT NULL DEFAULT 0,\n  `active_lease_token` varchar(255) DEFAULT NULL,\n  `active_occurrence_id` varchar(255) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `scheduled_count` int(11) NOT NULL DEFAULT 0,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_schedule_definitions_app_name_key` (`app_name`,`key`),\n  UNIQUE KEY `schedule_definitions_scope_job_unique` (`app_name`,`scope`,`job_name`),\n  KEY `schedule_definitions_lifecycle_visibility_idx` (`app_name`,`lifecycle_state`,`visibility`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "schedule_occurrences",
+      "table": "",
+      "sql": "CREATE TABLE `schedule_occurrences` (\n  `id` varchar(255) NOT NULL,\n  `schedule_id` varchar(255) NOT NULL,\n  `definition_hash` varchar(255) NOT NULL,\n  `status` varchar(255) NOT NULL,\n  `reason` varchar(255) DEFAULT NULL,\n  `target_type` varchar(255) NOT NULL,\n  `target_receipt` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`target_receipt`)),\n  `target_reference_type` varchar(255) DEFAULT NULL,\n  `target_reference_id` varchar(255) DEFAULT NULL,\n  `result_summary` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`result_summary`)),\n  `execution_count` int(11) NOT NULL DEFAULT 1,\n  `started_at` datetime(3) NOT NULL,\n  `last_started_at` datetime(3) NOT NULL,\n  `accepted_at` datetime(3) DEFAULT NULL,\n  `last_observed_at` datetime(3) DEFAULT NULL,\n  `finished_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `scheduled_at` datetime(3) DEFAULT NULL,\n  `trigger_type` varchar(255) NOT NULL DEFAULT 'scheduled',\n  `duration_ms` int(11) DEFAULT NULL,\n  `triggered_by_user_id` varchar(255) DEFAULT NULL,\n  `lease_token` varchar(255) DEFAULT NULL,\n  `lease_expires_at` datetime(3) DEFAULT NULL,\n  `attempt` int(11) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_schedule_occurrences_schedule_id` (`schedule_id`),\n  KEY `schedule_occurrences_scheduled_idx` (`scheduled_at`,`id`),\n  KEY `schedule_occurrences_schedule_scheduled_idx` (`schedule_id`,`scheduled_at`),\n  KEY `schedule_occurrences_status_idx` (`status`),\n  KEY `schedule_occurrences_schedule_status_idx` (`schedule_id`,`status`),\n  KEY `schedule_occurrences_schedule_keyset_idx` (`schedule_id`,`scheduled_at`,`id`),\n  KEY `schedule_occurrences_status_keyset_idx` (`status`,`scheduled_at`,`id`),\n  CONSTRAINT `fk_schedule_occurrences_schedule_id_schedule_definitions` FOREIGN KEY (`schedule_id`) REFERENCES `schedule_definitions` (`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "schedule_sync_locks",
+      "table": "",
+      "sql": "CREATE TABLE `schedule_sync_locks` (\n  `app_name` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`app_name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "session",
+      "table": "",
+      "sql": "CREATE TABLE `session` (\n  `id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `token` varchar(255) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `ip_address` varchar(128) DEFAULT NULL,\n  `user_agent` text DEFAULT NULL,\n  `user_id` varchar(64) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_session_token` (`token`),\n  KEY `idx_session_user` (`user_id`),\n  KEY `idx_session_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "user",
+      "table": "",
+      "sql": "CREATE TABLE `user` (\n  `id` varchar(64) NOT NULL,\n  `name` varchar(255) NOT NULL,\n  `username` varchar(255) DEFAULT NULL,\n  `email` varchar(320) NOT NULL,\n  `email_verified` tinyint(1) NOT NULL DEFAULT 0,\n  `image` text DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `disabled_at` datetime(3) DEFAULT NULL,\n  `deleted_at` datetime(3) DEFAULT NULL,\n  `deleted_by` varchar(64) DEFAULT NULL,\n  `kind` varchar(16) NOT NULL DEFAULT 'person',\n  `description` text DEFAULT NULL,\n  `department_id` varchar(128) DEFAULT NULL,\n  `is_protected` tinyint(1) NOT NULL DEFAULT 0,\n  `level` varchar(64) NOT NULL DEFAULT 'member',\n  `last_disabled_at` datetime(3) DEFAULT NULL,\n  `two_factor_enabled` tinyint(1) DEFAULT 0,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `uq_user_email` (`email`),\n  UNIQUE KEY `uq_user_username` (`username`),\n  KEY `user_department_idx` (`department_id`),\n  KEY `user_protected_idx` (`is_protected`),\n  KEY `user_level_idx` (`level`),\n  KEY `usr_live_created` (`kind`,`deleted_at`,`created_at`),\n  KEY `usr_live_name` (`kind`,`deleted_at`,`name`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "user_authorization_journal",
+      "table": "",
+      "sql": "CREATE TABLE `user_authorization_journal` (\n  `key` varchar(128) NOT NULL,\n  `value` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`value`)),\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "user_invitations",
+      "table": "",
+      "sql": "CREATE TABLE `user_invitations` (\n  `id` varchar(64) NOT NULL,\n  `email` varchar(255) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `role_scopes` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`role_scopes`)),\n  `data` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`data`)),\n  `summary` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL CHECK (json_valid(`summary`)),\n  `status` varchar(255) NOT NULL DEFAULT 'pending',\n  `invited_by_id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `sent_at` datetime(3) DEFAULT NULL,\n  `send_error` varchar(1000) DEFAULT NULL,\n  `accepted_user_id` varchar(64) DEFAULT NULL,\n  `accepted_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `locale` varchar(35) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_user_invitations_token_hash` (`token_hash`),\n  KEY `idx_user_invitations_email_status` (`email`,`status`),\n  KEY `idx_user_invitations_invited_by_id` (`invited_by_id`),\n  KEY `user_inv_status_created_id` (`status`,`created_at`,`id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "user_preferences",
+      "table": "",
+      "sql": "CREATE TABLE `user_preferences` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `key` varchar(100) NOT NULL,\n  `value` text NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_user_preferences_user_id_key` (`user_id`,`key`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "verification",
+      "table": "",
+      "sql": "CREATE TABLE `verification` (\n  `id` varchar(64) NOT NULL,\n  `identifier` varchar(320) NOT NULL,\n  `value` text NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_verification_identifier` (`identifier`),\n  KEY `idx_verification_expires_at` (`expires_at`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "web_push_subscriptions",
+      "table": "",
+      "sql": "CREATE TABLE `web_push_subscriptions` (\n  `id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `endpoint_hash` varchar(64) NOT NULL,\n  `subscription_sealed` text NOT NULL,\n  `name` varchar(100) NOT NULL,\n  `locale` varchar(100) NOT NULL,\n  `enabled` tinyint(1) NOT NULL DEFAULT 1,\n  `created_at` datetime(3) NOT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_web_push_subscriptions_endpoint_hash` (`endpoint_hash`),\n  KEY `idx_web_push_subscriptions_user_id` (`user_id`)\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_agent_changes",
+      "table": "",
+      "sql": "CREATE TABLE `ag_agent_changes` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `revision` int(11) NOT NULL,\n  `action` varchar(32) NOT NULL,\n  `actor_user_id` varchar(64) DEFAULT NULL,\n  `changes` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`changes`)),\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_agent_changes_agent_id_created_at` (`agent_id`,`created_at`),\n  KEY `idx_ag_agent_changes_agent_id` (`agent_id`),\n  CONSTRAINT `fk_ag_agent_changes_agent_id_ag_agents` FOREIGN KEY (`agent_id`) REFERENCES `ag_agents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_agent_users",
+      "table": "",
+      "sql": "CREATE TABLE `ag_agent_users` (\n  `id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_agent_users_agent_id_user_id` (`agent_id`,`user_id`),\n  KEY `idx_ag_agent_users_agent_id` (`agent_id`),\n  CONSTRAINT `fk_ag_agent_users_agent_id_ag_agents` FOREIGN KEY (`agent_id`) REFERENCES `ag_agents` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_job_events",
+      "table": "",
+      "sql": "CREATE TABLE `ag_job_events` (\n  `id` varchar(64) NOT NULL,\n  `job_id` varchar(64) NOT NULL,\n  `seq` int(11) NOT NULL,\n  `at` datetime(3) NOT NULL,\n  `type` varchar(16) NOT NULL,\n  `stream` varchar(16) DEFAULT NULL,\n  `phase` varchar(64) DEFAULT NULL,\n  `content` text DEFAULT NULL,\n  `meta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`meta`)),\n  `truncated` tinyint(1) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_job_events_job_id_seq` (`job_id`,`seq`),\n  KEY `idx_ag_job_events_job_id` (`job_id`),\n  CONSTRAINT `fk_ag_job_events_job_id_ag_jobs` FOREIGN KEY (`job_id`) REFERENCES `ag_jobs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_briefs",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_briefs` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `attempt` int(11) NOT NULL,\n  `system` text NOT NULL,\n  `task` text NOT NULL,\n  `context` text NOT NULL,\n  `agent` text NOT NULL,\n  `turn` text NOT NULL,\n  `prompt` text NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_briefs_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_briefs_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_events",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_events` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `seq` int(11) NOT NULL,\n  `at` datetime(3) NOT NULL,\n  `type` varchar(32) NOT NULL,\n  `tool` varchar(200) DEFAULT NULL,\n  `content` text DEFAULT NULL,\n  `input` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`input`)),\n  `output` text DEFAULT NULL,\n  `meta` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`meta`)),\n  `truncated` tinyint(1) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_events_run_id_seq` (`run_id`,`seq`),\n  KEY `idx_ag_run_events_run_id` (`run_id`),\n  KEY `ag_run_events_run_type_seq` (`run_id`,`type`,`seq`),\n  CONSTRAINT `fk_ag_run_events_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_inputs",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_inputs` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `type` varchar(32) NOT NULL,\n  `actor_kind` varchar(16) NOT NULL,\n  `actor_id` varchar(64) NOT NULL,\n  `actor_name` varchar(200) NOT NULL,\n  `text` text NOT NULL,\n  `payload` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`payload`)),\n  `created_at` datetime(3) NOT NULL,\n  `delivered_at` datetime(3) DEFAULT NULL,\n  `handled_at` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_inputs_run_id_created_at` (`run_id`,`created_at`),\n  KEY `idx_ag_run_inputs_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_inputs_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_repos",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_repos` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `url` varchar(500) NOT NULL,\n  `branch` varchar(255) NOT NULL,\n  `pushed` tinyint(1) NOT NULL DEFAULT 0,\n  `head_sha` varchar(64) DEFAULT NULL,\n  `updated_at` datetime(3) NOT NULL,\n  `failure_reason` varchar(64) DEFAULT NULL,\n  `failure_detail` text DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_repos_run_id_url` (`run_id`,`url`),\n  KEY `idx_ag_run_repos_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_repos_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_tokens",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_tokens` (\n  `id` varchar(64) NOT NULL,\n  `token_hash` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `agent_id` varchar(64) NOT NULL,\n  `actor_user_id` varchar(64) NOT NULL,\n  `expires_at` datetime(3) NOT NULL,\n  `revoked_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_run_tokens_token_hash` (`token_hash`),\n  KEY `idx_ag_run_tokens_run_id` (`run_id`),\n  CONSTRAINT `fk_ag_run_tokens_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_run_usage",
+      "table": "",
+      "sql": "CREATE TABLE `ag_run_usage` (\n  `id` varchar(64) NOT NULL,\n  `run_id` varchar(64) NOT NULL,\n  `tool` varchar(16) NOT NULL,\n  `model_service` varchar(64) DEFAULT NULL,\n  `model` varchar(200) DEFAULT NULL,\n  `input_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `output_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `cache_read_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `cache_write_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `reasoning_tokens` bigint(20) NOT NULL DEFAULT 0,\n  `created_at` datetime(3) NOT NULL,\n  `day` varchar(10) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_ag_run_usage_run_id` (`run_id`),\n  KEY `ag_usage_created_run` (`created_at`,`run_id`),\n  CONSTRAINT `fk_ag_run_usage_run_id_ag_runs` FOREIGN KEY (`run_id`) REFERENCES `ag_runs` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_runner_credentials",
+      "table": "",
+      "sql": "CREATE TABLE `ag_runner_credentials` (\n  `id` varchar(64) NOT NULL,\n  `runner_id` varchar(64) NOT NULL,\n  `key_hash` varchar(64) NOT NULL,\n  `key_prefix` varchar(16) NOT NULL,\n  `revoked_at` datetime(3) DEFAULT NULL,\n  `last_used_at` datetime(3) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_runner_credentials_key_hash` (`key_hash`),\n  KEY `idx_ag_runner_credentials_runner_id` (`runner_id`),\n  CONSTRAINT `fk_ag_runner_credentials_runner_id_ag_runners` FOREIGN KEY (`runner_id`) REFERENCES `ag_runners` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_skill_attachments",
+      "table": "",
+      "sql": "CREATE TABLE `ag_skill_attachments` (\n  `id` varchar(64) NOT NULL,\n  `skill_id` varchar(64) NOT NULL,\n  `scope` varchar(32) NOT NULL,\n  `scope_id` varchar(64) NOT NULL,\n  `created_at` datetime(3) NOT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skill_attachments_scope_scope_id_skill_id` (`scope`,`scope_id`,`skill_id`),\n  KEY `idx_ag_skill_attachments_skill_id` (`skill_id`),\n  CONSTRAINT `fk_ag_skill_attachments_skill_id_ag_skills` FOREIGN KEY (`skill_id`) REFERENCES `ag_skills` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "ag_skill_versions",
+      "table": "",
+      "sql": "CREATE TABLE `ag_skill_versions` (\n  `id` varchar(64) NOT NULL,\n  `skill_id` varchar(64) NOT NULL,\n  `version` int(11) NOT NULL,\n  `name` varchar(200) NOT NULL,\n  `description` text NOT NULL,\n  `content` text NOT NULL,\n  `manifest` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin NOT NULL DEFAULT '[]' CHECK (json_valid(`manifest`)),\n  `note` varchar(500) DEFAULT NULL,\n  `content_hash` varchar(64) NOT NULL,\n  `created_by_id` varchar(64) DEFAULT NULL,\n  `created_at` datetime(3) NOT NULL,\n  `app_name` varchar(200) DEFAULT NULL,\n  `app_version` varchar(64) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  UNIQUE KEY `idx_ag_skill_versions_skill_id_version` (`skill_id`,`version`),\n  KEY `idx_ag_skill_versions_content_hash` (`content_hash`),\n  KEY `idx_ag_skill_versions_skill_id` (`skill_id`),\n  CONSTRAINT `fk_ag_skill_versions_skill_id_ag_skills` FOREIGN KEY (`skill_id`) REFERENCES `ag_skills` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "table",
+      "name": "two_factor",
+      "table": "",
+      "sql": "CREATE TABLE `two_factor` (\n  `id` varchar(64) NOT NULL,\n  `secret` varchar(255) NOT NULL,\n  `backup_codes` text NOT NULL,\n  `user_id` varchar(64) NOT NULL,\n  `verified` tinyint(1) DEFAULT 1,\n  `failed_verification_count` int(11) DEFAULT 0,\n  `locked_until` datetime(3) DEFAULT NULL,\n  PRIMARY KEY (`id`),\n  KEY `idx_authentication_two_factor_secret` (`secret`),\n  KEY `idx_authentication_two_factor_user` (`user_id`),\n  CONSTRAINT `fk_authentication_two_factor_user` FOREIGN KEY (`user_id`) REFERENCES `user` (`id`) ON DELETE CASCADE\n) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci"
+    },
+    {
+      "type": "index",
+      "name": "idx_account_user",
+      "table": "account",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "account",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_account_provider_account",
+      "table": "account",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_agents_source_status",
+      "table": "ag_agents",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_agents_archived_at",
+      "table": "ag_agents",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_agents",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_agent_changes_agent_id",
+      "table": "ag_agent_changes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_agent_changes_agent_id_created_at",
+      "table": "ag_agent_changes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_agent_changes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_agent_users_agent_id",
+      "table": "ag_agent_users",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_agent_users_agent_id_user_id",
+      "table": "ag_agent_users",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_agent_users",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_authorization_journal",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_chat_attachments_conversation_idx",
+      "table": "ag_chat_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_chat_attachments_uploader_idx",
+      "table": "ag_chat_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_chat_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_chat_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_conversations_user_id_archived_at_last_message_at",
+      "table": "ag_conversations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_conversations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_conversation_links_kind_idx",
+      "table": "ag_conversation_links",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_conversation_links_target_uq",
+      "table": "ag_conversation_links",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_conversation_links",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_conversation_messages_conversation_id_seq",
+      "table": "ag_conversation_messages",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_conversation_messages_run_id_run_event_seq",
+      "table": "ag_conversation_messages",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_conversation_messages",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_conversation_share_user_uq",
+      "table": "ag_conversation_shares",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_conversation_shares",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_discovery_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_download_tokens_token_hash",
+      "table": "ag_download_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_download_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_jobs_kind_created_at",
+      "table": "ag_jobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_jobs_runner_id_status",
+      "table": "ag_jobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_jobs_status_priority_created_at",
+      "table": "ag_jobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_jobs_subject_kind_subject_id",
+      "table": "ag_jobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_jobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_job_events_job_id",
+      "table": "ag_job_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_job_events_job_id_seq",
+      "table": "ag_job_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_job_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_model_prices_tool_model",
+      "table": "ag_model_prices",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_model_prices",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_model_services",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_model_usage_created_at",
+      "table": "ag_model_usage",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_model_usage",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_registration_tokens_token_hash",
+      "table": "ag_registration_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_registration_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runners_status_last_seen_at",
+      "table": "ag_runners",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_runners",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runner_credentials_key_hash",
+      "table": "ag_runner_credentials",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runner_credentials_runner_id",
+      "table": "ag_runner_credentials",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_runner_credentials",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runner_variables_scope_scope_id_name",
+      "table": "ag_runner_variables",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_runner_variables",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "agRunsCommentChain",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_runs_retry_of",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_runs_runner_started_id",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_agent_id",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_agent_id_subject_kind_subject_id_thread_scope",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_parent_run_id",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_runner_id_status",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_status_priority_created_at",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_runs_subject_kind_subject_id",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_runs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_briefs_run_id",
+      "table": "ag_run_briefs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_briefs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_run_events_run_type_seq",
+      "table": "ag_run_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_events_run_id",
+      "table": "ag_run_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_events_run_id_seq",
+      "table": "ag_run_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_inputs_run_id",
+      "table": "ag_run_inputs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_inputs_run_id_created_at",
+      "table": "ag_run_inputs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_inputs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_repos_run_id",
+      "table": "ag_run_repos",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_repos_run_id_url",
+      "table": "ag_run_repos",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_repos",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "agRequestsCommentChain",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_run_requests_expiry_idx",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_run_requests_requested_by_idx",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_run_requests_responsible_idx",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_run_requests_subject_idx",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_requests",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_tokens_run_id",
+      "table": "ag_run_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_tokens_token_hash",
+      "table": "ag_run_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_tokens",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_usage_created_run",
+      "table": "ag_run_usage",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_run_usage_run_id",
+      "table": "ag_run_usage",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_run_usage",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_secrets_scope_scope_id_name",
+      "table": "ag_secrets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_secrets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_secret_audits_scope_scope_id_at",
+      "table": "ag_secret_audits",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_secret_audits",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ag_sessions_subject_idx",
+      "table": "ag_sessions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_sessions_agent_id_runner_id_subject_kind_subject__3pij8t",
+      "table": "ag_sessions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_sessions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_settings",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_shipped_skills_app_id_name",
+      "table": "ag_shipped_skills",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_shipped_skills_skill_id",
+      "table": "ag_shipped_skills",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_shipped_skills",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skills_slug",
+      "table": "ag_skills",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_skills",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_attachments_scope_scope_id_skill_id",
+      "table": "ag_skill_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_attachments_skill_id",
+      "table": "ag_skill_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_skill_attachments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_blobs_last_used_at",
+      "table": "ag_skill_blobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_skill_blobs",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_versions_content_hash",
+      "table": "ag_skill_versions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_versions_skill_id",
+      "table": "ag_skill_versions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_skill_versions_skill_id_version",
+      "table": "ag_skill_versions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_skill_versions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_tool_subscriptions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_vector_entries_index_name_item_id",
+      "table": "ag_vector_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_vector_entries_state_next_at",
+      "table": "ag_vector_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_vector_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_vector_indexes_collection_status",
+      "table": "ag_vector_indexes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_vector_indexes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_ag_workspace_resets_subject_kind_subject_id_consumed_at",
+      "table": "ag_workspace_resets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "ag_workspace_resets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_apikey_config",
+      "table": "apikey",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_apikey_expires_at",
+      "table": "apikey",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_apikey_key",
+      "table": "apikey",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_apikey_reference",
+      "table": "apikey",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "apikey",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_api_key_events_identity_created",
+      "table": "api_key_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "api_key_events",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_api_key_manager_notices_identity_created",
+      "table": "api_key_manager_notices",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "api_key_manager_notices",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "api_key_prefix_exemptions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "api_key_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_api_key_system_keys_key",
+      "table": "api_key_system_keys",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "api_key_system_keys",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_default_access_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_default_access_rules_key",
+      "table": "authorization_default_access_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_default_access_rules_resource",
+      "table": "authorization_default_access_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_permission_sets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_permission_sets_key",
+      "table": "authorization_permission_sets",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authorization_permission_set_assignments_set",
+      "table": "authorization_permission_set_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authorization_permission_set_assignments_subject",
+      "table": "authorization_permission_set_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_permission_set_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_permission_set_assignments_subject_set",
+      "table": "authorization_permission_set_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_plugin_grant_journal",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authorization_restriction_rules_resource",
+      "table": "authorization_restriction_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_restriction_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_restriction_rules_key",
+      "table": "authorization_restriction_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authz_restrict_assignments_rule",
+      "table": "authorization_restriction_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_restriction_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authz_restrict_assignments_subject",
+      "table": "authorization_restriction_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_role_grant_journal",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_rule_journal",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authorization_sharing_rules_resource",
+      "table": "authorization_sharing_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_sharing_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authorization_sharing_rules_key",
+      "table": "authorization_sharing_rules",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authz_sharing_assignments_rule",
+      "table": "authorization_sharing_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "authorization_sharing_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_authz_sharing_assignments_subject",
+      "table": "authorization_sharing_rule_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "config_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "config_meta",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "config_nodes",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_departments_parent",
+      "table": "departments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "departments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_assignments_departmentId",
+      "table": "department_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_assignments_isLeader",
+      "table": "department_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_assignments_job_title",
+      "table": "department_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_assignments_userId",
+      "table": "department_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "department_assignments",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "department_job_titles",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_department_job_titles_name",
+      "table": "department_job_titles",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_scope_entries_department",
+      "table": "department_scope_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_department_scope_entries_lookup",
+      "table": "department_scope_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "department_scope_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_department_scope_entries_pair",
+      "table": "department_scope_entries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "device_code",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_device_code_device_code",
+      "table": "device_code",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_device_code_user_code",
+      "table": "device_code",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_message_broker_inbox_processed",
+      "table": "message_broker_inbox",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "message_broker_inbox",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_message_broker_outbox_pending",
+      "table": "message_broker_outbox",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "message_broker_outbox",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "ix_mutation_receipts_expiry",
+      "table": "mutation_receipts",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "mutation_receipts",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_channel_created_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_created_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_lease_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_notification_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_ready_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_deliveries_recipient_idx",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_deliveries",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_attempts_delivery_idx",
+      "table": "notification_delivery_attempts",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_attempt_sequence_unique",
+      "table": "notification_delivery_attempts",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_delivery_attempts",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_retry_audits_delivery_idx",
+      "table": "notification_delivery_retry_audits",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_delivery_retry_audits",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_dispatches_created_idx",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_dispatches_kind_created_idx",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_dispatches_source_label_idx",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_dispatches_source_reference_idx",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_dispatch_idempotency_unique",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_dispatches",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_in_app_delivery_unique",
+      "table": "notification_in_app_items",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_in_app_user_idx",
+      "table": "notification_in_app_items",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_in_app_items",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_preferences_kind_user_idx",
+      "table": "notification_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "notification_preferences_user_kind_channel_unique",
+      "table": "notification_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "notification_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_schedule_definitions_app_name_key",
+      "table": "schedule_definitions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "schedule_definitions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_definitions_lifecycle_visibility_idx",
+      "table": "schedule_definitions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_definitions_scope_job_unique",
+      "table": "schedule_definitions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_schedule_occurrences_schedule_id",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_scheduled_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_schedule_keyset_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_schedule_scheduled_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_schedule_status_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_status_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "schedule_occurrences_status_keyset_idx",
+      "table": "schedule_occurrences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "schedule_sync_locks",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_session_expires_at",
+      "table": "session",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_session_user",
+      "table": "session",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "session",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_session_token",
+      "table": "session",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authentication_two_factor_secret",
+      "table": "two_factor",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_authentication_two_factor_user",
+      "table": "two_factor",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "two_factor",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_user_email",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "uq_user_username",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "user_department_idx",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "user_level_idx",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "user_protected_idx",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "usr_live_created",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "usr_live_name",
+      "table": "user",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "user_authorization_journal",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_user_invitations_email_status",
+      "table": "user_invitations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_user_invitations_invited_by_id",
+      "table": "user_invitations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_user_invitations_token_hash",
+      "table": "user_invitations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "user_invitations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "user_inv_status_created_id",
+      "table": "user_invitations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_user_preferences_user_id_key",
+      "table": "user_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "user_preferences",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_verification_expires_at",
+      "table": "verification",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_verification_identifier",
+      "table": "verification",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "verification",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_web_push_subscriptions_endpoint_hash",
+      "table": "web_push_subscriptions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "idx_web_push_subscriptions_user_id",
+      "table": "web_push_subscriptions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "web_push_subscriptions",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_collection_metadata",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_collection_metadata_cache_8f1e6afc",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_migrations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "__nocobase_migrations_name_unique",
+      "table": "__nocobase_migrations",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_migration_lock",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_seeds",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "__nocobase_seeds_name_unique",
+      "table": "__nocobase_seeds",
+      "sql": ""
+    },
+    {
+      "type": "index",
+      "name": "PRIMARY",
+      "table": "__nocobase_seed_lock",
+      "sql": ""
+    }
+  ],
+  "migrations": [
+    {
+      "id": 1,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202608190001_create_notification_tables",
+      "batch": 1,
+      "checksum": "b0bd9ce9e33a3f65380f1f90c9f1ca817b44fd1dba43305335646c7f4f3286b8"
+    },
+    {
+      "id": 2,
+      "package": "@nocobase/app-plugin-notification-in-app",
+      "name": "202608190002_create_notification_in_app_items",
+      "batch": 1,
+      "checksum": "852e0b7f98d8dd12ad843e0f27cb22ad9fb4b3ab70f4f3a57fe1f933101d1cab"
+    },
+    {
+      "id": 3,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202608200001_create_authentication_tables",
+      "batch": 1,
+      "checksum": "920f265fc401ca90f2e398142310247b23f760ac9ab96f4834051486dd972a13"
+    },
+    {
+      "id": 4,
+      "package": "@nocobase/app-plugin-authorization",
+      "name": "202608210001_create_permission_set_tables",
+      "batch": 1,
+      "checksum": "65d2465077dfa9130598725eaff333261163204713779af209d8f54818375a8b"
+    },
+    {
+      "id": 5,
+      "package": "@nocobase/app-plugin-authz-default-access",
+      "name": "202608210002_create_default_access_rules",
+      "batch": 1,
+      "checksum": "130ca399ec061a1b761a00600e54929ef85fffe363a8e89987df5a94295e2d4c"
+    },
+    {
+      "id": 6,
+      "package": "@nocobase/app-plugin-authz-sharing-rules",
+      "name": "202608210003_create_sharing_rules",
+      "batch": 1,
+      "checksum": "64a61d83aabc4e4d773acfad3a2df31935c4060694d199004a05245ddd0d5c99"
+    },
+    {
+      "id": 7,
+      "package": "@nocobase/app-plugin-authz-restriction-rules",
+      "name": "202608210004_create_restriction_rules",
+      "batch": 1,
+      "checksum": "6b372b081e740a9dd9c53b9bdb39e4ac8164bf2a48af44626eb4c077d3cd24ac"
+    },
+    {
+      "id": 8,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202609020001_scheduler_create_definitions",
+      "batch": 1,
+      "checksum": "367766d3d8e00b89c2577b68460d616995a9fb281916f8317f0b7f9a48e26c24"
+    },
+    {
+      "id": 9,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202609080001_add_user_disabled_at",
+      "batch": 1,
+      "checksum": "fff39281deab39690b1365c3575a385de76419f5a71a86ef7ba0c7758fb3ec6e"
+    },
+    {
+      "id": 10,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202609080001_create_notification_idempotency",
+      "batch": 1,
+      "checksum": "1aabe0dcd34b3e9c738fad628acf364a7608b33792841e7aa118ca241f7e6d51"
+    },
+    {
+      "id": 11,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202609130001_notification_instant_columns",
+      "batch": 1,
+      "checksum": "87c941c73aafe0018188f99dafa9003e8d5a370cbad972f2f57428b81e369be7"
+    },
+    {
+      "id": 12,
+      "package": "@nocobase/app-plugin-api-keys",
+      "name": "202609150001_create_api_key_table",
+      "batch": 1,
+      "checksum": "370b04daffda210c32e8a2931944bcd9e4b19938483d75e02f9fbb525fea72d5"
+    },
+    {
+      "id": 13,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202609170002_add_user_deletion_record",
+      "batch": 1,
+      "checksum": "809e69f462b895f97964a048ba87b5aa3334fb1179a90c5ee36d4eb2e0fc1fe0"
+    },
+    {
+      "id": 14,
+      "package": "@nocobase/app-plugin-notification-in-app",
+      "name": "202609180001_notification_in_app_instant_columns",
+      "batch": 1,
+      "checksum": "2a1708c4203b2fc60ffe3739cf508bf4e848e631018ff90258389142f8730c30"
+    },
+    {
+      "id": 15,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202609200001_notification_channel_names",
+      "batch": 1,
+      "checksum": "549eaa84f5425e7c1db74539ad71bec3b4b817e093a2cb5ba83a00393d921d7c"
+    },
+    {
+      "id": 16,
+      "package": "@nocobase/app-plugin-notification-in-app",
+      "name": "202609200002_notification_in_app_target",
+      "batch": 1,
+      "checksum": "654b8a6471ed5bbd101d8387264d53dc5d278deb0bf925196001c19caec38f77"
+    },
+    {
+      "id": 17,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202609200003_notification_single_provider",
+      "batch": 1,
+      "checksum": "3eda32445a1dc9fb416f0a396b88b626f9d594339222db6f142ca74281e389d9"
+    },
+    {
+      "id": 18,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202609240001_scheduler_add_run_state",
+      "batch": 1,
+      "checksum": "18b55e67fc364f36c74f57551a9496848b4197cfbcd3afa97e230ff885e28475"
+    },
+    {
+      "id": 19,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202610010001_create_user_invitations",
+      "batch": 1,
+      "checksum": "b73399dc53c9996768aeb61b063ceabe04b5a0768320711d99e1890f9939a645"
+    },
+    {
+      "id": 20,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020001_ag_create_agents",
+      "batch": 1,
+      "checksum": "3f94284010da0780d761ce501c770301f49575b5eba889c0e448615e2290587e"
+    },
+    {
+      "id": 21,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020002_ag_create_runners",
+      "batch": 1,
+      "checksum": "6f6167043484199d34e8ba4be50b6a07047f348c749f48d4a58dd35597bc8d51"
+    },
+    {
+      "id": 22,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020003_ag_create_runs",
+      "batch": 1,
+      "checksum": "c665895a8a5d12de77b85f75772fa33120d8bceb33c0010f86d86eed75d754c3"
+    },
+    {
+      "id": 23,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020004_ag_create_variables",
+      "batch": 1,
+      "checksum": "ec0a8d2d21f859db08cd879f6bf0ef96f4231acf58810cfe20b3b2289867d7fb"
+    },
+    {
+      "id": 24,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020005_ag_create_skills",
+      "batch": 1,
+      "checksum": "3687afed58bbc1324ce77a3f4f6728e2e7f84ec482a8019228fd3220c400023c"
+    },
+    {
+      "id": 25,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020006_ag_create_model_prices",
+      "batch": 1,
+      "checksum": "192a520f89290ff2e46bcb3455e55152afa01673dfba7d0bdd71c97589cce1fe"
+    },
+    {
+      "id": 26,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020008_ag_create_conversations",
+      "batch": 1,
+      "checksum": "0a0458ae1dc5bfb35b0e7c3cead8c9dd1ec4f3004b44778ca04534af66ac7534"
+    },
+    {
+      "id": 27,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020009_ag_create_jobs",
+      "batch": 1,
+      "checksum": "12ab1c541e13f0e8825912cdec34719af52a920f258ce1b1b4d6e16c159ee515"
+    },
+    {
+      "id": 28,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020010_ag_create_model_services",
+      "batch": 1,
+      "checksum": "e23cd715379c484d0b2281f6342fadc582de01c752d4e1c80e4cd6bb96fc4846"
+    },
+    {
+      "id": 29,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610020011_ag_create_vectors",
+      "batch": 1,
+      "checksum": "b8608995cf269184f35f85a7e28a6add046f1c2b3e9165bd09f4050bfe37a3f7"
+    },
+    {
+      "id": 30,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202610020101_add_user_kind",
+      "batch": 1,
+      "checksum": "8db4804dfd5065a94e4e1d695ff24726a1759f8ef66b3efdfc480302f17f64b0"
+    },
+    {
+      "id": 31,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202610020201_create_user_preferences",
+      "batch": 1,
+      "checksum": "1aae54d0a74b4d74f921e66d14dc56d7bb1c001778ac128ce010e19f0a04fa68"
+    },
+    {
+      "id": 32,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610060001_ag_add_runner_product",
+      "batch": 1,
+      "checksum": "d1f00d8d650ead743891fcb21f581d33a5e90c540d8e336f083dfdbbb6890205"
+    },
+    {
+      "id": 33,
+      "package": "@nocobase/app-template-default",
+      "name": "202610060001_create_device_code",
+      "batch": 1,
+      "checksum": "9551ace0c1425ed13382268c86d1a7ba13d09fffe1fe1f0cc9a0808e31b18cf5"
+    },
+    {
+      "id": 34,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610070001_ag_create_chat_attachments",
+      "batch": 1,
+      "checksum": "08a1e92d80cb288e16a8771fe749c0882f952280d0ecd60997f62300fd6fb553"
+    },
+    {
+      "id": 35,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610080001_ag_add_runner_tool_slots",
+      "batch": 1,
+      "checksum": "a8756535826a31f9c16a1920165f64771d177e0a44325ed9a1ce16398d1d39af"
+    },
+    {
+      "id": 36,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610090001_ag_add_team_runner_variables",
+      "batch": 1,
+      "checksum": "7141d9615c4fdfdc8f26a50addc6b948426dca073b3fd1a747bd06506ac053d8"
+    },
+    {
+      "id": 37,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610090002_ag_create_run_requests",
+      "batch": 1,
+      "checksum": "d4d1a1beb0711d9112488e50de0bda384ea8854920118184811ac6656248b922"
+    },
+    {
+      "id": 38,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610090003_ag_add_execution_history",
+      "batch": 1,
+      "checksum": "f1665361aea1ac57b2482ca3f8682448e0a135f554dabd04bf811c5ea45c6964"
+    },
+    {
+      "id": 39,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610090004_ag_add_runner_workspace_usage",
+      "batch": 1,
+      "checksum": "b6d95353a19943b76caffe76f5a0896118ff1992ce9742953599f6d47e57a824"
+    },
+    {
+      "id": 40,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610090005_ag_add_runner_variables",
+      "batch": 1,
+      "checksum": "95e40f23ad719b90023b598ff337dec7885ecb0468557b41af5a571f95dabed4"
+    },
+    {
+      "id": 41,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610100001_ag_index_run_event_types",
+      "batch": 1,
+      "checksum": "21c33b2af808eb27cb3167cced7c15ba3fa5fe8a3ea6dbada6e738e9f1eb5bbc"
+    },
+    {
+      "id": 42,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610100002_ag_add_run_git_credentials",
+      "batch": 1,
+      "checksum": "2c84afa5b0ad449ed655d539777e3b9b9c8a006195fc2df67b4f6f8dd507f54b"
+    },
+    {
+      "id": 43,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610110001_ag_add_fresh_sessions",
+      "batch": 1,
+      "checksum": "9effe4dd46d94bb9c96f18a75bd0f905e865eec7b68a590a88e447cf0045161e"
+    },
+    {
+      "id": 44,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610120001_ag_index_run_retries",
+      "batch": 1,
+      "checksum": "7bce727f25ecf583d3fa7b206f28e5d65e1c0dd4c79df8025720644b363069a2"
+    },
+    {
+      "id": 45,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610120002_ag_add_queue_entered_at",
+      "batch": 1,
+      "checksum": "4b143053f57ed00f41ecc79695cc61cd2d00bc09489f3c8ba55fef0c2d9b9120"
+    },
+    {
+      "id": 46,
+      "package": "@nocobase/app-plugin-authorization",
+      "name": "202610150001_authorization_permission_set_revision",
+      "batch": 1,
+      "checksum": "f3622085adc3d14364c6f81c40d551903d28fbf0f45c8f58d4f40a2b0cd1af89"
+    },
+    {
+      "id": 47,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610170001_ag_runner_quota",
+      "batch": 1,
+      "checksum": "c3cb634cb2e9d1d053f12b66ba04562f0a781d697a31c7ed47dbee63c5c3aea0"
+    },
+    {
+      "id": 48,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610240020_ag_runner_agents",
+      "batch": 1,
+      "checksum": "28dbea3fadb104d3559e33027d66f02d3daf6e7046ca68c02fe723bc020d2536"
+    },
+    {
+      "id": 49,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610240040_ag_discovery_preferences",
+      "batch": 1,
+      "checksum": "7233b6fea84282bc2120d29f4cdb392f1b81b3b7697ac82edf2920c5147eba74"
+    },
+    {
+      "id": 50,
+      "package": "@nocobase/app-plugin-notification-web-push",
+      "name": "202610240051_web_push_subscriptions",
+      "batch": 1,
+      "checksum": "aac8b400e1e9aabe8053645fb416765d6aa5a8ca32449ba2c0a5bbe8889a8511"
+    },
+    {
+      "id": 51,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610250001_ag_comment_runner_consent",
+      "batch": 1,
+      "checksum": "43b7d2b077056798ad10e3eb5393f79142c083db6add1c1f80f93d850f65352a"
+    },
+    {
+      "id": 52,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610260001_ag_run_revision",
+      "batch": 1,
+      "checksum": "261a86ce9b8e29d534a600af74270d83c8d0653645212e5a8396b790c5cceb2a"
+    },
+    {
+      "id": 53,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610270001_ag_online_agent",
+      "batch": 1,
+      "checksum": "fe49950aaf97da22ac25601471c847c6f9ecb2e5f03bb696c4705bd41067fa63"
+    },
+    {
+      "id": 54,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610270002_ag_chat_list_visibility",
+      "batch": 1,
+      "checksum": "c55bf5e26599091b85c5d452b9015b7998650e82633760e2961c7e803aa94e25"
+    },
+    {
+      "id": 55,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610280001_ag_explicit_runner_tools",
+      "batch": 1,
+      "checksum": "21b2581916faaa5efc9e14058764ad15ac9e0a23d120698fc70e07a78ae2bef6"
+    },
+    {
+      "id": 56,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610290001_ag_repair_runner_agents",
+      "batch": 1,
+      "checksum": "b398844e323ab5fe1fd6f35713d8e97bd41141b843237e262f939f8a09b20ca5"
+    },
+    {
+      "id": 57,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202610310001_ag_retire_pending_runner_agents",
+      "batch": 1,
+      "checksum": "517e92126faf25384fef75f70479e636014c443895020eccdb6e6c94e74869ab"
+    },
+    {
+      "id": 58,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611010001_ag_conversation_runner_attention",
+      "batch": 1,
+      "checksum": "f056fef5a118079278c83783bf62cb5fa01d32c4e48fb039cf0e21b7653f0be9"
+    },
+    {
+      "id": 59,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611010002_ag_create_conversation_links",
+      "batch": 1,
+      "checksum": "9289ff6525e470e30a4a084f9c5b1f2e2310a131b8b27a662eab565203460f37"
+    },
+    {
+      "id": 60,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611010003_ag_runner_run_history_index",
+      "batch": 1,
+      "checksum": "db35c9af22fd8bfdb7eb726536639d1186969815402330437afb73a9716a1185"
+    },
+    {
+      "id": 61,
+      "package": "@nocobase/app-template-default",
+      "name": "202611020002_create_mutation_receipts",
+      "batch": 1,
+      "checksum": "a5726582b2deadc63bbdea263174ea9f99b55af76e89c965e83379f99ea74f26"
+    },
+    {
+      "id": 62,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611070001_ag_conversation_project",
+      "batch": 1,
+      "checksum": "009b979aa390338fc4985eb06f82c7e27545979ec16a37e14c9b7dbde7513488"
+    },
+    {
+      "id": 63,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611070001_ag_run_runner_pin",
+      "batch": 1,
+      "checksum": "a55e05bbf382f5f005bfe9176b6c146962bd45720d60b688459318e9977cbb96"
+    },
+    {
+      "id": 64,
+      "package": "@nocobase/app-plugin-foundation",
+      "name": "202611070002_foundation_snapshots",
+      "batch": 1,
+      "checksum": "ac44c68517e46105e32e80ddea761185964843ef9381e1fd2ce6ba2aaeb99ccb"
+    },
+    {
+      "id": 65,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611080001_ag_conversation_shares",
+      "batch": 1,
+      "checksum": "f15e713ab09aed74aeed5986df6c7f0eb8a63a97088bd9567acd53c9030f2455"
+    },
+    {
+      "id": 66,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611080002_ag_run_failure_params",
+      "batch": 1,
+      "checksum": "5a5d11e54a71e072f568c8a084f9edde34ade30f4150bafae31d8690b08e1086"
+    },
+    {
+      "id": 67,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611090001_ag_runner_preference",
+      "batch": 1,
+      "checksum": "612d4b3dc9bed7ffa305341872a1af925f31b588e9c99581d6e213ee9141e6d1"
+    },
+    {
+      "id": 68,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611110001_ag_runner_quota_limits",
+      "batch": 1,
+      "checksum": "042b3c162f05c3d00c7395ed700affb3fcea869fc1c02090a70428b4edd91698"
+    },
+    {
+      "id": 69,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202611110001_user_invitation_locale",
+      "batch": 1,
+      "checksum": "6dbd3624e106ecf46be5d3b00e6b7d14e0df2cc694eaa244668098264d326793"
+    },
+    {
+      "id": 70,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611210001_ag_settings_grants",
+      "batch": 1,
+      "checksum": "e883d81b7ec224e57eee252f7c587fdb7700b4949fc1108e5829e2abc05bd877"
+    },
+    {
+      "id": 71,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202611210001_scheduler_index_occurrences",
+      "batch": 1,
+      "checksum": "dcd6e02e6edc054c8df5ff44655630235d6ed63524eb6c95ab4778b3fa5320d7"
+    },
+    {
+      "id": 72,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611210002_ag_agent_chat_roles",
+      "batch": 1,
+      "checksum": "3d84d23d64c734ddcb3371fdf2ad1775c9b6530aba18c4b9e78afe5cb287996d"
+    },
+    {
+      "id": 73,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611210003_ag_chat_preference_effort",
+      "batch": 1,
+      "checksum": "79eb060f736c280eafdc21848a8e801fbb8fa9b5d041e5bfa9ad510eec476779"
+    },
+    {
+      "id": 74,
+      "package": "@nocobase/app-plugin-foundation",
+      "name": "202611220001_drop_foundation_snapshots",
+      "batch": 1,
+      "checksum": "26b0afb2a50842582c8ca5b0ac852dc6fe2b9f5278979f51a2433f7421b55084"
+    },
+    {
+      "id": 75,
+      "package": "@nocobase/app-plugin-api-keys",
+      "name": "202611220002_api_keys_system_keys",
+      "batch": 1,
+      "checksum": "6fd2d1d5359a0eed2ae5b6a5848243ce381ffce5a8fe04d1a69e71e404ad168f"
+    },
+    {
+      "id": 76,
+      "package": "@nocobase/app-plugin-api-keys",
+      "name": "202611220003_api_keys_manager_notices",
+      "batch": 1,
+      "checksum": "1fc04ac7ad65aa79c5ad2d38a5d32e7b1960d90ade809a736571526239de066c"
+    },
+    {
+      "id": 77,
+      "package": "@nocobase/app-plugin-api-keys",
+      "name": "202611220004_api_keys_prefix_exemptions",
+      "batch": 1,
+      "checksum": "442c4517c8a3627e3e9739fcf509e451c9c4a14804315593d69501b567de612a"
+    },
+    {
+      "id": 78,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202611220005_notification_kinds_and_preferences",
+      "batch": 1,
+      "checksum": "514ccb0ff64e80ccb285d562f72d15976b3be01dd907ca037fa700e1f6cbb791"
+    },
+    {
+      "id": 79,
+      "package": "@nocobase/app-plugin-notification-in-app",
+      "name": "202611220006_notification_in_app_kind_source",
+      "batch": 1,
+      "checksum": "6b13331c0bc153667b5bdf2e093b7c86239bac88211804a401a323f97946d20c"
+    },
+    {
+      "id": 80,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202611220006_notification_skipped_recipients",
+      "batch": 1,
+      "checksum": "be024d0dc077443e285acf8eadbe28b6d335d3d353c1b0e15c18ea2ee7e674a3"
+    },
+    {
+      "id": 81,
+      "package": "@nocobase/app-plugin-message-broker",
+      "name": "202611230001_message_broker_create_outbox_inbox",
+      "batch": 1,
+      "checksum": "37f721b3bfbf239f5225c6b422647e63eab981da4c7d63e17aa2505750de3a67"
+    },
+    {
+      "id": 82,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611250001_ag_model_usage_token_details",
+      "batch": 1,
+      "checksum": "c8c72c61c63be94e7370870e2002ff68a8ff1b163e9ae654570095f0025da4b1"
+    },
+    {
+      "id": 83,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611280001_ag_usage_created_run_index",
+      "batch": 1,
+      "checksum": "afa19ae7a44cae57491e09daf05e71ccae1f137c56ffe40114e8f60938f7bb2d"
+    },
+    {
+      "id": 84,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611290001_ag_usage_report_fields",
+      "batch": 1,
+      "checksum": "1b5361b1703be511bf2c968534ea5148bc37fab188b80a8e1bd8ce21d9fbfca2"
+    },
+    {
+      "id": 85,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611300001_ag_session_subject_index",
+      "batch": 1,
+      "checksum": "1e88b2982cadc2880de0df7e272bdbcf74cd483af4fae074a22ab8e69b66002d"
+    },
+    {
+      "id": 86,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202611300002_ag_run_context_snapshot",
+      "batch": 1,
+      "checksum": "b7e04b0dd5ea49fae21b4970fce15780fa302477e845de1a9255dc159bd6fb86"
+    },
+    {
+      "id": 87,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202611300002_scheduler_occurrence_status_index",
+      "batch": 1,
+      "checksum": "95ff3b88fc9fed0e55fa7abd791b617d2c42a28613caef02784a3d35a24f1999"
+    },
+    {
+      "id": 88,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612020001_ag_chat_agents",
+      "batch": 1,
+      "checksum": "4acf3779c670c475d59b4eef90559a919d2a6f8a744b2b17b3f54c84e6e190a2"
+    },
+    {
+      "id": 89,
+      "package": "@nocobase/app-plugin-config",
+      "name": "202612090001_config_store",
+      "batch": 1,
+      "checksum": "ec123890ae1cb4b4ce0e30fe479c61b7611277bb95fa82d406e12ef409803723"
+    },
+    {
+      "id": 90,
+      "package": "@nocobase/app-plugin-config",
+      "name": "202612100001_config_nodes",
+      "batch": 1,
+      "checksum": "54be4422be675dd230f92b80df4a44a94beab6efc361dd7c6396036af58e0614"
+    },
+    {
+      "id": 91,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612110001_ag_model_usage_day",
+      "batch": 1,
+      "checksum": "3d2f64b9f4733255d283996fb97452d8ee85e3296cf7daf098d2316b45b849c9"
+    },
+    {
+      "id": 92,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202612120001_notification_query_indexes",
+      "batch": 1,
+      "checksum": "d8ffe3501c0838e2980b8ac80d709bfeb39c4527c8cfe325540aeadd3dd9fb9a"
+    },
+    {
+      "id": 93,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202612130001_user_management_grants",
+      "batch": 1,
+      "checksum": "940b1ee322b47cb013bc65b1c17995a31db919b1e6ed266ef5ab8e3fcb866a0d"
+    },
+    {
+      "id": 94,
+      "package": "@nocobase/app-plugin-authorization",
+      "name": "202612130002_authorization_data_rules",
+      "batch": 1,
+      "checksum": "9872da6158c512f012be47c634548c08128707fc265e0ff094150d97f06364d2"
+    },
+    {
+      "id": 95,
+      "package": "@nocobase/app-plugin-authorization",
+      "name": "202612130002_authorization_plugin_grants",
+      "batch": 1,
+      "checksum": "70298f88a59bc8684c7e1e7744bd6d8bc1fb7510dfe82da54612bf18932931b8"
+    },
+    {
+      "id": 96,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612130003_agent_access",
+      "batch": 1,
+      "checksum": "7773334d910dc157b9b79f3b30e5cd234b1e9c95f6f4223ca129c1895dd4df33"
+    },
+    {
+      "id": 97,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202612130003_user_record_scopes",
+      "batch": 1,
+      "checksum": "d3c99eb1b2a6ad1671c910147e500f5bb591e9075e907a4bdd8fbb89cd4e5c0a"
+    },
+    {
+      "id": 98,
+      "package": "@nocobase/app-plugin-authorization",
+      "name": "202612140001_authorization_role_grants",
+      "batch": 1,
+      "checksum": "9814366c90f128ee919d387dcd0a2e2ac8536b18a44b089c748c882ba44801ad"
+    },
+    {
+      "id": 99,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612150001_ag_agent_action_scope",
+      "batch": 1,
+      "checksum": "0326547a6fcf60117487f32b16910e50b23c5d7b754c37e2921c9cd46db029aa"
+    },
+    {
+      "id": 100,
+      "package": "@nocobase/app-plugin-config",
+      "name": "202612150001_config_access_grants",
+      "batch": 1,
+      "checksum": "4ad4279848f7a90cfa29885332756d8f6497631e87b04e6597c36b3a892dd0d5"
+    },
+    {
+      "id": 101,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612170001_ag_mcp_client_access",
+      "batch": 1,
+      "checksum": "096d28655bc80cc93f73254bb2a4bf60a38c92b02a4cfc07d7b1bad263c8e5e7"
+    },
+    {
+      "id": 102,
+      "package": "@nocobase/app-plugin-department",
+      "name": "202612180001_department_directory",
+      "batch": 1,
+      "checksum": "25b2a80de8f08fce56b1287613ad56f22d28eb70eb29d313cb9e905bf6e785b7"
+    },
+    {
+      "id": 103,
+      "package": "@nocobase/app-plugin-users",
+      "name": "202612180002_user_directory_indexes",
+      "batch": 1,
+      "checksum": "4fedf2402019df50d2f1903788f4b1fbc568d87f2cffe834a92181a2b3290d1f"
+    },
+    {
+      "id": 104,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202612180003_add_user_last_disabled_at",
+      "batch": 1,
+      "checksum": "1b6152950e1fa984234e1ab1379abbd710c28596b848e1669bc8a97925706ea7"
+    },
+    {
+      "id": 105,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202612180004_index_authentication_people",
+      "batch": 1,
+      "checksum": "d27a5ab5a5bc59b7a46ba186ceaa476a1aa2ebade2febbe2cb0c644ebb436019"
+    },
+    {
+      "id": 106,
+      "package": "@nocobase/app-plugin-api-keys",
+      "name": "202612190001_api_keys_rules_config_store",
+      "batch": 1,
+      "checksum": "6f35339e08f2c49931d1dd45dfe24f178b6e3c76ad50c5c0ff33034b21a80c83"
+    },
+    {
+      "id": 107,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202612190001_scheduler_governor",
+      "batch": 1,
+      "checksum": "01ddd72fe96416333f84753565e3d147064e11281bfd1d790478fdb6d3fb5150"
+    },
+    {
+      "id": 108,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202612190002_scheduler_run_limits",
+      "batch": 1,
+      "checksum": "e4989fd5bb450d58685de8745ac24a7c62727437c5d9dbd2b2ecd6ade640a35d"
+    },
+    {
+      "id": 109,
+      "package": "@nocobase/app-plugin-scheduler",
+      "name": "202612190003_scheduler_attempts",
+      "batch": 1,
+      "checksum": "bd26bc2fa69f69bd6a5d485844c3f658b1e57c3a2abf7f6bb24493e2f7abda2f"
+    },
+    {
+      "id": 110,
+      "package": "@nocobase/app-plugin-notification",
+      "name": "202612210001_notification_source_labels",
+      "batch": 1,
+      "checksum": "5a18fd1c2bb7451c3ea8cefbf5af9db8e286a33ac33e49f24393e24bb593ab7e"
+    },
+    {
+      "id": 111,
+      "package": "@nocobase/app-plugin-agents",
+      "name": "202612230002_ag_shipped_skills",
+      "batch": 1,
+      "checksum": "d274ed08e4b27142a4f0b77e2c83aebeabf1a9ae71aa1101a56a5a3c7fee35ee"
+    },
+    {
+      "id": 112,
+      "package": "@nocobase/app-plugin-authentication",
+      "name": "202612250001_create_two_factor",
+      "batch": 1,
+      "checksum": "e354ec6d22dd8336331feba3caa39cd97cfe6c03b29d9b2a258d553b2aa96537"
+    }
+  ],
+  "collections": [
+    {
+      "name": "account",
+      "document": "{\"version\":1,\"name\":\"account\",\"fields\":{\"id\":{\"type\":\"string\"},\"accountId\":{\"type\":\"string\"},\"providerId\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"accessToken\":{\"type\":\"text\"},\"refreshToken\":{\"type\":\"text\"},\"idToken\":{\"type\":\"text\"},\"accessTokenExpiresAt\":{\"type\":\"datetime\"},\"refreshTokenExpiresAt\":{\"type\":\"datetime\"},\"scope\":{\"type\":\"text\"},\"password\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agAgentChanges",
+      "document": "{\"version\":1,\"name\":\"agAgentChanges\",\"fields\":{\"id\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"revision\":{\"type\":\"integer\"},\"action\":{\"type\":\"string\"},\"actorUserId\":{\"type\":\"string\"},\"changes\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"agent\":{\"type\":\"belongsTo\",\"target\":\"agAgents\",\"targetKey\":\"id\",\"foreignKey\":\"agentId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agAgentUsers",
+      "document": "{\"version\":1,\"name\":\"agAgentUsers\",\"fields\":{\"id\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"agent\":{\"type\":\"belongsTo\",\"target\":\"agAgents\",\"targetKey\":\"id\",\"foreignKey\":\"agentId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agAgents",
+      "document": "{\"version\":1,\"name\":\"agAgents\",\"fields\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"description\":{\"type\":\"text\"},\"nameText\":{\"type\":\"json\"},\"descriptionText\":{\"type\":\"json\"},\"avatar\":{\"type\":\"string\"},\"type\":{\"type\":\"enum\",\"values\":[\"online\",\"runner\"]},\"modelEntries\":{\"type\":\"json\"},\"instructions\":{\"type\":\"text\"},\"runnerIds\":{\"type\":\"json\"},\"actions\":{\"type\":\"json\"},\"confirmChanges\":{\"type\":\"enum\",\"values\":[\"always\",\"larger\"]},\"access\":{\"type\":\"enum\",\"values\":[\"ownerOnly\",\"users\",\"everyone\"]},\"ownerUserId\":{\"type\":\"string\"},\"maxConcurrentRuns\":{\"type\":\"integer\"},\"maxAttempts\":{\"type\":\"integer\"},\"toolPolicy\":{\"type\":\"json\"},\"lastClaimAt\":{\"type\":\"datetimeTz\"},\"archivedAt\":{\"type\":\"datetimeTz\"},\"revision\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"source\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"tool\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"lastReportedAt\":{\"type\":\"datetimeTz\"},\"deletedAt\":{\"type\":\"datetimeTz\"},\"chatRoles\":{\"type\":\"json\"},\"actionScope\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 4
+    },
+    {
+      "name": "agAuthorizationJournal",
+      "document": "{\"version\":1,\"name\":\"agAuthorizationJournal\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agChatAttachments",
+      "document": "{\"version\":1,\"name\":\"agChatAttachments\",\"fields\":{\"id\":{\"type\":\"uuid\"},\"disk\":{\"type\":\"string\"},\"key\":{\"type\":\"text\"},\"filename\":{\"type\":\"text\"},\"ext\":{\"type\":\"string\"},\"mimeType\":{\"type\":\"string\"},\"size\":{\"type\":\"bigInt\"},\"uploaderId\":{\"type\":\"string\"},\"conversationId\":{\"type\":\"string\"},\"messageId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agChatPreferences",
+      "document": "{\"version\":1,\"name\":\"agChatPreferences\",\"fields\":{\"userId\":{\"type\":\"string\"},\"defaultAgentId\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"onlineAgent\":{\"type\":\"json\"},\"runnerPreference\":{\"type\":\"string\"},\"effort\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 4
+    },
+    {
+      "name": "agConversationLinks",
+      "document": "{\"version\":1,\"name\":\"agConversationLinks\",\"fields\":{\"id\":{\"type\":\"string\"},\"conversationId\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"targetId\":{\"type\":\"string\"},\"origin\":{\"type\":\"string\"},\"createdById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agConversationMessages",
+      "document": "{\"version\":1,\"name\":\"agConversationMessages\",\"fields\":{\"id\":{\"type\":\"string\"},\"conversationId\":{\"type\":\"string\"},\"seq\":{\"type\":\"integer\"},\"role\":{\"type\":\"string\"},\"content\":{\"type\":\"json\"},\"searchText\":{\"type\":\"text\"},\"toolCalls\":{\"type\":\"json\"},\"attachments\":{\"type\":\"json\"},\"workContext\":{\"type\":\"json\"},\"metadata\":{\"type\":\"json\"},\"runId\":{\"type\":\"string\"},\"runEventSeq\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agConversationShares",
+      "document": "{\"version\":1,\"name\":\"agConversationShares\",\"fields\":{\"id\":{\"type\":\"string\"},\"conversationId\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"cutoffSeq\":{\"type\":\"integer\"},\"snapshotAt\":{\"type\":\"datetimeTz\"},\"title\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agConversations",
+      "document": "{\"version\":1,\"name\":\"agConversations\",\"fields\":{\"id\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"mode\":{\"type\":\"enum\",\"values\":[\"online\",\"runner\"]},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"fallbackFromAgentId\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"titleSource\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"read\":{\"type\":\"boolean\"},\"thread\":{\"type\":\"integer\"},\"lastSeq\":{\"type\":\"integer\"},\"syncRunId\":{\"type\":\"string\"},\"syncSeq\":{\"type\":\"integer\"},\"lastMessageAt\":{\"type\":\"datetimeTz\"},\"archivedAt\":{\"type\":\"datetimeTz\"},\"lockedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"agentId\":{\"type\":\"string\"},\"metadata\":{\"type\":\"json\"},\"showInChatList\":{\"type\":\"boolean\"},\"runnerId\":{\"type\":\"string\"},\"seenSeq\":{\"type\":\"integer\"},\"needsYou\":{\"type\":\"string\"},\"needsYouSeq\":{\"type\":\"integer\"},\"needsYouText\":{\"type\":\"text\"},\"noticedSeq\":{\"type\":\"integer\"},\"projectId\":{\"type\":\"string\"}},\"relations\":{\"messages\":{\"type\":\"hasMany\",\"target\":\"agConversationMessages\",\"sourceKey\":\"id\",\"foreignKey\":\"conversationId\"}}}",
+      "revision": 5
+    },
+    {
+      "name": "agDiscoveryPreferences",
+      "document": "{\"version\":1,\"name\":\"agDiscoveryPreferences\",\"fields\":{\"key\":{\"type\":\"string\"},\"ignored\":{\"type\":\"boolean\"},\"revision\":{\"type\":\"integer\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agDownloadTokens",
+      "document": "{\"version\":1,\"name\":\"agDownloadTokens\",\"fields\":{\"id\":{\"type\":\"string\"},\"tokenHash\":{\"type\":\"string\"},\"createdById\":{\"type\":\"string\"},\"target\":{\"type\":\"string\"},\"downloads\":{\"type\":\"integer\"},\"expiresAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agJobEvents",
+      "document": "{\"version\":1,\"name\":\"agJobEvents\",\"fields\":{\"id\":{\"type\":\"string\"},\"jobId\":{\"type\":\"string\"},\"seq\":{\"type\":\"integer\"},\"at\":{\"type\":\"datetimeTz\"},\"type\":{\"type\":\"string\"},\"stream\":{\"type\":\"string\"},\"phase\":{\"type\":\"string\"},\"content\":{\"type\":\"text\"},\"meta\":{\"type\":\"json\"},\"truncated\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"job\":{\"type\":\"belongsTo\",\"target\":\"agJobs\",\"targetKey\":\"id\",\"foreignKey\":\"jobId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agJobs",
+      "document": "{\"version\":1,\"name\":\"agJobs\",\"fields\":{\"id\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"executor\":{\"type\":\"string\"},\"status\":{\"type\":\"enum\",\"values\":[\"queued\",\"dispatched\",\"running\",\"completed\",\"failed\",\"cancelled\"]},\"priority\":{\"type\":\"integer\"},\"attempt\":{\"type\":\"integer\"},\"maxAttempts\":{\"type\":\"integer\"},\"title\":{\"type\":\"string\"},\"subjectKind\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"actorUserId\":{\"type\":\"string\"},\"via\":{\"type\":\"string\"},\"runnerIds\":{\"type\":\"json\"},\"runnerId\":{\"type\":\"string\"},\"heldBy\":{\"type\":\"json\"},\"spec\":{\"type\":\"json\"},\"requires\":{\"type\":\"json\"},\"result\":{\"type\":\"json\"},\"exitCode\":{\"type\":\"integer\"},\"sha\":{\"type\":\"string\"},\"availableAt\":{\"type\":\"datetimeTz\"},\"leaseExpiresAt\":{\"type\":\"datetimeTz\"},\"dispatchedAt\":{\"type\":\"datetimeTz\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"finishedAt\":{\"type\":\"datetimeTz\"},\"lastActivityAt\":{\"type\":\"datetimeTz\"},\"cancelRequestedAt\":{\"type\":\"datetimeTz\"},\"cancelledById\":{\"type\":\"string\"},\"failureReason\":{\"type\":\"string\"},\"failureDetail\":{\"type\":\"text\"},\"workDir\":{\"type\":\"string\"},\"claimFailures\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agModelPrices",
+      "document": "{\"version\":1,\"name\":\"agModelPrices\",\"fields\":{\"id\":{\"type\":\"string\"},\"tool\":{\"type\":\"string\"},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"inputPerM\":{\"type\":\"double\"},\"outputPerM\":{\"type\":\"double\"},\"cacheReadPerM\":{\"type\":\"double\"},\"cacheWritePerM\":{\"type\":\"double\"},\"currency\":{\"type\":\"string\"},\"note\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agModelServices",
+      "document": "{\"version\":1,\"name\":\"agModelServices\",\"fields\":{\"name\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"provider\":{\"type\":\"string\"},\"baseUrl\":{\"type\":\"string\"},\"apiKeyEncrypted\":{\"type\":\"text\"},\"enabled\":{\"type\":\"boolean\"},\"models\":{\"type\":\"json\"},\"sort\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agModelUsage",
+      "document": "{\"version\":1,\"name\":\"agModelUsage\",\"fields\":{\"id\":{\"type\":\"string\"},\"purpose\":{\"type\":\"string\"},\"source\":{\"type\":\"string\"},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"inputTokens\":{\"type\":\"bigInt\"},\"outputTokens\":{\"type\":\"bigInt\"},\"units\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"cacheReadTokens\":{\"type\":\"bigInt\"},\"cacheWriteTokens\":{\"type\":\"bigInt\"},\"reasoningTokens\":{\"type\":\"bigInt\"},\"day\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 3
+    },
+    {
+      "name": "agRegistrationTokens",
+      "document": "{\"version\":1,\"name\":\"agRegistrationTokens\",\"fields\":{\"id\":{\"type\":\"string\"},\"tokenHash\":{\"type\":\"string\"},\"createdById\":{\"type\":\"string\"},\"trust\":{\"type\":\"enum\",\"values\":[\"team\",\"ownerOnly\"]},\"enabledTools\":{\"type\":\"json\"},\"slots\":{\"type\":\"integer\"},\"expiresAt\":{\"type\":\"datetimeTz\"},\"usedAt\":{\"type\":\"datetimeTz\"},\"runnerId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"toolSlots\":{\"type\":\"json\"}},\"relations\":{}}",
+      "revision": 2
+    },
+    {
+      "name": "agRunBriefs",
+      "document": "{\"version\":1,\"name\":\"agRunBriefs\",\"fields\":{\"id\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"attempt\":{\"type\":\"integer\"},\"system\":{\"type\":\"text\"},\"task\":{\"type\":\"text\"},\"context\":{\"type\":\"text\"},\"agent\":{\"type\":\"text\"},\"turn\":{\"type\":\"text\"},\"prompt\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunEvents",
+      "document": "{\"version\":1,\"name\":\"agRunEvents\",\"fields\":{\"id\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"seq\":{\"type\":\"integer\"},\"at\":{\"type\":\"datetimeTz\"},\"type\":{\"type\":\"string\"},\"tool\":{\"type\":\"string\"},\"content\":{\"type\":\"text\"},\"input\":{\"type\":\"json\"},\"output\":{\"type\":\"text\"},\"meta\":{\"type\":\"json\"},\"truncated\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunInputs",
+      "document": "{\"version\":1,\"name\":\"agRunInputs\",\"fields\":{\"id\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"type\":{\"type\":\"string\"},\"actorKind\":{\"type\":\"string\"},\"actorId\":{\"type\":\"string\"},\"actorName\":{\"type\":\"string\"},\"text\":{\"type\":\"text\"},\"payload\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"deliveredAt\":{\"type\":\"datetimeTz\"},\"handledAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunRepos",
+      "document": "{\"version\":1,\"name\":\"agRunRepos\",\"fields\":{\"id\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"url\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"pushed\":{\"type\":\"boolean\"},\"headSha\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"failureReason\":{\"type\":\"string\"},\"failureDetail\":{\"type\":\"text\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 2
+    },
+    {
+      "name": "agRunRequests",
+      "document": "{\"version\":1,\"name\":\"agRunRequests\",\"fields\":{\"id\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"subjectKind\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"threadScope\":{\"type\":\"string\"},\"responsibleUserId\":{\"type\":\"string\"},\"requestedByUserId\":{\"type\":\"string\"},\"ownerUserId\":{\"type\":\"string\"},\"priority\":{\"type\":\"integer\"},\"requires\":{\"type\":\"json\"},\"fireAt\":{\"type\":\"datetimeTz\"},\"maxAttempts\":{\"type\":\"integer\"},\"inputType\":{\"type\":\"string\"},\"inputActorKind\":{\"type\":\"string\"},\"inputActorId\":{\"type\":\"string\"},\"inputActorName\":{\"type\":\"string\"},\"inputText\":{\"type\":\"text\"},\"inputPayload\":{\"type\":\"json\"},\"status\":{\"type\":\"enum\",\"values\":[\"pending\",\"confirmed\",\"rejected\",\"withdrawn\",\"expired\",\"superseded\"]},\"settledById\":{\"type\":\"string\"},\"settledAt\":{\"type\":\"datetimeTz\"},\"note\":{\"type\":\"text\"},\"expiresAt\":{\"type\":\"datetimeTz\"},\"runId\":{\"type\":\"string\"},\"supersededById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"freshSession\":{\"type\":\"boolean\"},\"purpose\":{\"type\":\"string\"},\"commentRunId\":{\"type\":\"string\"},\"commentRootRunId\":{\"type\":\"string\"},\"commentOwnerKey\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 3
+    },
+    {
+      "name": "agRunTokens",
+      "document": "{\"version\":1,\"name\":\"agRunTokens\",\"fields\":{\"id\":{\"type\":\"string\"},\"tokenHash\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"runnerId\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"actorUserId\":{\"type\":\"string\"},\"expiresAt\":{\"type\":\"datetimeTz\"},\"revokedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunUsage",
+      "document": "{\"version\":1,\"name\":\"agRunUsage\",\"fields\":{\"id\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"tool\":{\"type\":\"string\"},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"inputTokens\":{\"type\":\"bigInt\"},\"outputTokens\":{\"type\":\"bigInt\"},\"cacheReadTokens\":{\"type\":\"bigInt\"},\"cacheWriteTokens\":{\"type\":\"bigInt\"},\"reasoningTokens\":{\"type\":\"bigInt\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"day\":{\"type\":\"string\"}},\"relations\":{\"run\":{\"type\":\"belongsTo\",\"target\":\"agRuns\",\"targetKey\":\"id\",\"foreignKey\":\"runId\"}}}",
+      "revision": 2
+    },
+    {
+      "name": "agRunnerCredentials",
+      "document": "{\"version\":1,\"name\":\"agRunnerCredentials\",\"fields\":{\"id\":{\"type\":\"string\"},\"runnerId\":{\"type\":\"string\"},\"keyHash\":{\"type\":\"string\"},\"keyPrefix\":{\"type\":\"string\"},\"revokedAt\":{\"type\":\"datetimeTz\"},\"lastUsedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"runner\":{\"type\":\"belongsTo\",\"target\":\"agRunners\",\"targetKey\":\"id\",\"foreignKey\":\"runnerId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunnerVariables",
+      "document": "{\"version\":1,\"name\":\"agRunnerVariables\",\"fields\":{\"id\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"scopeId\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"createdById\":{\"type\":\"string\"},\"updatedById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agRunners",
+      "document": "{\"version\":1,\"name\":\"agRunners\",\"fields\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"hostname\":{\"type\":\"string\"},\"os\":{\"type\":\"string\"},\"arch\":{\"type\":\"string\"},\"version\":{\"type\":\"string\"},\"protocolVersion\":{\"type\":\"integer\"},\"features\":{\"type\":\"json\"},\"tools\":{\"type\":\"json\"},\"enabledTools\":{\"type\":\"json\"},\"trust\":{\"type\":\"enum\",\"values\":[\"team\",\"ownerOnly\"]},\"ownerUserId\":{\"type\":\"string\"},\"status\":{\"type\":\"enum\",\"values\":[\"online\",\"offline\",\"revoked\",\"upgrade_required\"]},\"slots\":{\"type\":\"integer\"},\"acceptJobs\":{\"type\":\"boolean\"},\"policy\":{\"type\":\"json\"},\"lastSeenAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"product\":{\"type\":\"string\"},\"toolSlots\":{\"type\":\"json\"},\"load\":{\"type\":\"json\"},\"workspaceUsage\":{\"type\":\"json\"},\"variables\":{\"type\":\"json\"},\"quotaUsage\":{\"type\":\"json\"},\"quotaRevision\":{\"type\":\"integer\"},\"unavailableModels\":{\"type\":\"json\"},\"quotaLimits\":{\"type\":\"json\"}},\"relations\":{}}",
+      "revision": 8
+    },
+    {
+      "name": "agRuns",
+      "document": "{\"version\":1,\"name\":\"agRuns\",\"optimisticLock\":{\"field\":\"revision\",\"strategy\":\"increment\"},\"fields\":{\"id\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"agentType\":{\"type\":\"enum\",\"values\":[\"online\",\"runner\"]},\"tool\":{\"type\":\"string\"},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"effort\":{\"type\":\"string\"},\"runnerId\":{\"type\":\"string\"},\"status\":{\"type\":\"enum\",\"values\":[\"queued\",\"dispatched\",\"running\",\"completed\",\"failed\",\"cancelled\"]},\"priority\":{\"type\":\"integer\"},\"attempt\":{\"type\":\"integer\"},\"maxAttempts\":{\"type\":\"integer\"},\"retryOfRunId\":{\"type\":\"string\"},\"parentRunId\":{\"type\":\"string\"},\"subjectKind\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"threadScope\":{\"type\":\"string\"},\"actorUserId\":{\"type\":\"string\"},\"ownerUserId\":{\"type\":\"string\"},\"requires\":{\"type\":\"json\"},\"acceptsInput\":{\"type\":\"boolean\"},\"availableAt\":{\"type\":\"datetimeTz\"},\"leaseExpiresAt\":{\"type\":\"datetimeTz\"},\"dispatchedAt\":{\"type\":\"datetimeTz\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"finishedAt\":{\"type\":\"datetimeTz\"},\"lastActivityAt\":{\"type\":\"datetimeTz\"},\"cancelRequestedAt\":{\"type\":\"datetimeTz\"},\"cancelledById\":{\"type\":\"string\"},\"failureReason\":{\"type\":\"string\"},\"failureDetail\":{\"type\":\"text\"},\"summary\":{\"type\":\"text\"},\"sessionId\":{\"type\":\"string\"},\"workDir\":{\"type\":\"string\"},\"directoryKey\":{\"type\":\"string\"},\"claimFailures\":{\"type\":\"integer\"},\"payloadFingerprint\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"teamOnlyVariables\":{\"type\":\"json\"},\"requestedByUserId\":{\"type\":\"string\"},\"confirmedByUserId\":{\"type\":\"string\"},\"executionHistory\":{\"type\":\"json\"},\"gitCredentialUrls\":{\"type\":\"json\"},\"freshSession\":{\"type\":\"boolean\"},\"queueEnteredAt\":{\"type\":\"datetimeTz\"},\"commentRootRunId\":{\"type\":\"string\"},\"commentExecution\":{\"type\":\"string\"},\"commentOwnerKey\":{\"type\":\"string\"},\"revision\":{\"type\":\"integer\"},\"runnerPinId\":{\"type\":\"string\"},\"failureParams\":{\"type\":\"json\"},\"runnerPreference\":{\"type\":\"string\"},\"durationMs\":{\"type\":\"bigInt\"},\"contextUsed\":{\"type\":\"double\"},\"contextSize\":{\"type\":\"double\"},\"contextUpdatedAt\":{\"type\":\"datetimeTz\"},\"contextSeq\":{\"type\":\"integer\"}},\"relations\":{\"agent\":{\"type\":\"belongsTo\",\"target\":\"agAgents\",\"targetKey\":\"id\",\"foreignKey\":\"agentId\"}}}",
+      "revision": 14
+    },
+    {
+      "name": "agSecretAudits",
+      "document": "{\"version\":1,\"name\":\"agSecretAudits\",\"fields\":{\"id\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"scopeId\":{\"type\":\"string\"},\"action\":{\"type\":\"string\"},\"names\":{\"type\":\"json\"},\"userId\":{\"type\":\"string\"},\"runnerId\":{\"type\":\"string\"},\"runId\":{\"type\":\"string\"},\"jobId\":{\"type\":\"string\"},\"at\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agSecrets",
+      "document": "{\"version\":1,\"name\":\"agSecrets\",\"fields\":{\"id\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"scopeId\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"valueEncrypted\":{\"type\":\"text\"},\"createdById\":{\"type\":\"string\"},\"updatedById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"teamRunnersOnly\":{\"type\":\"boolean\"}},\"relations\":{}}",
+      "revision": 2
+    },
+    {
+      "name": "agSessions",
+      "document": "{\"version\":1,\"name\":\"agSessions\",\"fields\":{\"id\":{\"type\":\"string\"},\"agentId\":{\"type\":\"string\"},\"runnerId\":{\"type\":\"string\"},\"subjectKind\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"threadScope\":{\"type\":\"string\"},\"sessionId\":{\"type\":\"string\"},\"workDir\":{\"type\":\"string\"},\"branch\":{\"type\":\"string\"},\"fingerprint\":{\"type\":\"string\"},\"poisoned\":{\"type\":\"boolean\"},\"updatedAt\":{\"type\":\"datetimeTz\"}},\"relations\":{}}",
+      "revision": 2
+    },
+    {
+      "name": "agSettings",
+      "document": "{\"version\":1,\"name\":\"agSettings\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedById\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agShippedSkills",
+      "document": "{\"version\":1,\"name\":\"agShippedSkills\",\"fields\":{\"id\":{\"type\":\"string\"},\"appId\":{\"type\":\"string\"},\"appName\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"skillId\":{\"type\":\"string\"},\"appliedHash\":{\"type\":\"string\"},\"appliedVersion\":{\"type\":\"string\"},\"latestVersion\":{\"type\":\"string\"},\"latestHash\":{\"type\":\"string\"},\"latestContent\":{\"type\":\"text\"},\"latestManifest\":{\"type\":\"json\"},\"dismissedHash\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agSkillAttachments",
+      "document": "{\"version\":1,\"name\":\"agSkillAttachments\",\"fields\":{\"id\":{\"type\":\"string\"},\"skillId\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"scopeId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"}},\"relations\":{\"skill\":{\"type\":\"belongsTo\",\"target\":\"agSkills\",\"targetKey\":\"id\",\"foreignKey\":\"skillId\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agSkillBlobs",
+      "document": "{\"version\":1,\"name\":\"agSkillBlobs\",\"fields\":{\"hash\":{\"type\":\"string\"},\"size\":{\"type\":\"integer\"},\"text\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"lastUsedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agSkillVersions",
+      "document": "{\"version\":1,\"name\":\"agSkillVersions\",\"fields\":{\"id\":{\"type\":\"string\"},\"skillId\":{\"type\":\"string\"},\"version\":{\"type\":\"integer\"},\"name\":{\"type\":\"string\"},\"description\":{\"type\":\"text\"},\"content\":{\"type\":\"text\"},\"manifest\":{\"type\":\"json\"},\"note\":{\"type\":\"string\"},\"contentHash\":{\"type\":\"string\"},\"createdById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"appName\":{\"type\":\"string\"},\"appVersion\":{\"type\":\"string\"}},\"relations\":{\"skill\":{\"type\":\"belongsTo\",\"target\":\"agSkills\",\"targetKey\":\"id\",\"foreignKey\":\"skillId\"}}}",
+      "revision": 2
+    },
+    {
+      "name": "agSkills",
+      "document": "{\"version\":1,\"name\":\"agSkills\",\"fields\":{\"id\":{\"type\":\"string\"},\"slug\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"description\":{\"type\":\"text\"},\"currentVersion\":{\"type\":\"integer\"},\"createdById\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agToolSubscriptions",
+      "document": "{\"version\":1,\"name\":\"agToolSubscriptions\",\"fields\":{\"tool\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agVectorEntries",
+      "document": "{\"version\":1,\"name\":\"agVectorEntries\",\"fields\":{\"id\":{\"type\":\"string\"},\"indexName\":{\"type\":\"string\"},\"itemId\":{\"type\":\"string\"},\"hash\":{\"type\":\"string\"},\"text\":{\"type\":\"text\"},\"variant\":{\"type\":\"string\"},\"metadata\":{\"type\":\"json\"},\"state\":{\"type\":\"string\"},\"attempts\":{\"type\":\"integer\"},\"nextAt\":{\"type\":\"bigInt\"},\"error\":{\"type\":\"text\"},\"leaseUntil\":{\"type\":\"bigInt\"},\"leasedBy\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agVectorIndexes",
+      "document": "{\"version\":1,\"name\":\"agVectorIndexes\",\"fields\":{\"name\":{\"type\":\"string\"},\"collection\":{\"type\":\"string\"},\"storeType\":{\"type\":\"string\"},\"storeTarget\":{\"type\":\"string\"},\"modelService\":{\"type\":\"string\"},\"model\":{\"type\":\"string\"},\"dimension\":{\"type\":\"integer\"},\"metric\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"enumeratedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"readyAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "agWorkspaceResets",
+      "document": "{\"version\":1,\"name\":\"agWorkspaceResets\",\"fields\":{\"id\":{\"type\":\"string\"},\"subjectKind\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"requestedById\":{\"type\":\"string\"},\"requestedAt\":{\"type\":\"datetimeTz\"},\"consumedByRunId\":{\"type\":\"string\"},\"consumedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apiKeyEvents",
+      "document": "{\"version\":1,\"name\":\"apiKeyEvents\",\"fields\":{\"id\":{\"type\":\"string\"},\"identityId\":{\"type\":\"string\"},\"action\":{\"type\":\"string\"},\"actorId\":{\"type\":\"string\"},\"details\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apiKeyManagerNotices",
+      "document": "{\"version\":1,\"name\":\"apiKeyManagerNotices\",\"fields\":{\"id\":{\"type\":\"string\"},\"identityId\":{\"type\":\"string\"},\"managedBy\":{\"type\":\"json\"},\"actorId\":{\"type\":\"string\"},\"how\":{\"type\":\"string\"},\"attempts\":{\"type\":\"integer\"},\"createdAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apiKeyPrefixExemptions",
+      "document": "{\"version\":1,\"name\":\"apiKeyPrefixExemptions\",\"fields\":{\"permissionSetKey\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apiKeyRules",
+      "document": "{\"version\":1,\"name\":\"apiKeyRules\",\"fields\":{\"id\":{\"type\":\"string\"},\"allowSameAsMe\":{\"type\":\"boolean\"},\"personalMaxDays\":{\"type\":\"integer\"},\"personalDefaultDays\":{\"type\":\"integer\"},\"idleDisableDays\":{\"type\":\"integer\"},\"idleSince\":{\"type\":\"datetime\"},\"updatedById\":{\"type\":\"string\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apiKeySystemKeys",
+      "document": "{\"version\":1,\"name\":\"apiKeySystemKeys\",\"fields\":{\"identityId\":{\"type\":\"string\"},\"keyId\":{\"type\":\"string\"},\"ownerId\":{\"type\":\"string\"},\"managedBy\":{\"type\":\"json\"},\"createdById\":{\"type\":\"string\"},\"remindedAt\":{\"type\":\"datetime\"},\"importRequest\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "apikey",
+      "document": "{\"version\":1,\"name\":\"apikey\",\"fields\":{\"id\":{\"type\":\"string\"},\"configId\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"prefix\":{\"type\":\"string\"},\"start\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"referenceId\":{\"type\":\"string\"},\"refillInterval\":{\"type\":\"integer\"},\"refillAmount\":{\"type\":\"integer\"},\"lastRefillAt\":{\"type\":\"datetime\"},\"enabled\":{\"type\":\"boolean\"},\"rateLimitEnabled\":{\"type\":\"boolean\"},\"rateLimitTimeWindow\":{\"type\":\"integer\"},\"rateLimitMax\":{\"type\":\"integer\"},\"requestCount\":{\"type\":\"integer\"},\"remaining\":{\"type\":\"integer\"},\"lastRequest\":{\"type\":\"datetime\"},\"expiresAt\":{\"type\":\"datetime\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"},\"permissions\":{\"type\":\"text\"},\"metadata\":{\"type\":\"text\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationDefaultAccessRules",
+      "document": "{\"version\":1,\"name\":\"authorizationDefaultAccessRules\",\"fields\":{\"id\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"resourceType\":{\"type\":\"string\"},\"resourceId\":{\"type\":\"string\"},\"actions\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationPermissionSetAssignments",
+      "document": "{\"version\":1,\"name\":\"authorizationPermissionSetAssignments\",\"fields\":{\"id\":{\"type\":\"string\"},\"subjectType\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"permissionSetKey\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationPermissionSets",
+      "document": "{\"version\":1,\"name\":\"authorizationPermissionSets\",\"fields\":{\"id\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"grants\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"},\"revision\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 2
+    },
+    {
+      "name": "authorizationPluginGrantJournal",
+      "document": "{\"version\":1,\"name\":\"authorizationPluginGrantJournal\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationRestrictionRuleAssignments",
+      "document": "{\"version\":1,\"name\":\"authorizationRestrictionRuleAssignments\",\"fields\":{\"id\":{\"type\":\"string\"},\"restrictionRuleId\":{\"type\":\"string\"},\"subjectType\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationRestrictionRules",
+      "document": "{\"version\":1,\"name\":\"authorizationRestrictionRules\",\"fields\":{\"id\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"resourceType\":{\"type\":\"string\"},\"resourceId\":{\"type\":\"string\"},\"actions\":{\"type\":\"json\"},\"reason\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationRoleGrantJournal",
+      "document": "{\"version\":1,\"name\":\"authorizationRoleGrantJournal\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationRuleJournal",
+      "document": "{\"version\":1,\"name\":\"authorizationRuleJournal\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationSharingRuleAssignments",
+      "document": "{\"version\":1,\"name\":\"authorizationSharingRuleAssignments\",\"fields\":{\"id\":{\"type\":\"string\"},\"sharingRuleId\":{\"type\":\"string\"},\"subjectType\":{\"type\":\"string\"},\"subjectId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "authorizationSharingRules",
+      "document": "{\"version\":1,\"name\":\"authorizationSharingRules\",\"fields\":{\"id\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"resourceType\":{\"type\":\"string\"},\"resourceId\":{\"type\":\"string\"},\"actions\":{\"type\":\"json\"},\"reason\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "configEntries",
+      "document": "{\"version\":1,\"name\":\"configEntries\",\"fields\":{\"path\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"sealedValue\":{\"type\":\"text\"},\"updatedAt\":{\"type\":\"datetime\"},\"updatedBy\":{\"type\":\"string\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "configMeta",
+      "document": "{\"version\":1,\"name\":\"configMeta\",\"fields\":{\"id\":{\"type\":\"string\"},\"revision\":{\"type\":\"integer\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "configNodes",
+      "document": "{\"version\":1,\"name\":\"configNodes\",\"fields\":{\"nodeId\":{\"type\":\"string\"},\"storeRevision\":{\"type\":\"string\"},\"deploymentRevision\":{\"type\":\"string\"},\"envRevision\":{\"type\":\"string\"},\"pendingRestart\":{\"type\":\"json\"},\"pendingRestartAll\":{\"type\":\"json\"},\"shadowed\":{\"type\":\"json\"},\"errors\":{\"type\":\"json\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"reconciledAt\":{\"type\":\"datetimeTz\"},\"heartbeatAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "departmentAssignments",
+      "document": "{\"version\":1,\"name\":\"departmentAssignments\",\"fields\":{\"id\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"departmentId\":{\"type\":\"string\"},\"jobTitleId\":{\"type\":\"string\"},\"isPrimary\":{\"type\":\"boolean\"},\"isLeader\":{\"type\":\"boolean\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"endedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "departmentJobTitles",
+      "document": "{\"version\":1,\"name\":\"departmentJobTitles\",\"fields\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"enabled\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "departmentScopeEntries",
+      "document": "{\"version\":1,\"name\":\"departmentScopeEntries\",\"fields\":{\"id\":{\"type\":\"string\"},\"ancestorId\":{\"type\":\"string\"},\"departmentId\":{\"type\":\"string\"},\"mode\":{\"type\":\"string\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "departments",
+      "document": "{\"version\":1,\"name\":\"departments\",\"fields\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"parentId\":{\"type\":\"string\"},\"sort\":{\"type\":\"integer\"},\"deletedAt\":{\"type\":\"datetimeTz\"},\"deletedById\":{\"type\":\"string\"},\"recordsDisposition\":{\"type\":\"string\"},\"recordsTransferredToId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "deviceCode",
+      "document": "{\"version\":1,\"name\":\"deviceCode\",\"fields\":{\"id\":{\"type\":\"string\"},\"deviceCode\":{\"type\":\"string\"},\"userCode\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"expiresAt\":{\"type\":\"datetime\"},\"status\":{\"type\":\"string\"},\"lastPolledAt\":{\"type\":\"datetime\"},\"pollingInterval\":{\"type\":\"integer\"},\"clientId\":{\"type\":\"string\"},\"scope\":{\"type\":\"text\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "messageBrokerInbox",
+      "document": "{\"version\":1,\"name\":\"messageBrokerInbox\",\"fields\":{\"subscription\":{\"type\":\"string\"},\"messageId\":{\"type\":\"string\"},\"processedAt\":{\"type\":\"bigInt\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "messageBrokerOutbox",
+      "document": "{\"version\":1,\"name\":\"messageBrokerOutbox\",\"fields\":{\"id\":{\"type\":\"bigInt\"},\"publisher\":{\"type\":\"string\"},\"messageId\":{\"type\":\"string\"},\"body\":{\"type\":\"blob\"},\"contentType\":{\"type\":\"string\"},\"headers\":{\"type\":\"json\"},\"key\":{\"type\":\"string\"},\"correlationId\":{\"type\":\"string\"},\"replyTo\":{\"type\":\"string\"},\"type\":{\"type\":\"string\"},\"timestamp\":{\"type\":\"bigInt\"},\"attempts\":{\"type\":\"integer\"},\"nextAttemptAt\":{\"type\":\"bigInt\"},\"lastError\":{\"type\":\"text\"},\"sentAt\":{\"type\":\"bigInt\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "mutationReceipts",
+      "document": "{\"version\":1,\"name\":\"mutationReceipts\",\"fields\":{\"id\":{\"type\":\"string\"},\"digest\":{\"type\":\"string\"},\"result\":{\"type\":\"json\"},\"expiresAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "notificationDeliveries",
+      "document": "{\"version\":1,\"name\":\"notificationDeliveries\",\"fields\":{\"id\":{\"type\":\"string\"},\"notificationId\":{\"type\":\"string\"},\"recipientSnapshot\":{\"type\":\"json\"},\"messageSnapshot\":{\"type\":\"json\"},\"providerType\":{\"type\":\"string\"},\"attemptCount\":{\"type\":\"integer\"},\"status\":{\"type\":\"string\"},\"nextRunAt\":{\"type\":\"datetimeTz\"},\"leaseToken\":{\"type\":\"string\"},\"leaseExpiresAt\":{\"type\":\"datetimeTz\"},\"lastError\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"retryResolution\":{\"type\":\"json\"},\"providerIdempotency\":{\"type\":\"json\"},\"channelName\":{\"type\":\"string\"},\"channelType\":{\"type\":\"string\"},\"recipientKey\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 10
+    },
+    {
+      "name": "notificationDeliveryAttempts",
+      "document": "{\"version\":1,\"name\":\"notificationDeliveryAttempts\",\"fields\":{\"id\":{\"type\":\"string\"},\"deliveryId\":{\"type\":\"string\"},\"sequence\":{\"type\":\"integer\"},\"providerType\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"finishedAt\":{\"type\":\"datetimeTz\"},\"providerMessageId\":{\"type\":\"string\"},\"errorCategory\":{\"type\":\"string\"},\"errorCode\":{\"type\":\"string\"},\"errorMessage\":{\"type\":\"text\"},\"retryResolution\":{\"type\":\"json\"}},\"relations\":{}}",
+      "revision": 5
+    },
+    {
+      "name": "notificationDeliveryRetryAudits",
+      "document": "{\"version\":1,\"name\":\"notificationDeliveryRetryAudits\",\"fields\":{\"id\":{\"type\":\"string\"},\"deliveryId\":{\"type\":\"string\"},\"resolution\":{\"type\":\"json\"},\"providerIdempotency\":{\"type\":\"json\"},\"createdAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 2
+    },
+    {
+      "name": "notificationDispatches",
+      "document": "{\"version\":1,\"name\":\"notificationDispatches\",\"fields\":{\"id\":{\"type\":\"string\"},\"sourceType\":{\"type\":\"string\"},\"sourceReferenceId\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"idempotencyKey\":{\"type\":\"string\"},\"requestFingerprint\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"skipped\":{\"type\":\"json\"},\"sourceLabel\":{\"type\":\"string\"},\"sourcePath\":{\"type\":\"text\"}},\"relations\":{}}",
+      "revision": 7
+    },
+    {
+      "name": "notificationInAppItems",
+      "document": "{\"version\":1,\"name\":\"notificationInAppItems\",\"fields\":{\"id\":{\"type\":\"string\"},\"deliveryId\":{\"type\":\"string\"},\"notificationId\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"body\":{\"type\":\"text\"},\"actionUrl\":{\"type\":\"text\"},\"readAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"target\":{\"type\":\"json\"},\"kind\":{\"type\":\"string\"},\"category\":{\"type\":\"string\"},\"sourceType\":{\"type\":\"string\"},\"sourceId\":{\"type\":\"string\"}},\"relations\":{}}",
+      "revision": 6
+    },
+    {
+      "name": "notificationPreferences",
+      "document": "{\"version\":1,\"name\":\"notificationPreferences\",\"fields\":{\"id\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"channelType\":{\"type\":\"string\"},\"enabled\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "scheduleDefinitions",
+      "document": "{\"version\":1,\"name\":\"scheduleDefinitions\",\"fields\":{\"id\":{\"type\":\"string\"},\"appName\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"sourceType\":{\"type\":\"string\"},\"title\":{\"type\":\"string\"},\"description\":{\"type\":\"text\"},\"definitionHash\":{\"type\":\"string\"},\"cron\":{\"type\":\"string\"},\"timezone\":{\"type\":\"string\"},\"fromDate\":{\"type\":\"datetimeTz\"},\"toDate\":{\"type\":\"datetimeTz\"},\"runLimit\":{\"type\":\"integer\"},\"enabled\":{\"type\":\"boolean\"},\"targetType\":{\"type\":\"string\"},\"targetConfig\":{\"type\":\"json\"},\"lifecycleState\":{\"type\":\"string\"},\"inactiveReason\":{\"type\":\"string\"},\"deactivatedAt\":{\"type\":\"datetimeTz\"},\"syncStatus\":{\"type\":\"string\"},\"syncError\":{\"type\":\"text\"},\"lastSeenManifest\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"nextRunAt\":{\"type\":\"datetimeTz\"},\"lastRunAt\":{\"type\":\"datetimeTz\"},\"runCount\":{\"type\":\"integer\"},\"appliedLimit\":{\"type\":\"integer\"},\"lastOccurrenceId\":{\"type\":\"string\"},\"scope\":{\"type\":\"string\"},\"jobName\":{\"type\":\"string\"},\"backendName\":{\"type\":\"string\"},\"visibility\":{\"type\":\"string\"},\"titleI18n\":{\"type\":\"text\"},\"descriptionI18n\":{\"type\":\"text\"},\"everyMs\":{\"type\":\"integer\"},\"overlap\":{\"type\":\"string\"},\"pausable\":{\"type\":\"boolean\"},\"manualTrigger\":{\"type\":\"boolean\"},\"activeLeaseToken\":{\"type\":\"string\"},\"activeOccurrenceId\":{\"type\":\"string\"},\"leaseExpiresAt\":{\"type\":\"datetimeTz\"},\"scheduledCount\":{\"type\":\"integer\"}},\"relations\":{}}",
+      "revision": 4
+    },
+    {
+      "name": "scheduleOccurrences",
+      "document": "{\"version\":1,\"name\":\"scheduleOccurrences\",\"fields\":{\"id\":{\"type\":\"string\"},\"definitionHash\":{\"type\":\"string\"},\"status\":{\"type\":\"string\"},\"reason\":{\"type\":\"string\"},\"targetType\":{\"type\":\"string\"},\"targetReceipt\":{\"type\":\"json\"},\"targetReferenceType\":{\"type\":\"string\"},\"targetReferenceId\":{\"type\":\"string\"},\"resultSummary\":{\"type\":\"json\"},\"executionCount\":{\"type\":\"integer\"},\"startedAt\":{\"type\":\"datetimeTz\"},\"lastStartedAt\":{\"type\":\"datetimeTz\"},\"acceptedAt\":{\"type\":\"datetimeTz\"},\"lastObservedAt\":{\"type\":\"datetimeTz\"},\"finishedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"scheduleId\":{\"type\":\"string\"},\"scheduledAt\":{\"type\":\"datetimeTz\"},\"triggerType\":{\"type\":\"string\"},\"durationMs\":{\"type\":\"integer\"},\"triggeredByUserId\":{\"type\":\"string\"},\"leaseToken\":{\"type\":\"string\"},\"leaseExpiresAt\":{\"type\":\"datetimeTz\"},\"attempt\":{\"type\":\"integer\"}},\"relations\":{\"schedule\":{\"type\":\"belongsTo\",\"target\":\"scheduleDefinitions\",\"targetKey\":\"id\",\"foreignKey\":\"scheduleId\"}}}",
+      "revision": 5
+    },
+    {
+      "name": "scheduleSyncLocks",
+      "document": "{\"version\":1,\"name\":\"scheduleSyncLocks\",\"fields\":{\"appName\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "session",
+      "document": "{\"version\":1,\"name\":\"session\",\"fields\":{\"id\":{\"type\":\"string\"},\"expiresAt\":{\"type\":\"datetime\"},\"token\":{\"type\":\"string\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"},\"ipAddress\":{\"type\":\"string\"},\"userAgent\":{\"type\":\"text\"},\"userId\":{\"type\":\"string\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "twoFactor",
+      "document": "{\"version\":1,\"name\":\"twoFactor\",\"fields\":{\"id\":{\"type\":\"string\"},\"secret\":{\"type\":\"string\"},\"backupCodes\":{\"type\":\"text\"},\"userId\":{\"type\":\"string\"},\"verified\":{\"type\":\"boolean\"},\"failedVerificationCount\":{\"type\":\"integer\"},\"lockedUntil\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "user",
+      "document": "{\"version\":1,\"name\":\"user\",\"fields\":{\"id\":{\"type\":\"string\"},\"name\":{\"type\":\"string\"},\"username\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"emailVerified\":{\"type\":\"boolean\"},\"image\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"},\"disabledAt\":{\"type\":\"datetime\"},\"deletedAt\":{\"type\":\"datetime\"},\"deletedBy\":{\"type\":\"string\"},\"kind\":{\"type\":\"string\"},\"description\":{\"type\":\"text\"},\"departmentId\":{\"type\":\"string\"},\"isProtected\":{\"type\":\"boolean\"},\"level\":{\"type\":\"string\"},\"lastDisabledAt\":{\"type\":\"datetime\"},\"twoFactorEnabled\":{\"type\":\"boolean\"}},\"relations\":{}}",
+      "revision": 7
+    },
+    {
+      "name": "userAuthorizationJournal",
+      "document": "{\"version\":1,\"name\":\"userAuthorizationJournal\",\"fields\":{\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"json\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "userInvitations",
+      "document": "{\"version\":1,\"name\":\"userInvitations\",\"fields\":{\"id\":{\"type\":\"string\"},\"email\":{\"type\":\"string\"},\"tokenHash\":{\"type\":\"string\"},\"roleScopes\":{\"type\":\"json\"},\"data\":{\"type\":\"json\"},\"summary\":{\"type\":\"json\"},\"status\":{\"type\":\"enum\",\"values\":[\"pending\",\"accepted\",\"revoked\"]},\"invitedById\":{\"type\":\"string\"},\"expiresAt\":{\"type\":\"datetimeTz\"},\"sentAt\":{\"type\":\"datetimeTz\"},\"sendError\":{\"type\":\"string\"},\"acceptedUserId\":{\"type\":\"string\"},\"acceptedAt\":{\"type\":\"datetimeTz\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"},\"locale\":{\"type\":\"string\"}},\"relations\":{\"invitedBy\":{\"type\":\"belongsTo\",\"target\":\"user\",\"targetKey\":\"id\",\"foreignKey\":\"invitedById\"}}}",
+      "revision": 2
+    },
+    {
+      "name": "userPreferences",
+      "document": "{\"version\":1,\"name\":\"userPreferences\",\"fields\":{\"id\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"key\":{\"type\":\"string\"},\"value\":{\"type\":\"text\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "verification",
+      "document": "{\"version\":1,\"name\":\"verification\",\"fields\":{\"id\":{\"type\":\"string\"},\"identifier\":{\"type\":\"string\"},\"value\":{\"type\":\"text\"},\"expiresAt\":{\"type\":\"datetime\"},\"createdAt\":{\"type\":\"datetime\"},\"updatedAt\":{\"type\":\"datetime\"}}}",
+      "revision": 1
+    },
+    {
+      "name": "webPushSubscriptions",
+      "document": "{\"version\":1,\"name\":\"webPushSubscriptions\",\"fields\":{\"id\":{\"type\":\"string\"},\"userId\":{\"type\":\"string\"},\"endpointHash\":{\"type\":\"string\"},\"subscriptionSealed\":{\"type\":\"text\"},\"name\":{\"type\":\"string\"},\"locale\":{\"type\":\"string\"},\"enabled\":{\"type\":\"boolean\"},\"createdAt\":{\"type\":\"datetimeTz\"},\"updatedAt\":{\"type\":\"datetimeTz\"}}}",
+      "revision": 1
+    }
+  ],
+  "configRevision": 0
+}

@@ -1,0 +1,864 @@
+{
+  "todo": {
+    "in-app": {
+      "en-US": {
+        "title": "{{approval.name}}: “{{document.title}}” is waiting for you",
+        "body": "“{{document.title}}” is at step “{{node.name}}” and waiting for your action."
+      },
+      "zh-CN": {
+        "title": "{{approval.name}}：「{{document.title}}」等你处理",
+        "body": "「{{document.title}}」当前在「{{node.name}}」环节，请及时查看并处理。"
+      },
+      "zh-TW": {
+        "title": "{{approval.name}}：「{{document.title}}」待您處理",
+        "body": "「{{document.title}}」目前在「{{node.name}}」關卡，請儘快檢視並處理。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}：「{{document.title}}」が対応待ちです",
+        "body": "「{{document.title}}」が「{{node.name}}」ステップで対応待ちです。内容を確認して対応してください。"
+      },
+      "de-DE": {
+        "title": "{{approval.name}}: „{{document.title}}“ wartet auf Sie",
+        "body": "„{{document.title}}“ befindet sich im Schritt „{{node.name}}“ und wartet auf Ihre Bearbeitung."
+      },
+      "es-ES": {
+        "title": "{{approval.name}}: «{{document.title}}» te espera",
+        "body": "«{{document.title}}» está en el paso «{{node.name}}» y espera tu acción."
+      },
+      "fr-FR": {
+        "title": "{{approval.name}} : « {{document.title}} » vous attend",
+        "body": "« {{document.title}} » est à l’étape « {{node.name}} » et attend votre action."
+      },
+      "id-ID": {
+        "title": "{{approval.name}}: “{{document.title}}” menunggu Anda",
+        "body": "“{{document.title}}” berada di langkah “{{node.name}}” dan menunggu tindakan Anda."
+      },
+      "pt-BR": {
+        "title": "{{approval.name}}: “{{document.title}}” está esperando por você",
+        "body": "“{{document.title}}” está na etapa “{{node.name}}” aguardando sua ação."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}}: “{{document.title}}” đang chờ bạn",
+        "body": "“{{document.title}}” đang ở bước “{{node.name}}” và chờ bạn xử lý."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}}: 처리할 문서 “{{document.title}}”",
+        "body": "“{{document.title}}” 문서가 “{{node.name}}” 단계에서 처리를 기다리고 있습니다. 확인 후 처리해 주세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: «{{document.title}}» ждёт ваших действий",
+        "body": "Заявка «{{document.title}}» находится на этапе «{{node.name}}» и ждёт ваших действий."
+      }
+    },
+    "email": {
+      "en-US": {
+        "title": "{{approval.name}}: “{{document.title}}” is waiting for you",
+        "body": "“{{document.title}}” is at step “{{node.name}}” and waiting for your action.\n\n{{document.url}}"
+      },
+      "zh-CN": {
+        "title": "{{approval.name}}：「{{document.title}}」等你处理",
+        "body": "「{{document.title}}」当前在「{{node.name}}」环节，请及时查看并处理。\n\n{{document.url}}"
+      },
+      "zh-TW": {
+        "title": "{{approval.name}}：「{{document.title}}」待您處理",
+        "body": "「{{document.title}}」目前在「{{node.name}}」關卡，請儘快檢視並處理。\n\n{{document.url}}"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}：「{{document.title}}」が対応待ちです",
+        "body": "「{{document.title}}」が「{{node.name}}」ステップで対応待ちです。内容を確認して対応してください。\n\n{{document.url}}"
+      },
+      "de-DE": {
+        "title": "{{approval.name}}: „{{document.title}}“ wartet auf Sie",
+        "body": "„{{document.title}}“ befindet sich im Schritt „{{node.name}}“ und wartet auf Ihre Bearbeitung.\n\n{{document.url}}"
+      },
+      "es-ES": {
+        "title": "{{approval.name}}: «{{document.title}}» te espera",
+        "body": "«{{document.title}}» está en el paso «{{node.name}}» y espera tu acción.\n\n{{document.url}}"
+      },
+      "fr-FR": {
+        "title": "{{approval.name}} : « {{document.title}} » vous attend",
+        "body": "« {{document.title}} » est à l’étape « {{node.name}} » et attend votre action.\n\n{{document.url}}"
+      },
+      "id-ID": {
+        "title": "{{approval.name}}: “{{document.title}}” menunggu Anda",
+        "body": "“{{document.title}}” berada di langkah “{{node.name}}” dan menunggu tindakan Anda.\n\n{{document.url}}"
+      },
+      "pt-BR": {
+        "title": "{{approval.name}}: “{{document.title}}” está esperando por você",
+        "body": "“{{document.title}}” está na etapa “{{node.name}}” aguardando sua ação.\n\n{{document.url}}"
+      },
+      "vi-VN": {
+        "title": "{{approval.name}}: “{{document.title}}” đang chờ bạn",
+        "body": "“{{document.title}}” đang ở bước “{{node.name}}” và chờ bạn xử lý.\n\n{{document.url}}"
+      },
+      "ko-KR": {
+        "title": "{{approval.name}}: 처리할 문서 “{{document.title}}”",
+        "body": "“{{document.title}}” 문서가 “{{node.name}}” 단계에서 처리를 기다리고 있습니다. 확인 후 처리해 주세요.\n\n{{document.url}}"
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: «{{document.title}}» ждёт ваших действий",
+        "body": "Заявка «{{document.title}}» находится на этапе «{{node.name}}» и ждёт ваших действий.\n\n{{document.url}}"
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "{{approval.name}}: “{{document.title}}” is waiting for you",
+        "body": "“{{document.title}}” is at step “{{node.name}}” and waiting for your action."
+      },
+      "zh-CN": {
+        "title": "{{approval.name}}：「{{document.title}}」等你处理",
+        "body": "「{{document.title}}」当前在「{{node.name}}」环节，请及时查看并处理。"
+      },
+      "zh-TW": {
+        "title": "{{approval.name}}：「{{document.title}}」待您處理",
+        "body": "「{{document.title}}」目前在「{{node.name}}」關卡，請儘快檢視並處理。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}：「{{document.title}}」が対応待ちです",
+        "body": "「{{document.title}}」が「{{node.name}}」ステップで対応待ちです。内容を確認して対応してください。"
+      },
+      "de-DE": {
+        "title": "{{approval.name}}: „{{document.title}}“ wartet auf Sie",
+        "body": "„{{document.title}}“ befindet sich im Schritt „{{node.name}}“ und wartet auf Ihre Bearbeitung."
+      },
+      "es-ES": {
+        "title": "{{approval.name}}: «{{document.title}}» te espera",
+        "body": "«{{document.title}}» está en el paso «{{node.name}}» y espera tu acción."
+      },
+      "fr-FR": {
+        "title": "{{approval.name}} : « {{document.title}} » vous attend",
+        "body": "« {{document.title}} » est à l’étape « {{node.name}} » et attend votre action."
+      },
+      "id-ID": {
+        "title": "{{approval.name}}: “{{document.title}}” menunggu Anda",
+        "body": "“{{document.title}}” berada di langkah “{{node.name}}” dan menunggu tindakan Anda."
+      },
+      "pt-BR": {
+        "title": "{{approval.name}}: “{{document.title}}” está esperando por você",
+        "body": "“{{document.title}}” está na etapa “{{node.name}}” aguardando sua ação."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}}: “{{document.title}}” đang chờ bạn",
+        "body": "“{{document.title}}” đang ở bước “{{node.name}}” và chờ bạn xử lý."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}}: 처리할 문서 “{{document.title}}”",
+        "body": "“{{document.title}}” 문서가 “{{node.name}}” 단계에서 처리를 기다리고 있습니다. 확인 후 처리해 주세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: «{{document.title}}» ждёт ваших действий",
+        "body": "Заявка «{{document.title}}» находится на этапе «{{node.name}}» и ждёт ваших действий."
+      }
+    }
+  },
+  "cc": {
+    "in-app": {
+      "en-US": {
+        "title": "{{approval.name}}: “{{document.title}}” was copied to you",
+        "body": "“{{document.title}}” was copied to you at step “{{node.name}}” for your information."
+      },
+      "zh-CN": {
+        "title": "{{approval.name}}：「{{document.title}}」抄送给你",
+        "body": "「{{document.title}}」在「{{node.name}}」环节抄送给你，请知悉。"
+      },
+      "zh-TW": {
+        "title": "{{approval.name}}：「{{document.title}}」以副本傳送給您",
+        "body": "「{{document.title}}」在「{{node.name}}」關卡以副本傳送給您，請參閱。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}：「{{document.title}}」が CC で届きました",
+        "body": "「{{node.name}}」ステップで「{{document.title}}」が CC で届きました。内容をご確認ください。"
+      },
+      "de-DE": {
+        "title": "{{approval.name}}: „{{document.title}}“ wurde Ihnen in Kopie gesendet",
+        "body": "„{{document.title}}“ wurde Ihnen im Schritt „{{node.name}}“ zur Kenntnis in Kopie gesendet."
+      },
+      "es-ES": {
+        "title": "{{approval.name}}: se te ha enviado una copia de «{{document.title}}»",
+        "body": "Se te ha enviado una copia de «{{document.title}}» en el paso «{{node.name}}» para tu información."
+      },
+      "fr-FR": {
+        "title": "{{approval.name}} : vous êtes en copie de « {{document.title}} »",
+        "body": "Vous êtes en copie de « {{document.title}} » à l’étape « {{node.name}} », pour information."
+      },
+      "id-ID": {
+        "title": "{{approval.name}}: “{{document.title}}” ditembuskan kepada Anda",
+        "body": "“{{document.title}}” ditembuskan kepada Anda di langkah “{{node.name}}” sebagai informasi."
+      },
+      "pt-BR": {
+        "title": "{{approval.name}}: “{{document.title}}” foi copiado para você",
+        "body": "“{{document.title}}” foi copiado para você na etapa “{{node.name}}” para seu conhecimento."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}}: “{{document.title}}” đã được đồng gửi cho bạn",
+        "body": "“{{document.title}}” đã được đồng gửi cho bạn ở bước “{{node.name}}” để bạn nắm thông tin."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}}: 참조 문서 “{{document.title}}”",
+        "body": "“{{node.name}}” 단계에서 “{{document.title}}” 문서의 참조자로 지정되었습니다. 업무에 참고하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: вам отправлена копия «{{document.title}}»",
+        "body": "На этапе «{{node.name}}» вам отправлена копия заявки «{{document.title}}» для ознакомления."
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "{{approval.name}}: “{{document.title}}” was copied to you",
+        "body": "“{{document.title}}” was copied to you at step “{{node.name}}” for your information."
+      },
+      "zh-CN": {
+        "title": "{{approval.name}}：「{{document.title}}」抄送给你",
+        "body": "「{{document.title}}」在「{{node.name}}」环节抄送给你，请知悉。"
+      },
+      "zh-TW": {
+        "title": "{{approval.name}}：「{{document.title}}」以副本傳送給您",
+        "body": "「{{document.title}}」在「{{node.name}}」關卡以副本傳送給您，請參閱。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}：「{{document.title}}」が CC で届きました",
+        "body": "「{{node.name}}」ステップで「{{document.title}}」が CC で届きました。内容をご確認ください。"
+      },
+      "de-DE": {
+        "title": "{{approval.name}}: „{{document.title}}“ wurde Ihnen in Kopie gesendet",
+        "body": "„{{document.title}}“ wurde Ihnen im Schritt „{{node.name}}“ zur Kenntnis in Kopie gesendet."
+      },
+      "es-ES": {
+        "title": "{{approval.name}}: se te ha enviado una copia de «{{document.title}}»",
+        "body": "Se te ha enviado una copia de «{{document.title}}» en el paso «{{node.name}}» para tu información."
+      },
+      "fr-FR": {
+        "title": "{{approval.name}} : vous êtes en copie de « {{document.title}} »",
+        "body": "Vous êtes en copie de « {{document.title}} » à l’étape « {{node.name}} », pour information."
+      },
+      "id-ID": {
+        "title": "{{approval.name}}: “{{document.title}}” ditembuskan kepada Anda",
+        "body": "“{{document.title}}” ditembuskan kepada Anda di langkah “{{node.name}}” sebagai informasi."
+      },
+      "pt-BR": {
+        "title": "{{approval.name}}: “{{document.title}}” foi copiado para você",
+        "body": "“{{document.title}}” foi copiado para você na etapa “{{node.name}}” para seu conhecimento."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}}: “{{document.title}}” đã được đồng gửi cho bạn",
+        "body": "“{{document.title}}” đã được đồng gửi cho bạn ở bước “{{node.name}}” để bạn nắm thông tin."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}}: 참조 문서 “{{document.title}}”",
+        "body": "“{{node.name}}” 단계에서 “{{document.title}}” 문서의 참조자로 지정되었습니다. 업무에 참고하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: вам отправлена копия «{{document.title}}»",
+        "body": "На этапе «{{node.name}}» вам отправлена копия заявки «{{document.title}}» для ознакомления."
+      }
+    }
+  },
+  "approved": {
+    "in-app": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was approved",
+        "body": "Your {{approval.name}} “{{document.title}}” has been approved. Open it to view the details."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已通过",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已全部审批通过，可前往查看详情。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已核准",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已全部核准，可前往檢視詳細資料。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が承認されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が承認されました。申請を開くと詳細を確認できます。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt. Öffnen Sie ihn, um die Details zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado. Ábrela para ver los detalles."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée. Ouvrez-la pour voir les détails."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah disetujui",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah disetujui. Buka untuk melihat detailnya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada. Abra-a para ver os detalhes."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt. Mở để xem chi tiết."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 승인되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 승인되었습니다. 문서를 열어 자세한 내용을 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» согласована",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) согласована. Откройте её, чтобы посмотреть подробности."
+      }
+    },
+    "email": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was approved",
+        "body": "Your {{approval.name}} “{{document.title}}” has been approved. Open it to view the details.\n\n{{document.url}}"
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已通过",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已全部审批通过，可前往查看详情。\n\n{{document.url}}"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已核准",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已全部核准，可前往檢視詳細資料。\n\n{{document.url}}"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が承認されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が承認されました。申請を開くと詳細を確認できます。\n\n{{document.url}}"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt. Öffnen Sie ihn, um die Details zu sehen.\n\n{{document.url}}"
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado. Ábrela para ver los detalles.\n\n{{document.url}}"
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée. Ouvrez-la pour voir les détails.\n\n{{document.url}}"
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah disetujui",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah disetujui. Buka untuk melihat detailnya.\n\n{{document.url}}"
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada. Abra-a para ver os detalhes.\n\n{{document.url}}"
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt. Mở để xem chi tiết.\n\n{{document.url}}"
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 승인되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 승인되었습니다. 문서를 열어 자세한 내용을 확인하세요.\n\n{{document.url}}"
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» согласована",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) согласована. Откройте её, чтобы посмотреть подробности.\n\n{{document.url}}"
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was approved",
+        "body": "Your {{approval.name}} “{{document.title}}” has been approved. Open it to view the details."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已通过",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已全部审批通过，可前往查看详情。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已核准",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已全部核准，可前往檢視詳細資料。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が承認されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が承認されました。申請を開くと詳細を確認できます。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde genehmigt. Öffnen Sie ihn, um die Details zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha aprobado. Ábrela para ver los detalles."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été approuvée. Ouvrez-la pour voir les détails."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah disetujui",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah disetujui. Buka untuk melihat detailnya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi aprovada. Abra-a para ver os detalhes."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được phê duyệt. Mở để xem chi tiết."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 승인되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 승인되었습니다. 문서를 열어 자세한 내용을 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» согласована",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) согласована. Откройте её, чтобы посмотреть подробности."
+      }
+    }
+  },
+  "rejected": {
+    "in-app": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was rejected",
+        "body": "Your {{approval.name}} “{{document.title}}” was rejected. Open it to view the comments and details."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已拒绝",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已拒绝，请查看审批意见与详情。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已駁回",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被駁回，請檢視簽核意見與詳細資料。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が却下されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が却下されました。申請を開いて、コメントと詳細を確認してください。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt. Öffnen Sie ihn, um Kommentare und Details zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado. Ábrela para ver los comentarios y los detalles."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée. Ouvrez-la pour voir les commentaires et les détails."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah ditolak",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah ditolak. Buka untuk melihat komentar dan detailnya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada. Abra-a para ver os comentários e os detalhes."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối. Mở để xem nhận xét và chi tiết."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 반려되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 반려되었습니다. 문서를 열어 의견과 자세한 내용을 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» отклонена",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) отклонена. Откройте её, чтобы посмотреть комментарии и подробности."
+      }
+    },
+    "email": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was rejected",
+        "body": "Your {{approval.name}} “{{document.title}}” was rejected. Open it to view the comments and details.\n\n{{document.url}}"
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已拒绝",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已拒绝，请查看审批意见与详情。\n\n{{document.url}}"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已駁回",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被駁回，請檢視簽核意見與詳細資料。\n\n{{document.url}}"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が却下されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が却下されました。申請を開いて、コメントと詳細を確認してください。\n\n{{document.url}}"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt. Öffnen Sie ihn, um Kommentare und Details zu sehen.\n\n{{document.url}}"
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado. Ábrela para ver los comentarios y los detalles.\n\n{{document.url}}"
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée. Ouvrez-la pour voir les commentaires et les détails.\n\n{{document.url}}"
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah ditolak",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah ditolak. Buka untuk melihat komentar dan detailnya.\n\n{{document.url}}"
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada. Abra-a para ver os comentários e os detalhes.\n\n{{document.url}}"
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối. Mở để xem nhận xét và chi tiết.\n\n{{document.url}}"
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 반려되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 반려되었습니다. 문서를 열어 의견과 자세한 내용을 확인하세요.\n\n{{document.url}}"
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» отклонена",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) отклонена. Откройте её, чтобы посмотреть комментарии и подробности.\n\n{{document.url}}"
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was rejected",
+        "body": "Your {{approval.name}} “{{document.title}}” was rejected. Open it to view the comments and details."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已拒绝",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已拒绝，请查看审批意见与详情。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已駁回",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被駁回，請檢視簽核意見與詳細資料。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が却下されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が却下されました。申請を開いて、コメントと詳細を確認してください。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde abgelehnt. Öffnen Sie ihn, um Kommentare und Details zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se ha rechazado. Ábrela para ver los comentarios y los detalles."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été refusée. Ouvrez-la pour voir les commentaires et les détails."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah ditolak",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah ditolak. Buka untuk melihat komentar dan detailnya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi rejeitada. Abra-a para ver os comentários e os detalhes."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị từ chối. Mở để xem nhận xét và chi tiết."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 반려되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서가 반려되었습니다. 문서를 열어 의견과 자세한 내용을 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» отклонена",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) отклонена. Откройте её, чтобы посмотреть комментарии и подробности."
+      }
+    }
+  },
+  "returned": {
+    "in-app": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was returned to you",
+        "body": "Your {{approval.name}} “{{document.title}}” was returned for changes. Open it to review the feedback and resubmit."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已退回给你",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被退回，请查看意见并修改后重新提交。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已退回給您",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被退回，請檢視意見並修改後重新提交。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が差し戻されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が差し戻されました。コメントを確認し、修正して再提出してください。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben. Öffnen Sie ihn, um das Feedback zu lesen und ihn erneut einzureichen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto para que la modifiques. Ábrela para revisar los comentarios y volver a enviarla."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée pour modification. Ouvrez-la pour consulter les commentaires et la soumettre à nouveau."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda dikembalikan kepada Anda",
+        "body": "{{approval.name}} “{{document.title}}” Anda dikembalikan untuk diperbaiki. Buka untuk meninjau masukan dan mengirim ulang."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes. Abra-a para revisar os comentários e reenviar."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại để chỉnh sửa. Mở để xem góp ý và gửi lại."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다. 의견을 확인하고 수정한 후 다시 제출해 주세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» возвращена на доработку",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) возвращена на доработку. Откройте её, посмотрите замечания, внесите исправления и отправьте заново."
+      }
+    },
+    "email": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was returned to you",
+        "body": "Your {{approval.name}} “{{document.title}}” was returned for changes. Open it to review the feedback and resubmit.\n\n{{document.url}}"
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已退回给你",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被退回，请查看意见并修改后重新提交。\n\n{{document.url}}"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已退回給您",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被退回，請檢視意見並修改後重新提交。\n\n{{document.url}}"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が差し戻されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が差し戻されました。コメントを確認し、修正して再提出してください。\n\n{{document.url}}"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben. Öffnen Sie ihn, um das Feedback zu lesen und ihn erneut einzureichen.\n\n{{document.url}}"
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto para que la modifiques. Ábrela para revisar los comentarios y volver a enviarla.\n\n{{document.url}}"
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée pour modification. Ouvrez-la pour consulter les commentaires et la soumettre à nouveau.\n\n{{document.url}}"
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda dikembalikan kepada Anda",
+        "body": "{{approval.name}} “{{document.title}}” Anda dikembalikan untuk diperbaiki. Buka untuk meninjau masukan dan mengirim ulang.\n\n{{document.url}}"
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes. Abra-a para revisar os comentários e reenviar.\n\n{{document.url}}"
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại để chỉnh sửa. Mở để xem góp ý và gửi lại.\n\n{{document.url}}"
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다. 의견을 확인하고 수정한 후 다시 제출해 주세요.\n\n{{document.url}}"
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» возвращена на доработку",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) возвращена на доработку. Откройте её, посмотрите замечания, внесите исправления и отправьте заново.\n\n{{document.url}}"
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was returned to you",
+        "body": "Your {{approval.name}} “{{document.title}}” was returned for changes. Open it to review the feedback and resubmit."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已退回给你",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被退回，请查看意见并修改后重新提交。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已退回給您",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被退回，請檢視意見並修改後重新提交。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が差し戻されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」が差し戻されました。コメントを確認し、修正して再提出してください。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde zur Überarbeitung zurückgegeben. Öffnen Sie ihn, um das Feedback zu lesen und ihn erneut einzureichen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto",
+        "body": "Tu solicitud «{{document.title}}» ({{approval.name}}) se te ha devuelto para que la modifiques. Ábrela para revisar los comentarios y volver a enviarla."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) vous a été renvoyée pour modification. Ouvrez-la pour consulter les commentaires et la soumettre à nouveau."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda dikembalikan kepada Anda",
+        "body": "{{approval.name}} “{{document.title}}” Anda dikembalikan untuk diperbaiki. Buka untuk meninjau masukan dan mengirim ulang."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi devolvida para ajustes. Abra-a para revisar os comentários e reenviar."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã được trả lại để chỉnh sửa. Mở để xem góp ý và gửi lại."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서에 보완 요청이 있습니다. 의견을 확인하고 수정한 후 다시 제출해 주세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» возвращена на доработку",
+        "body": "Ваша заявка «{{document.title}}» ({{approval.name}}) возвращена на доработку. Откройте её, посмотрите замечания, внесите исправления и отправьте заново."
+      }
+    }
+  },
+  "terminated": {
+    "in-app": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was terminated",
+        "body": "Your {{approval.name}} “{{document.title}}” was terminated by an administrator. Open it to view the reason."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已终止",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被管理员终止，可前往查看原因。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已終止",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被管理員終止，可前往檢視原因。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が強制終了されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」を管理者が強制終了しました。申請を開くと理由を確認できます。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde beendet",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde von der Administration beendet. Öffnen Sie ihn, um den Grund zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) ha sido finalizada",
+        "body": "Un administrador ha finalizado tu solicitud «{{document.title}}» ({{approval.name}}). Ábrela para ver el motivo."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue par un administrateur. Ouvrez-la pour en voir le motif."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah dihentikan",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah dihentikan oleh administrator. Buka untuk melihat alasannya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada por um administrador. Abra-a para ver o motivo."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị chấm dứt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị quản trị viên chấm dứt. Mở để xem lý do."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 강제 종료되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서를 관리자가 강제 종료했습니다. 문서를 열어 사유를 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» принудительно завершена",
+        "body": "Администратор принудительно завершил согласование вашей заявки «{{document.title}}» ({{approval.name}}). Откройте её, чтобы узнать причину."
+      }
+    },
+    "email": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was terminated",
+        "body": "Your {{approval.name}} “{{document.title}}” was terminated by an administrator. Open it to view the reason.\n\n{{document.url}}"
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已终止",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被管理员终止，可前往查看原因。\n\n{{document.url}}"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已終止",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被管理員終止，可前往檢視原因。\n\n{{document.url}}"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が強制終了されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」を管理者が強制終了しました。申請を開くと理由を確認できます。\n\n{{document.url}}"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde beendet",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde von der Administration beendet. Öffnen Sie ihn, um den Grund zu sehen.\n\n{{document.url}}"
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) ha sido finalizada",
+        "body": "Un administrador ha finalizado tu solicitud «{{document.title}}» ({{approval.name}}). Ábrela para ver el motivo.\n\n{{document.url}}"
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue par un administrateur. Ouvrez-la pour en voir le motif.\n\n{{document.url}}"
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah dihentikan",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah dihentikan oleh administrator. Buka untuk melihat alasannya.\n\n{{document.url}}"
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada por um administrador. Abra-a para ver o motivo.\n\n{{document.url}}"
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị chấm dứt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị quản trị viên chấm dứt. Mở để xem lý do.\n\n{{document.url}}"
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 강제 종료되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서를 관리자가 강제 종료했습니다. 문서를 열어 사유를 확인하세요.\n\n{{document.url}}"
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» принудительно завершена",
+        "body": "Администратор принудительно завершил согласование вашей заявки «{{document.title}}» ({{approval.name}}). Откройте её, чтобы узнать причину.\n\n{{document.url}}"
+      }
+    },
+    "web-push": {
+      "en-US": {
+        "title": "Your {{approval.name}} “{{document.title}}” was terminated",
+        "body": "Your {{approval.name}} “{{document.title}}” was terminated by an administrator. Open it to view the reason."
+      },
+      "zh-CN": {
+        "title": "你的{{approval.name}}「{{document.title}}」已终止",
+        "body": "你提交的{{approval.name}}「{{document.title}}」已被管理员终止，可前往查看原因。"
+      },
+      "zh-TW": {
+        "title": "您的{{approval.name}}「{{document.title}}」已終止",
+        "body": "您提交的{{approval.name}}「{{document.title}}」已被管理員終止，可前往檢視原因。"
+      },
+      "ja-JP": {
+        "title": "{{approval.name}}「{{document.title}}」が強制終了されました",
+        "body": "提出した{{approval.name}}「{{document.title}}」を管理者が強制終了しました。申請を開くと理由を確認できます。"
+      },
+      "de-DE": {
+        "title": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde beendet",
+        "body": "Ihr Antrag „{{document.title}}“ ({{approval.name}}) wurde von der Administration beendet. Öffnen Sie ihn, um den Grund zu sehen."
+      },
+      "es-ES": {
+        "title": "Tu solicitud «{{document.title}}» ({{approval.name}}) ha sido finalizada",
+        "body": "Un administrador ha finalizado tu solicitud «{{document.title}}» ({{approval.name}}). Ábrela para ver el motivo."
+      },
+      "fr-FR": {
+        "title": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue",
+        "body": "Votre demande « {{document.title}} » ({{approval.name}}) a été interrompue par un administrateur. Ouvrez-la pour en voir le motif."
+      },
+      "id-ID": {
+        "title": "{{approval.name}} “{{document.title}}” Anda telah dihentikan",
+        "body": "{{approval.name}} “{{document.title}}” Anda telah dihentikan oleh administrator. Buka untuk melihat alasannya."
+      },
+      "pt-BR": {
+        "title": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada",
+        "body": "Sua solicitação “{{document.title}}” ({{approval.name}}) foi encerrada por um administrador. Abra-a para ver o motivo."
+      },
+      "vi-VN": {
+        "title": "{{approval.name}} “{{document.title}}” của bạn đã bị chấm dứt",
+        "body": "{{approval.name}} “{{document.title}}” của bạn đã bị quản trị viên chấm dứt. Mở để xem lý do."
+      },
+      "ko-KR": {
+        "title": "{{approval.name}} “{{document.title}}” 문서가 강제 종료되었습니다",
+        "body": "기안하신 {{approval.name}} “{{document.title}}” 문서를 관리자가 강제 종료했습니다. 문서를 열어 사유를 확인하세요."
+      },
+      "ru-RU": {
+        "title": "{{approval.name}}: заявка «{{document.title}}» принудительно завершена",
+        "body": "Администратор принудительно завершил согласование вашей заявки «{{document.title}}» ({{approval.name}}). Откройте её, чтобы узнать причину."
+      }
+    }
+  }
+}

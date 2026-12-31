@@ -1,0 +1,226 @@
+{
+  "202609030001_create_mail_tables": {
+    "Up": [
+      "create table \"mail_credentials\" (\"reference\" varchar2(100) not null, \"value\" clob not null, \"purpose\" varchar2(30) default 'account' not null, \"expires_at\" timestamp(3) with time zone, \"refresh_lease_token\" varchar2(100), \"refresh_lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_credentials_reference\" primary key (\"reference\"))",
+      "create index \"mail_credentials_expiry_idx\" on \"mail_credentials\" (\"expires_at\")",
+      "create table \"mail_outbound_attachments\" (\"id\" char(36), \"user_id\" varchar2(255) not null, \"disk\" varchar2(100) not null, \"key\" varchar2(667) not null, \"file_name\" varchar2(500) not null, \"content_type\" varchar2(255) not null, \"size\" number(10,0) not null, \"created_at\" timestamp(3) with time zone not null, \"expires_at\" timestamp(3) with time zone not null, constraint \"idx_mail_outbound_attachments_id\" primary key (\"id\"))",
+      "alter table \"mail_outbound_attachments\" add constraint \"mail_outbound_attachments_disk_key_unique\" unique (\"disk\", \"key\")",
+      "create index \"mail_outbound_attachments_expiry_idx\" on \"mail_outbound_attachments\" (\"expires_at\")",
+      "create table \"mail_templates\" (\"id\" char(36), \"name\" varchar2(255) not null, \"subject\" varchar2(2000) not null, \"text\" clob, \"html\" clob, \"owner_id\" varchar2(255) not null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_templates_id\" primary key (\"id\"))",
+      "alter table \"mail_templates\" add constraint \"mail_templates_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_authorization_states\" (\"state_hash\" varchar2(64) not null, \"user_id\" varchar2(255) not null, \"provider_type\" varchar2(100) not null, \"provider_name\" varchar2(255) not null, \"redirect_uri\" varchar2(2000) not null, \"verifier_credential_reference\" varchar2(100) not null, \"scopes\" varchar2(4000) not null, \"expires_at\" timestamp(3) with time zone not null, \"consumed_at\" timestamp(3) with time zone, \"initial_sync_received_after\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, constraint \"idx_mail_authorization_states_state_hash\" primary key (\"state_hash\"))",
+      "create index \"mail_authorization_states_expiry_idx\" on \"mail_authorization_states\" (\"expires_at\", \"consumed_at\")",
+      "create table \"mail_accounts\" (\"id\" char(36), \"user_id\" varchar2(255) not null, \"provider_type\" varchar2(100) not null, \"provider_name\" varchar2(255) not null, \"address\" varchar2(320) not null, \"display_name\" varchar2(255), \"credential_reference\" varchar2(500) not null, \"authorization_subject\" varchar2(255), \"scopes\" varchar2(4000) not null, \"status\" varchar2(50) not null, \"initial_sync_received_after\" timestamp(3) with time zone, \"automatic_sync_interval_minutes\" number(10,0) default '5' not null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_accounts_id\" primary key (\"id\"))",
+      "alter table \"mail_accounts\" add constraint \"mail_accounts_provider_address_unique\" unique (\"provider_type\", \"provider_name\", \"address\")",
+      "create unique index \"mail_accounts_provider_subject_unique\" on \"mail_accounts\" (case when \"authorization_subject\" is not null then \"provider_type\" end, case when \"authorization_subject\" is not null then \"provider_name\" end, \"authorization_subject\")",
+      "create index \"mail_accounts_user_status_idx\" on \"mail_accounts\" (\"user_id\", \"status\")",
+      "create table \"mail_account_removals\" (\"account_id\" char(36), \"failed\" number(1,0) default '0' not null, \"available_at\" timestamp(3) with time zone not null, \"lease_token\" varchar2(100), \"lease_expires_at\" timestamp(3) with time zone, constraint \"idx_mail_account_removals_account_id\" primary key (\"account_id\"))",
+      "create index \"mail_account_removals_ready_idx\" on \"mail_account_removals\" (\"available_at\")",
+      "create table \"mail_push_subscriptions\" (\"account_id\" char(36), \"provider_type\" varchar2(100) not null, \"provider_name\" varchar2(255) not null, \"provider_subscription_id\" varchar2(412), \"configuration_fingerprint\" varchar2(64), \"renew_after\" timestamp(3) with time zone, \"expires_at\" timestamp(3) with time zone, \"lease_token\" varchar2(100), \"lease_expires_at\" timestamp(3) with time zone, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_push_subscriptions_account_id\" primary key (\"account_id\"))",
+      "create unique index \"mail_push_subscriptions_provider_unique\" on \"mail_push_subscriptions\" (case when \"provider_subscription_id\" is not null then \"provider_type\" end, case when \"provider_subscription_id\" is not null then \"provider_name\" end, \"provider_subscription_id\")",
+      "alter table \"mail_push_subscriptions\" add constraint \"fk_mail_push_subscriptions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_push_subscriptions_renew_idx\" on \"mail_push_subscriptions\" (\"renew_after\")",
+      "create table \"mail_push_pending\" (\"account_id\" char(36), \"request_token\" varchar2(100) not null, \"requested_at\" timestamp(3) with time zone not null, constraint \"idx_mail_push_pending_account_id\" primary key (\"account_id\"))",
+      "alter table \"mail_push_pending\" add constraint \"fk_mail_push_pending_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_identities\" (\"id\" char(36), \"account_id\" char(36) not null, \"address\" varchar2(320) not null, \"display_name\" varchar2(255), \"primary_for_account_id\" char(36), \"can_send\" number(1,0) default '1' not null, constraint \"idx_mail_identities_id\" primary key (\"id\"))",
+      "alter table \"mail_identities\" add constraint \"mail_identities_account_address_unique\" unique (\"account_id\", \"address\")",
+      "alter table \"mail_identities\" add constraint \"mail_identities_primary_account_unique\" unique (\"primary_for_account_id\")",
+      "alter table \"mail_identities\" add constraint \"fk_mail_identities_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_identities_account_id\" on \"mail_identities\" (\"account_id\")",
+      "create table \"mail_signatures\" (\"id\" char(36), \"account_id\" char(36) not null, \"identity_id\" char(36) not null, \"name\" varchar2(255) not null, \"text\" clob not null, \"html\" clob, \"default_for_identity_id\" char(36), \"default_for_account_id\" char(36), \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_signatures_id\" primary key (\"id\"))",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_name_unique\" unique (\"account_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_identity_name_unique\" unique (\"identity_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_account_unique\" unique (\"default_for_account_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_identity_unique\" unique (\"default_for_identity_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_fk\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\")",
+      "alter table \"mail_signatures\" add constraint \"fk_mail_signatures_identity_id_mail_identities\" foreign key (\"identity_id\") references \"mail_identities\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_signatures_identity_id\" on \"mail_signatures\" (\"identity_id\")",
+      "create table \"mail_folders\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_folder_id\" varchar2(500) not null, \"type\" varchar2(50) not null, \"name\" varchar2(500) not null, \"unread_count\" number(10,0), \"kind\" varchar2(20) not null, constraint \"idx_mail_folders_id\" primary key (\"id\"))",
+      "alter table \"mail_folders\" add constraint \"mail_folders_account_provider_unique\" unique (\"account_id\", \"provider_folder_id\")",
+      "alter table \"mail_folders\" add constraint \"fk_mail_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_folders_account_id\" on \"mail_folders\" (\"account_id\")",
+      "create table \"mail_messages\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_message_id\" varchar2(500) not null, \"provider_draft_id\" varchar2(500), \"provider_draft_message_id\" varchar2(500), \"internet_message_id\" varchar2(1000), \"provider_conversation_id\" varchar2(500), \"sender\" varchar2(4000), \"sender_search\" clob, \"recipients_search\" clob, \"recipients\" varchar2(4000) not null, \"reply_to\" varchar2(4000) not null, \"in_reply_to\" varchar2(1000), \"references\" varchar2(4000) not null, \"subject\" varchar2(2000) not null, \"preview\" clob, \"text\" clob, \"html\" clob, \"note\" clob, \"content_status\" varchar2(20) default 'complete' not null, \"content_error\" varchar2(100), \"size\" number(10,0), \"received_at\" timestamp(3) with time zone, \"sent_at\" timestamp(3) with time zone, \"sort_at\" timestamp(3) with time zone not null, \"read\" number(1,0) default '0' not null, \"starred\" number(1,0) default '0' not null, \"draft\" number(1,0) default '0' not null, \"todo\" number(1,0) default '0' not null, \"attachments\" varchar2(4000) not null, \"draft_conflict\" varchar2(4000), \"draft_source\" clob null, \"scheduled_submission_id\" varchar2(255) null, \"remote_draft_fingerprint\" varchar2(64) null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_messages_id\" primary key (\"id\"))",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_provider_unique\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_messages\" add constraint \"fk_mail_messages_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "create index \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "create index \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "create index \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "create index \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "create table \"mail_draft_states\" (\"id\" char(36), \"account_id\" char(36) not null, \"provider_message_id\" varchar2(255) not null, \"revision\" number(10,0) default '0' not null, \"closed\" number(1,0) default '0' not null, constraint \"idx_mail_draft_states_id\" primary key (\"id\"))",
+      "alter table \"mail_draft_states\" add constraint \"mail_draft_states_identity\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_draft_states\" add constraint \"fk_mail_draft_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_message_folders\" (\"account_id\" char(36) not null, \"message_id\" char(36) not null, \"provider_folder_id\" varchar2(500) not null, constraint \"mail_message_folders_pk\" primary key (\"message_id\", \"provider_folder_id\"))",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\")",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_folders_account_folder_idx\" on \"mail_message_folders\" (\"account_id\", \"provider_folder_id\", \"message_id\")",
+      "create index \"idx_mail_message_folders_account_id\" on \"mail_message_folders\" (\"account_id\")",
+      "create index \"idx_mail_message_folders_message_id\" on \"mail_message_folders\" (\"message_id\")",
+      "create table \"mail_sync_states\" (\"account_id\" char(36), \"cursor\" varchar2(4000) not null, \"last_synced_at\" timestamp(3) with time zone not null, constraint \"idx_mail_sync_states_account_id\" primary key (\"account_id\"))",
+      "alter table \"mail_sync_states\" add constraint \"fk_mail_sync_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_sync_runs\" (\"id\" char(36), \"account_id\" char(36) not null, \"requested_by\" varchar2(255) not null, \"mode\" varchar2(20) not null, \"phase\" varchar2(20) not null, \"status\" varchar2(20) not null, \"active_key\" varchar2(255), \"revision\" number(10,0) default '0' not null, \"policy\" varchar2(4000) not null, \"processed_messages\" number(10,0) default '0' not null, \"processed_pages\" number(10,0) default '0' not null, \"history_cursor\" clob, \"history_started_at\" timestamp(3) with time zone, \"history_complete\" number(1,0) default '0' not null, \"recovering\" number(1,0) default '0' not null, \"pending_messages\" number(10,0) default '0' not null, \"folder_cursor\" clob, \"baseline_cursor\" varchar2(4000), \"change_cursor\" varchar2(4000), \"lease_token\" varchar2(100), \"lease_expires_at\" timestamp(3) with time zone, \"error\" varchar2(4000), \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, \"completed_at\" timestamp(3) with time zone, constraint \"idx_mail_sync_runs_id\" primary key (\"id\"))",
+      "alter table \"mail_sync_runs\" add constraint \"mail_sync_runs_active_account_unique\" unique (\"active_key\")",
+      "alter table \"mail_sync_runs\" add constraint \"fk_mail_sync_runs_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_sync_runs_account_created_idx\" on \"mail_sync_runs\" (\"account_id\", \"created_at\")",
+      "create index \"mail_sync_runs_account_status_idx\" on \"mail_sync_runs\" (\"account_id\", \"status\")",
+      "create index \"mail_sync_runs_recovery_idx\" on \"mail_sync_runs\" (\"status\", \"updated_at\", \"id\")",
+      "create index \"idx_mail_sync_runs_account_id\" on \"mail_sync_runs\" (\"account_id\")",
+      "create table \"mail_sync_tombstones\" (\"run_id\" char(36) not null, \"provider_message_id\" varchar2(500) not null, constraint \"mail_sync_tombstones_pk\" primary key (\"run_id\", \"provider_message_id\"))",
+      "alter table \"mail_sync_tombstones\" add constraint \"fk_mail_sync_tombstones_run_id_mail_sync_runs\" foreign key (\"run_id\") references \"mail_sync_runs\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_sync_tombstones_run_id\" on \"mail_sync_tombstones\" (\"run_id\")",
+      "create table \"mail_submissions\" (\"id\" char(36), \"account_id\" char(36) not null, \"idempotency_key\" varchar2(255) not null, \"request_fingerprint\" varchar2(64) not null, \"status\" varchar2(20) not null, \"provider_message_id\" varchar2(500), \"scheduled_at\" timestamp(3) with time zone, \"requested_by\" varchar2(255), \"compose_input\" varchar2(4000), \"error\" varchar2(4000), \"lease_token\" varchar2(100), \"lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_submissions_id\" primary key (\"id\"))",
+      "alter table \"mail_submissions\" add constraint \"mail_submissions_idempotency_unique\" unique (\"account_id\", \"idempotency_key\")",
+      "alter table \"mail_submissions\" add constraint \"fk_mail_submissions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_submissions_account_created_idx\" on \"mail_submissions\" (\"account_id\", \"created_at\")",
+      "create index \"mail_submissions_expired_idx\" on \"mail_submissions\" (\"status\", \"lease_expires_at\")",
+      "create index \"idx_mail_submissions_account_id\" on \"mail_submissions\" (\"account_id\")",
+      "create table \"mail_outbox\" (\"id\" char(36), \"type\" varchar2(50) not null, \"aggregate_id\" char(36) not null, \"deduplication_key\" varchar2(500) not null, \"payload\" varchar2(4000) not null, \"status\" varchar2(20) not null, \"attempts\" number(10,0) default '0' not null, \"available_at\" timestamp(3) with time zone not null, \"lease_token\" varchar2(100), \"lease_expires_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"published_at\" timestamp(3) with time zone, constraint \"idx_mail_outbox_id\" primary key (\"id\"))",
+      "alter table \"mail_outbox\" add constraint \"mail_outbox_deduplication_unique\" unique (\"deduplication_key\")",
+      "create index \"mail_outbox_aggregate_idx\" on \"mail_outbox\" (\"aggregate_id\")",
+      "create index \"mail_outbox_ready_idx\" on \"mail_outbox\" (\"status\", \"available_at\")",
+      "create index \"mail_outbox_retention_idx\" on \"mail_outbox\" (\"status\", \"published_at\")",
+      "create table \"mail_labels\" (\"id\" char(36), \"owner_id\" varchar2(255) not null, \"name\" varchar2(255) not null, \"color\" varchar2(30) default 'blue' not null, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_labels_id\" primary key (\"id\"))",
+      "alter table \"mail_labels\" add constraint \"mail_labels_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_message_labels\" (\"message_id\" char(36) not null, \"label_id\" char(36) not null, constraint \"mail_message_labels_pk\" primary key (\"message_id\", \"label_id\"))",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_label_id_mail_labels\" foreign key (\"label_id\") references \"mail_labels\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_labels_label_idx\" on \"mail_message_labels\" (\"label_id\", \"message_id\")",
+      "create index \"idx_mail_message_labels_message_id\" on \"mail_message_labels\" (\"message_id\")",
+      "create index \"idx_mail_message_labels_label_id\" on \"mail_message_labels\" (\"label_id\")"
+    ],
+    "Down": [
+      "drop table \"mail_message_labels\"",
+      "drop table \"mail_labels\"",
+      "drop table \"mail_outbox\"",
+      "drop table \"mail_submissions\"",
+      "drop table \"mail_sync_tombstones\"",
+      "drop table \"mail_sync_runs\"",
+      "drop table \"mail_sync_states\"",
+      "drop table \"mail_message_folders\"",
+      "drop table \"mail_draft_states\"",
+      "drop table \"mail_messages\"",
+      "drop table \"mail_folders\"",
+      "drop table \"mail_signatures\"",
+      "drop table \"mail_identities\"",
+      "drop table \"mail_push_pending\"",
+      "drop table \"mail_push_subscriptions\"",
+      "drop table \"mail_account_removals\"",
+      "drop table \"mail_accounts\"",
+      "drop table \"mail_authorization_states\"",
+      "drop table \"mail_templates\"",
+      "drop table \"mail_outbound_attachments\"",
+      "drop table \"mail_credentials\""
+    ]
+  },
+  "202609200001_backfill_mail_conversations": {
+    "Up": [],
+    "Down": []
+  },
+  "202609210001_normalize_mail_folders": {
+    "Up": [],
+    "Down": []
+  },
+  "202609260001_add_mail_sync_retry_attempts": {
+    "Up": [
+      "alter table \"mail_sync_runs\" add \"retry_attempts\" number(10,0) default '0' not null"
+    ],
+    "Down": [
+      "alter table \"mail_sync_runs\" drop column \"retry_attempts\""
+    ]
+  },
+  "202610090001_mail_create_message_participants": {
+    "Up": [
+      "create table \"mail_message_participants\" (\"message_id\" char(36) not null, \"account_id\" char(36) not null, \"role\" varchar2(4) not null, \"address\" varchar2(320) not null, \"domain\" varchar2(253) not null, constraint \"mail_participants_pk\" primary key (\"message_id\", \"role\", \"address\"))",
+      "alter table \"mail_message_participants\" add constraint \"fk_mail_message_participants_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_participants_address_idx\" on \"mail_message_participants\" (\"account_id\", \"address\", \"message_id\")",
+      "create index \"mail_participants_domain_idx\" on \"mail_message_participants\" (\"account_id\", \"domain\", \"message_id\")"
+    ],
+    "Down": [
+      "drop table \"mail_message_participants\""
+    ]
+  },
+  "202610250001_mail_imap_message_locations": {
+    "Up": [
+      "alter table \"mail_messages\" add (\"imap_id_source\" varchar2(20), \"provider_draft_message_id_source\" varchar2(20), \"imap_orphan_run_id\" char(36))",
+      "alter table \"mail_messages\" add \"mail_internet_id_conversion\" clob",
+      "update \"mail_messages\" set \"mail_internet_id_conversion\"=to_clob(\"internet_message_id\") where \"internet_message_id\" is not null",
+      "alter table \"mail_messages\" drop column \"internet_message_id\"",
+      "alter table \"mail_messages\" rename column \"mail_internet_id_conversion\" to \"internet_message_id\"",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_id_unique\" unique (\"account_id\", \"id\")",
+      "create table \"mail_message_imap_locations\" (\"id\" char(36), \"account_id\" char(36) not null, \"message_id\" char(36) not null, \"provider_folder_id\" varchar2(500) not null, \"uid_validity\" varchar2(10) not null, \"uid\" number(19,0) not null, \"status\" varchar2(10) not null, \"invalidation_reason\" varchar2(40), \"read\" number(1,0) default '0' not null, \"starred\" number(1,0) default '0' not null, \"received_at\" timestamp(3) with time zone, \"created_at\" timestamp(3) with time zone not null, \"updated_at\" timestamp(3) with time zone not null, constraint \"idx_mail_message_imap_locations_id\" primary key (\"id\"))",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_tuple_unique\" unique (\"account_id\", \"provider_folder_id\", \"uid_validity\", \"uid\")",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_message_fk\" foreign key (\"account_id\", \"message_id\") references \"mail_messages\" (\"account_id\", \"id\") on delete CASCADE",
+      "create index \"mail_imap_locations_message_idx\" on \"mail_message_imap_locations\" (\"account_id\", \"message_id\")"
+    ],
+    "Down": [
+      "drop table \"mail_message_imap_locations\"",
+      "alter table \"mail_messages\" add \"mail_internet_id_conversion\" varchar2(1000)",
+      "update \"mail_messages\" set \"mail_internet_id_conversion\"=cast(\"internet_message_id\" as varchar2(1000)) where \"internet_message_id\" is not null",
+      "alter table \"mail_messages\" drop column \"internet_message_id\"",
+      "alter table \"mail_messages\" rename column \"mail_internet_id_conversion\" to \"internet_message_id\"",
+      "alter table \"mail_messages\" drop column \"imap_id_source\"",
+      "alter table \"mail_messages\" drop column \"provider_draft_message_id_source\"",
+      "alter table \"mail_messages\" drop column \"imap_orphan_run_id\"",
+      "alter table \"mail_messages\" drop constraint \"mail_messages_account_id_unique\""
+    ]
+  },
+  "202611180001_mail_account_sync_folders": {
+    "Up": [
+      "alter table \"mail_accounts\" add \"sync_folder_ids\" varchar2(4000)",
+      "alter table \"mail_authorization_states\" add \"sync_folder_ids\" varchar2(4000)"
+    ],
+    "Down": [
+      "alter table \"mail_authorization_states\" drop column \"sync_folder_ids\"",
+      "alter table \"mail_accounts\" drop column \"sync_folder_ids\""
+    ]
+  },
+  "202611210001_mail_log_created_indexes": {
+    "Up": [
+      "create index \"mail_sync_runs_created_id_idx\" on \"mail_sync_runs\" (\"created_at\", \"id\")",
+      "create index \"mail_submissions_created_id_idx\" on \"mail_submissions\" (\"created_at\", \"id\")"
+    ],
+    "Down": [
+      "drop index \"mail_submissions_created_id_idx\"",
+      "drop index \"mail_sync_runs_created_id_idx\""
+    ]
+  },
+  "202612130002_mail_grants": {
+    "Up": [
+      "create table \"mail_authorization_journal\" (\"key\" varchar2(128) not null, \"value\" varchar2(4000) not null, \"updated_at\" timestamp(3) not null, constraint \"idx_mail_authorization_journal_key\" primary key (\"key\"))"
+    ],
+    "Down": [
+      "drop table \"mail_authorization_journal\""
+    ]
+  },
+  "202612180001_mail_authorization_browser_binding": {
+    "Up": [
+      "alter table \"mail_authorization_states\" add \"browser_binding_hash\" varchar2(64)"
+    ],
+    "Down": [
+      "alter table \"mail_authorization_states\" drop column \"browser_binding_hash\""
+    ]
+  },
+  "202612180002_mail_storage_limits": {
+    "Up": [
+      "alter table \"mail_draft_states\" modify \"provider_message_id\" varchar2(500)",
+      "create index \"mail_submit_actor_status_idx\" on \"mail_submissions\" (\"requested_by\", \"status\", \"id\")"
+    ],
+    "Down": [
+      "drop index \"mail_submit_actor_status_idx\"",
+      "alter table \"mail_draft_states\" modify \"provider_message_id\" varchar2(255)"
+    ]
+  },
+  "202612240001_mail_message_list_indexes": {
+    "Up": [
+      "create index \"mail_messages_account_draft_read_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_draft_copy_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"provider_draft_message_id\")"
+    ],
+    "Down": [
+      "drop index \"mail_messages_account_draft_copy_idx\"",
+      "drop index \"mail_messages_account_draft_read_idx\""
+    ]
+  }
+}

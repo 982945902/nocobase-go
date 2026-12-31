@@ -1,0 +1,220 @@
+{
+  "202609030001_create_mail_tables": {
+    "up": [
+      "create table \"mail_credentials\" (\"reference\" varchar(100) not null, \"value\" longtext not null, \"purpose\" varchar(30) not null default 'account', \"expires_at\" datetime(3), \"refresh_lease_token\" varchar(100), \"refresh_lease_expires_at\" datetime(3), \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_credentials_reference\" primary key (\"reference\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "create index \"mail_credentials_expiry_idx\" on \"mail_credentials\" (\"expires_at\")",
+      "create table \"mail_outbound_attachments\" (\"id\" char(36) character set ascii collate ascii_bin, \"user_id\" varchar(255) not null, \"disk\" varchar(100) not null, \"key\" varchar(667) not null, \"file_name\" varchar(500) not null, \"content_type\" varchar(255) not null, \"size\" integer not null, \"created_at\" datetime(3) not null, \"expires_at\" datetime(3) not null, constraint \"idx_mail_outbound_attachments_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_outbound_attachments\" add constraint \"mail_outbound_attachments_disk_key_unique\" unique (\"disk\", \"key\")",
+      "create index \"mail_outbound_attachments_expiry_idx\" on \"mail_outbound_attachments\" (\"expires_at\")",
+      "create table \"mail_templates\" (\"id\" char(36) character set ascii collate ascii_bin, \"name\" varchar(255) not null, \"subject\" varchar(2000) not null, \"text\" longtext, \"html\" longtext, \"owner_id\" varchar(255) not null, \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_templates_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_templates\" add constraint \"mail_templates_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_authorization_states\" (\"state_hash\" varchar(64) not null, \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"redirect_uri\" varchar(2000) not null, \"verifier_credential_reference\" varchar(100) not null, \"scopes\" json not null, \"expires_at\" datetime(3) not null, \"consumed_at\" datetime(3), \"initial_sync_received_after\" datetime(3), \"created_at\" datetime(3) not null, constraint \"idx_mail_authorization_states_state_hash\" primary key (\"state_hash\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "create index \"mail_authorization_states_expiry_idx\" on \"mail_authorization_states\" (\"expires_at\", \"consumed_at\")",
+      "create table \"mail_accounts\" (\"id\" char(36) character set ascii collate ascii_bin, \"user_id\" varchar(255) not null, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"credential_reference\" varchar(500) not null, \"authorization_subject\" varchar(255), \"scopes\" json not null, \"status\" varchar(50) not null, \"initial_sync_received_after\" datetime(3), \"automatic_sync_interval_minutes\" integer not null default '5', \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_accounts_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_accounts\" add constraint \"mail_accounts_provider_address_unique\" unique (\"provider_type\", \"provider_name\", \"address\")",
+      "alter table \"mail_accounts\" add constraint \"mail_accounts_provider_subject_unique\" unique (\"provider_type\", \"provider_name\", \"authorization_subject\")",
+      "create index \"mail_accounts_user_status_idx\" on \"mail_accounts\" (\"user_id\", \"status\")",
+      "create table \"mail_account_removals\" (\"account_id\" char(36) character set ascii collate ascii_bin, \"failed\" boolean not null default '0', \"available_at\" datetime(3) not null, \"lease_token\" varchar(100), \"lease_expires_at\" datetime(3), constraint \"idx_mail_account_removals_account_id\" primary key (\"account_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "create index \"mail_account_removals_ready_idx\" on \"mail_account_removals\" (\"available_at\")",
+      "create table \"mail_push_subscriptions\" (\"account_id\" char(36) character set ascii collate ascii_bin, \"provider_type\" varchar(100) not null, \"provider_name\" varchar(255) not null, \"provider_subscription_id\" varchar(412), \"configuration_fingerprint\" varchar(64), \"renew_after\" datetime(3), \"expires_at\" datetime(3), \"lease_token\" varchar(100), \"lease_expires_at\" datetime(3), \"updated_at\" datetime(3) not null, constraint \"idx_mail_push_subscriptions_account_id\" primary key (\"account_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_push_subscriptions\" add constraint \"mail_push_subscriptions_provider_unique\" unique (\"provider_type\", \"provider_name\", \"provider_subscription_id\")",
+      "alter table \"mail_push_subscriptions\" add constraint \"fk_mail_push_subscriptions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_push_subscriptions_renew_idx\" on \"mail_push_subscriptions\" (\"renew_after\")",
+      "create table \"mail_push_pending\" (\"account_id\" char(36) character set ascii collate ascii_bin, \"request_token\" varchar(100) not null, \"requested_at\" datetime(3) not null, constraint \"idx_mail_push_pending_account_id\" primary key (\"account_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_push_pending\" add constraint \"fk_mail_push_pending_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_identities\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"address\" varchar(320) not null, \"display_name\" varchar(255), \"primary_for_account_id\" char(36) character set ascii collate ascii_bin, \"can_send\" boolean not null default '1', constraint \"idx_mail_identities_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_identities\" add constraint \"mail_identities_account_address_unique\" unique (\"account_id\", \"address\")",
+      "alter table \"mail_identities\" add constraint \"mail_identities_primary_account_unique\" unique (\"primary_for_account_id\")",
+      "alter table \"mail_identities\" add constraint \"fk_mail_identities_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_identities_account_id\" on \"mail_identities\" (\"account_id\")",
+      "create table \"mail_signatures\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"identity_id\" char(36) character set ascii collate ascii_bin not null, \"name\" varchar(255) not null, \"text\" longtext not null, \"html\" longtext, \"default_for_identity_id\" char(36) character set ascii collate ascii_bin, \"default_for_account_id\" char(36) character set ascii collate ascii_bin, \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_signatures_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_name_unique\" unique (\"account_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_identity_name_unique\" unique (\"identity_id\", \"name\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_account_unique\" unique (\"default_for_account_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_default_identity_unique\" unique (\"default_for_identity_id\")",
+      "alter table \"mail_signatures\" add constraint \"mail_signatures_account_fk\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete NO ACTION",
+      "alter table \"mail_signatures\" add constraint \"fk_mail_signatures_identity_id_mail_identities\" foreign key (\"identity_id\") references \"mail_identities\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_signatures_identity_id\" on \"mail_signatures\" (\"identity_id\")",
+      "create table \"mail_folders\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"provider_folder_id\" varchar(500) not null, \"type\" varchar(50) not null, \"name\" varchar(500) not null, \"unread_count\" integer, \"kind\" varchar(20) not null, constraint \"idx_mail_folders_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_folders\" add constraint \"mail_folders_account_provider_unique\" unique (\"account_id\", \"provider_folder_id\")",
+      "alter table \"mail_folders\" add constraint \"fk_mail_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_folders_account_id\" on \"mail_folders\" (\"account_id\")",
+      "create table \"mail_messages\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"provider_message_id\" varchar(500) not null, \"provider_draft_id\" varchar(500), \"provider_draft_message_id\" varchar(500), \"internet_message_id\" varchar(1000), \"provider_conversation_id\" varchar(500), \"sender\" json, \"sender_search\" text, \"recipients_search\" text, \"recipients\" json not null, \"reply_to\" json not null, \"in_reply_to\" varchar(1000), \"references\" json not null, \"subject\" varchar(2000) not null, \"preview\" text, \"text\" longtext, \"html\" longtext, \"note\" text, \"content_status\" varchar(20) not null default 'complete', \"content_error\" varchar(100), \"size\" integer, \"received_at\" datetime(3), \"sent_at\" datetime(3), \"sort_at\" datetime(3) not null, \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"draft\" boolean not null default '0', \"todo\" boolean not null default '0', \"attachments\" json not null, \"draft_conflict\" json, \"draft_source\" text null, \"scheduled_submission_id\" varchar(255) null, \"remote_draft_fingerprint\" varchar(64) null, \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_messages_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_provider_unique\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_messages\" add constraint \"fk_mail_messages_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_messages_scheduled_submission_idx\" on \"mail_messages\" (\"scheduled_submission_id\")",
+      "create index \"mail_messages_account_sort_idx\" on \"mail_messages\" (\"account_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_content_status_idx\" on \"mail_messages\" (\"account_id\", \"content_status\")",
+      "create index \"mail_messages_account_todo_sort_idx\" on \"mail_messages\" (\"account_id\", \"todo\", \"sort_at\")",
+      "create index \"mail_messages_account_conversation_idx\" on \"mail_messages\" (\"account_id\", \"provider_conversation_id\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_read_sort_idx\" on \"mail_messages\" (\"account_id\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_starred_sort_idx\" on \"mail_messages\" (\"account_id\", \"starred\", \"sort_at\", \"id\")",
+      "create index \"idx_mail_messages_account_id\" on \"mail_messages\" (\"account_id\")",
+      "create table \"mail_draft_states\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"provider_message_id\" varchar(255) not null, \"revision\" integer not null default '0', \"closed\" boolean not null default '0', constraint \"idx_mail_draft_states_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_draft_states\" add constraint \"mail_draft_states_identity\" unique (\"account_id\", \"provider_message_id\")",
+      "alter table \"mail_draft_states\" add constraint \"fk_mail_draft_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_message_folders\" (\"account_id\" char(36) character set ascii collate ascii_bin not null, \"message_id\" char(36) character set ascii collate ascii_bin not null, \"provider_folder_id\" varchar(500) not null, constraint \"mail_message_folders_pk\" primary key (\"message_id\", \"provider_folder_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete NO ACTION",
+      "alter table \"mail_message_folders\" add constraint \"fk_mail_message_folders_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_folders_account_folder_idx\" on \"mail_message_folders\" (\"account_id\", \"provider_folder_id\", \"message_id\")",
+      "create index \"idx_mail_message_folders_account_id\" on \"mail_message_folders\" (\"account_id\")",
+      "create index \"idx_mail_message_folders_message_id\" on \"mail_message_folders\" (\"message_id\")",
+      "create table \"mail_sync_states\" (\"account_id\" char(36) character set ascii collate ascii_bin, \"cursor\" json not null, \"last_synced_at\" datetime(3) not null, constraint \"idx_mail_sync_states_account_id\" primary key (\"account_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_sync_states\" add constraint \"fk_mail_sync_states_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create table \"mail_sync_runs\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"requested_by\" varchar(255) not null, \"mode\" varchar(20) not null, \"phase\" varchar(20) not null, \"status\" varchar(20) not null, \"active_key\" varchar(255), \"revision\" integer not null default '0', \"policy\" json not null, \"processed_messages\" integer not null default '0', \"processed_pages\" integer not null default '0', \"history_cursor\" text, \"history_started_at\" datetime(3), \"history_complete\" boolean not null default '0', \"recovering\" boolean not null default '0', \"pending_messages\" integer not null default '0', \"folder_cursor\" text, \"baseline_cursor\" json, \"change_cursor\" json, \"lease_token\" varchar(100), \"lease_expires_at\" datetime(3), \"error\" json, \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, \"completed_at\" datetime(3), constraint \"idx_mail_sync_runs_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_sync_runs\" add constraint \"mail_sync_runs_active_account_unique\" unique (\"active_key\")",
+      "alter table \"mail_sync_runs\" add constraint \"fk_mail_sync_runs_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_sync_runs_account_created_idx\" on \"mail_sync_runs\" (\"account_id\", \"created_at\")",
+      "create index \"mail_sync_runs_account_status_idx\" on \"mail_sync_runs\" (\"account_id\", \"status\")",
+      "create index \"mail_sync_runs_recovery_idx\" on \"mail_sync_runs\" (\"status\", \"updated_at\", \"id\")",
+      "create index \"idx_mail_sync_runs_account_id\" on \"mail_sync_runs\" (\"account_id\")",
+      "create table \"mail_sync_tombstones\" (\"run_id\" char(36) character set ascii collate ascii_bin not null, \"provider_message_id\" varchar(500) not null, constraint \"mail_sync_tombstones_pk\" primary key (\"run_id\", \"provider_message_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_sync_tombstones\" add constraint \"fk_mail_sync_tombstones_run_id_mail_sync_runs\" foreign key (\"run_id\") references \"mail_sync_runs\" (\"id\") on delete CASCADE",
+      "create index \"idx_mail_sync_tombstones_run_id\" on \"mail_sync_tombstones\" (\"run_id\")",
+      "create table \"mail_submissions\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"idempotency_key\" varchar(255) not null, \"request_fingerprint\" varchar(64) not null, \"status\" varchar(20) not null, \"provider_message_id\" varchar(500), \"scheduled_at\" datetime(3), \"requested_by\" varchar(255), \"compose_input\" json, \"error\" json, \"lease_token\" varchar(100), \"lease_expires_at\" datetime(3), \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_submissions_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_submissions\" add constraint \"mail_submissions_idempotency_unique\" unique (\"account_id\", \"idempotency_key\")",
+      "alter table \"mail_submissions\" add constraint \"fk_mail_submissions_account_id_mail_accounts\" foreign key (\"account_id\") references \"mail_accounts\" (\"id\") on delete CASCADE",
+      "create index \"mail_submissions_account_created_idx\" on \"mail_submissions\" (\"account_id\", \"created_at\")",
+      "create index \"mail_submissions_expired_idx\" on \"mail_submissions\" (\"status\", \"lease_expires_at\")",
+      "create index \"idx_mail_submissions_account_id\" on \"mail_submissions\" (\"account_id\")",
+      "create table \"mail_outbox\" (\"id\" char(36) character set ascii collate ascii_bin, \"type\" varchar(50) not null, \"aggregate_id\" char(36) character set ascii collate ascii_bin not null, \"deduplication_key\" varchar(500) not null, \"payload\" json not null, \"status\" varchar(20) not null, \"attempts\" integer not null default '0', \"available_at\" datetime(3) not null, \"lease_token\" varchar(100), \"lease_expires_at\" datetime(3), \"created_at\" datetime(3) not null, \"published_at\" datetime(3), constraint \"idx_mail_outbox_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_outbox\" add constraint \"mail_outbox_deduplication_unique\" unique (\"deduplication_key\")",
+      "create index \"mail_outbox_aggregate_idx\" on \"mail_outbox\" (\"aggregate_id\")",
+      "create index \"mail_outbox_ready_idx\" on \"mail_outbox\" (\"status\", \"available_at\")",
+      "create index \"mail_outbox_retention_idx\" on \"mail_outbox\" (\"status\", \"published_at\")",
+      "create table \"mail_labels\" (\"id\" char(36) character set ascii collate ascii_bin, \"owner_id\" varchar(255) not null, \"name\" varchar(255) not null, \"color\" varchar(30) not null default 'blue', \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_labels_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_labels\" add constraint \"mail_labels_owner_name_unique\" unique (\"owner_id\", \"name\")",
+      "create table \"mail_message_labels\" (\"message_id\" char(36) character set ascii collate ascii_bin not null, \"label_id\" char(36) character set ascii collate ascii_bin not null, constraint \"mail_message_labels_pk\" primary key (\"message_id\", \"label_id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "alter table \"mail_message_labels\" add constraint \"fk_mail_message_labels_label_id_mail_labels\" foreign key (\"label_id\") references \"mail_labels\" (\"id\") on delete CASCADE",
+      "create index \"mail_message_labels_label_idx\" on \"mail_message_labels\" (\"label_id\", \"message_id\")",
+      "create index \"idx_mail_message_labels_message_id\" on \"mail_message_labels\" (\"message_id\")",
+      "create index \"idx_mail_message_labels_label_id\" on \"mail_message_labels\" (\"label_id\")"
+    ],
+    "down": [
+      "drop table \"mail_message_labels\"",
+      "drop table \"mail_labels\"",
+      "drop table \"mail_outbox\"",
+      "drop table \"mail_submissions\"",
+      "drop table \"mail_sync_tombstones\"",
+      "drop table \"mail_sync_runs\"",
+      "drop table \"mail_sync_states\"",
+      "drop table \"mail_message_folders\"",
+      "drop table \"mail_draft_states\"",
+      "drop table \"mail_messages\"",
+      "drop table \"mail_folders\"",
+      "drop table \"mail_signatures\"",
+      "drop table \"mail_identities\"",
+      "drop table \"mail_push_pending\"",
+      "drop table \"mail_push_subscriptions\"",
+      "drop table \"mail_account_removals\"",
+      "drop table \"mail_accounts\"",
+      "drop table \"mail_authorization_states\"",
+      "drop table \"mail_templates\"",
+      "drop table \"mail_outbound_attachments\"",
+      "drop table \"mail_credentials\""
+    ]
+  },
+  "202609200001_backfill_mail_conversations": {
+    "up": [],
+    "down": []
+  },
+  "202609210001_normalize_mail_folders": {
+    "up": [],
+    "down": []
+  },
+  "202609260001_add_mail_sync_retry_attempts": {
+    "up": [
+      "alter table \"mail_sync_runs\" add column \"retry_attempts\" integer not null default '0'"
+    ],
+    "down": [
+      "alter table \"mail_sync_runs\" drop column \"retry_attempts\""
+    ]
+  },
+  "202610090001_mail_create_message_participants": {
+    "up": [
+      "create table \"mail_message_participants\" (\"message_id\" char(36) character set ascii collate ascii_bin not null, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"role\" varchar(4) not null, \"address\" varchar(320) not null, \"domain\" varchar(253) not null, constraint \"mail_participants_pk\" primary key (\"message_id\", \"role\", \"address\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_message_participants\" add constraint \"fk_mail_message_participants_message_id_mail_messages\" foreign key (\"message_id\") references \"mail_messages\" (\"id\") on delete CASCADE",
+      "create index \"mail_participants_address_idx\" on \"mail_message_participants\" (\"account_id\", \"address\", \"message_id\")",
+      "create index \"mail_participants_domain_idx\" on \"mail_message_participants\" (\"account_id\", \"domain\", \"message_id\")"
+    ],
+    "down": [
+      "drop table \"mail_message_participants\""
+    ]
+  },
+  "202610250001_mail_imap_message_locations": {
+    "up": [
+      "alter table \"mail_messages\" add column \"imap_id_source\" varchar(20), add column \"provider_draft_message_id_source\" varchar(20), add column \"imap_orphan_run_id\" char(36) character set ascii collate ascii_bin",
+      "alter table \"mail_messages\" modify column \"internet_message_id\" text null",
+      "alter table \"mail_messages\" add constraint \"mail_messages_account_id_unique\" unique (\"account_id\", \"id\")",
+      "create table \"mail_message_imap_locations\" (\"id\" char(36) character set ascii collate ascii_bin, \"account_id\" char(36) character set ascii collate ascii_bin not null, \"message_id\" char(36) character set ascii collate ascii_bin not null, \"provider_folder_id\" varchar(500) not null, \"uid_validity\" varchar(10) not null, \"uid\" bigint not null, \"status\" varchar(10) not null, \"invalidation_reason\" varchar(40), \"read\" boolean not null default '0', \"starred\" boolean not null default '0', \"received_at\" datetime(3), \"created_at\" datetime(3) not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_message_imap_locations_id\" primary key (\"id\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_tuple_unique\" unique (\"account_id\", \"provider_folder_id\", \"uid_validity\", \"uid\")",
+      "alter table \"mail_message_imap_locations\" add constraint \"mail_imap_locations_message_fk\" foreign key (\"account_id\", \"message_id\") references \"mail_messages\" (\"account_id\", \"id\") on delete CASCADE",
+      "create index \"mail_imap_locations_message_idx\" on \"mail_message_imap_locations\" (\"account_id\", \"message_id\")"
+    ],
+    "down": [
+      "drop table \"mail_message_imap_locations\"",
+      "alter table \"mail_messages\" modify column \"internet_message_id\" varchar(1000) null",
+      "alter table \"mail_messages\" drop column \"imap_id_source\"",
+      "alter table \"mail_messages\" drop column \"provider_draft_message_id_source\"",
+      "alter table \"mail_messages\" drop column \"imap_orphan_run_id\"",
+      "alter table \"mail_messages\" drop index \"mail_messages_account_id_unique\""
+    ]
+  },
+  "202611180001_mail_account_sync_folders": {
+    "up": [
+      "alter table \"mail_accounts\" add column \"sync_folder_ids\" json",
+      "alter table \"mail_authorization_states\" add column \"sync_folder_ids\" json"
+    ],
+    "down": [
+      "alter table \"mail_authorization_states\" drop column \"sync_folder_ids\"",
+      "alter table \"mail_accounts\" drop column \"sync_folder_ids\""
+    ]
+  },
+  "202611210001_mail_log_created_indexes": {
+    "up": [
+      "create index \"mail_sync_runs_created_id_idx\" on \"mail_sync_runs\" (\"created_at\", \"id\")",
+      "create index \"mail_submissions_created_id_idx\" on \"mail_submissions\" (\"created_at\", \"id\")"
+    ],
+    "down": [
+      "drop index \"mail_submissions_created_id_idx\" on \"mail_submissions\"",
+      "drop index \"mail_sync_runs_created_id_idx\" on \"mail_sync_runs\""
+    ]
+  },
+  "202612130002_mail_grants": {
+    "up": [
+      "create table \"mail_authorization_journal\" (\"key\" varchar(128) not null, \"value\" json not null, \"updated_at\" datetime(3) not null, constraint \"idx_mail_authorization_journal_key\" primary key (\"key\")) ENGINE=InnoDB ROW_FORMAT=DYNAMIC DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_bin"
+    ],
+    "down": [
+      "drop table \"mail_authorization_journal\""
+    ]
+  },
+  "202612180001_mail_authorization_browser_binding": {
+    "up": [
+      "alter table \"mail_authorization_states\" add column \"browser_binding_hash\" varchar(64)"
+    ],
+    "down": [
+      "alter table \"mail_authorization_states\" drop column \"browser_binding_hash\""
+    ]
+  },
+  "202612180002_mail_storage_limits": {
+    "up": [
+      "alter table \"mail_draft_states\" modify column \"provider_message_id\" varchar(500) not null",
+      "create index \"mail_submit_actor_status_idx\" on \"mail_submissions\" (\"requested_by\", \"status\", \"id\")"
+    ],
+    "down": [
+      "drop index \"mail_submit_actor_status_idx\" on \"mail_submissions\"",
+      "alter table \"mail_draft_states\" modify column \"provider_message_id\" varchar(255) not null"
+    ]
+  },
+  "202612240001_mail_message_list_indexes": {
+    "up": [
+      "create index \"mail_messages_account_draft_read_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"read\", \"sort_at\", \"id\")",
+      "create index \"mail_messages_account_draft_copy_idx\" on \"mail_messages\" (\"account_id\", \"draft\", \"provider_draft_message_id\")"
+    ],
+    "down": [
+      "drop index \"mail_messages_account_draft_copy_idx\" on \"mail_messages\"",
+      "drop index \"mail_messages_account_draft_read_idx\" on \"mail_messages\""
+    ]
+  }
+}

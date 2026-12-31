@@ -1,0 +1,1463 @@
+{
+  "roles": [
+    {
+      "id": "actual-role",
+      "grants": [
+        {
+          "resource": {
+            "type": "resource",
+            "id": "agents.mcpClient"
+          },
+          "actions": [
+            {
+              "action": "use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "legacy-role",
+      "grants": [
+        {
+          "resource": {
+            "type": "resource",
+            "id": "notification"
+          },
+          "actions": [
+            {
+              "action": "read",
+              "policy": {
+                "mode": "old"
+              }
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "page",
+            "id": "settings.notifications"
+          },
+          "actions": [
+            {
+              "action": "access"
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "resource",
+            "id": "authorization.roles"
+          },
+          "actions": [
+            {
+              "action": "view"
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "page",
+            "id": "settings.roles"
+          },
+          "actions": [
+            {
+              "action": "access"
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "resource",
+            "id": "agents.mcpClient"
+          },
+          "actions": [
+            {
+              "action": "use"
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "settings",
+            "id": "agents.mcp"
+          },
+          "actions": [
+            {
+              "action": "manage"
+            }
+          ]
+        },
+        {
+          "resource": {
+            "type": "resource",
+            "id": "users"
+          },
+          "actions": [
+            {
+              "action": "view",
+              "policy": {
+                "scopes": {
+                  "user": {
+                    "ids": [
+                      "u-1",
+                      "u-2"
+                    ],
+                    "type": "records"
+                  }
+                },
+                "type": "composite"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "key": [
+    {
+      "permissions": {
+        "$v": "2",
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "agents.mcpClient"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "type": "composite",
+                  "scopes": {
+                    "user": "allRecords"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "objects": {
+          "agents.mcpClient": [
+            "b"
+          ]
+        }
+      },
+      "metadata": {
+        "unknown": "preserved",
+        "permissions": {
+          "grants": [
+            {
+              "resource": {
+                "type": "resource",
+                "id": "agents.mcpClient"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "digest": [
+    "{\"grants\":[\"[\\\"resource\\\",\\\"agents.mcpClient\\\",\\\"use\\\",null]\"],\"objects\":{\"agents.mcpClient\":[\"b\"]}}"
+  ],
+  "rule": [
+    {
+      "resource_type": "resource",
+      "resource_id": "users",
+      "actions": [
+        {
+          "action": "view",
+          "scopeKey": "user",
+          "policy": {
+            "type": "all"
+          }
+        },
+        {
+          "action": "edit",
+          "scopeKey": "user"
+        }
+      ]
+    }
+  ],
+  "agent": [
+    {
+      "actions": [
+        "users/view",
+        "agents.workspace/edit.related",
+        "agents.mcpClient/use",
+        "external/op"
+      ],
+      "revision": 4
+    }
+  ],
+  "usage": [
+    "2026-12-09"
+  ],
+  "disabled": [
+    "2026-12-10T01:00:00.000"
+  ],
+  "journals": [
+    {
+      "key": "authz-cd85aab828b959ca3f9277ee48f08d6c-034b380c7177d022cf2818e98170f85d2a3c900e4c47c0fbc0d007434c37918b",
+      "table": "authorizationPermissionSets",
+      "id": "legacy-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "user",
+              "id": "u-2"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "user",
+              "id": "u-1"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "authorization.permission-sets"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "settings",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "authorization.permission-sets"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-cd85aab828b959ca3f9277ee48f08d6c-793727da9510a48d5162cf47a3d479bb50e8586782af1535ca35fa2e8031e73d",
+      "table": "authorizationPermissionSets",
+      "id": "actual-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.agents"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-cd85aab828b959ca3f9277ee48f08d6c-b0c72a0ab6740ef48494731735da47e09e54bc4b339b360578591f38d322991c",
+      "table": "apikey",
+      "id": "legacy-key",
+      "before": {
+        "permissions": {
+          "$v": "2",
+          "grants": [
+            {
+              "resource": {
+                "type": "user",
+                "id": "*"
+              },
+              "actions": [
+                {
+                  "action": "read"
+                },
+                {
+                  "action": "update"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "page",
+                "id": "file-storage"
+              },
+              "actions": [
+                {
+                  "action": "access"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "settings",
+                "id": "agents.mcp"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "agents.mcpClient"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            }
+          ],
+          "objects": {
+            "agents.mcp": [
+              "a",
+              "b"
+            ],
+            "agents.mcpClient": [
+              "b",
+              "c"
+            ]
+          }
+        }
+      },
+      "after": {
+        "permissions": {
+          "$v": "2",
+          "grants": [
+            {
+              "resource": {
+                "type": "settings",
+                "id": "agents.mcp"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "agents.mcpClient"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "users"
+              },
+              "actions": [
+                {
+                  "action": "view",
+                  "policy": {
+                    "type": "composite",
+                    "scopes": {
+                      "user": "allRecords"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "objects": {
+            "agents.mcp": [
+              "a",
+              "b"
+            ],
+            "agents.mcpClient": [
+              "b",
+              "c"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "authz-cd85aab828b959ca3f9277ee48f08d6c-bb5b8be10212574a688c351d36208da4f022ef73a368579c5bef0e161d626fe6",
+      "table": "authorizationDefaultAccessRules",
+      "id": "legacy-rule",
+      "before": {
+        "resourceType": "user",
+        "resourceId": "*",
+        "actions": [
+          {
+            "action": "read",
+            "scopeKey": "users",
+            "policy": {
+              "type": "all"
+            }
+          },
+          {
+            "action": "update",
+            "scopeKey": "user"
+          }
+        ]
+      },
+      "after": {
+        "resourceType": "resource",
+        "resourceId": "users",
+        "actions": [
+          {
+            "action": "view",
+            "scopeKey": "users",
+            "policy": {
+              "type": "all"
+            }
+          },
+          {
+            "action": "edit",
+            "scopeKey": "user"
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-cd85aab828b959ca3f9277ee48f08d6c-f510f6d17ca3f838d5dc86e5af6e0b721509b0581e888684341b89ecfa2f231d",
+      "table": "agAgents",
+      "id": "legacy-agent",
+      "before": {
+        "actions": [
+          "user/read",
+          "user/update",
+          "agents.agents/edit.related",
+          "agents.mcp/use",
+          "external/op"
+        ]
+      },
+      "after": {
+        "actions": [
+          "users/view",
+          "agents.agents/edit.related",
+          "agents.mcp/use",
+          "external/op"
+        ]
+      }
+    },
+    {
+      "key": "authz-13441225be1d8834c02900de93548fdc-bb5b8be10212574a688c351d36208da4f022ef73a368579c5bef0e161d626fe6",
+      "table": "authorizationDefaultAccessRules",
+      "id": "legacy-rule",
+      "before": {
+        "actions": [
+          {
+            "action": "view",
+            "scopeKey": "users",
+            "policy": {
+              "type": "all"
+            }
+          },
+          {
+            "action": "edit",
+            "scopeKey": "user"
+          }
+        ]
+      },
+      "after": {
+        "actions": [
+          {
+            "action": "view",
+            "scopeKey": "user",
+            "policy": {
+              "type": "all"
+            }
+          },
+          {
+            "action": "edit",
+            "scopeKey": "user"
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-9e71a12b410e3e72e690961130085287-034b380c7177d022cf2818e98170f85d2a3c900e4c47c0fbc0d007434c37918b",
+      "table": "authorizationPermissionSets",
+      "id": "legacy-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "settings",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "authorization.permission-sets"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.notifications"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.config"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "authorization.permission-sets"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-8f2e2ba28cba28558ae649bfb83b788a-034b380c7177d022cf2818e98170f85d2a3c900e4c47c0fbc0d007434c37918b",
+      "table": "authorizationPermissionSets",
+      "id": "legacy-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.notifications"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "authorization.roles"
+            },
+            "actions": [
+              {
+                "action": "view"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.roles"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.notifications"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "authorization.roles"
+            },
+            "actions": [
+              {
+                "action": "view"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.roles"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "agents.mcpClient"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-8f2e2ba28cba28558ae649bfb83b788a-03f6334bd287ba958a275e923ad92908e0adaf5f06e6630cd6e162e7b9c56b5f",
+      "table": "apiKeySystemKeys",
+      "id": "actual",
+      "before": {
+        "importRequest": "{\"grants\":[\"[\\\"settings\\\",\\\"agents.mcp\\\",\\\"use\\\",null]\"],\"objects\":{\"agents.mcp\":[\"b\"]}}"
+      },
+      "after": {
+        "importRequest": "{\"grants\":[\"[\\\"resource\\\",\\\"agents.mcpClient\\\",\\\"use\\\",null]\"],\"objects\":{\"agents.mcpClient\":[\"b\"]}}"
+      }
+    },
+    {
+      "key": "authz-8f2e2ba28cba28558ae649bfb83b788a-793727da9510a48d5162cf47a3d479bb50e8586782af1535ca35fa2e8031e73d",
+      "table": "authorizationPermissionSets",
+      "id": "actual-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "agents.mcpClient"
+            },
+            "actions": [
+              {
+                "action": "use"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-8f2e2ba28cba28558ae649bfb83b788a-b0c72a0ab6740ef48494731735da47e09e54bc4b339b360578591f38d322991c",
+      "table": "apikey",
+      "id": "legacy-key",
+      "before": {
+        "permissions": {
+          "$v": "2",
+          "grants": [
+            {
+              "resource": {
+                "type": "settings",
+                "id": "agents.mcp"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "agents.mcpClient"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "users"
+              },
+              "actions": [
+                {
+                  "action": "view",
+                  "policy": {
+                    "type": "composite",
+                    "scopes": {
+                      "user": "allRecords"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "objects": {
+            "agents.mcp": [
+              "a",
+              "b"
+            ],
+            "agents.mcpClient": [
+              "b",
+              "c"
+            ]
+          }
+        },
+        "metadata": {
+          "unknown": "preserved",
+          "permissions": {
+            "grants": [
+              {
+                "resource": {
+                  "type": "settings",
+                  "id": "agents.mcp"
+                },
+                "actions": [
+                  {
+                    "action": "use"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "after": {
+        "permissions": {
+          "$v": "2",
+          "grants": [
+            {
+              "resource": {
+                "type": "resource",
+                "id": "agents.mcpClient"
+              },
+              "actions": [
+                {
+                  "action": "use"
+                }
+              ]
+            },
+            {
+              "resource": {
+                "type": "resource",
+                "id": "users"
+              },
+              "actions": [
+                {
+                  "action": "view",
+                  "policy": {
+                    "type": "composite",
+                    "scopes": {
+                      "user": "allRecords"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "objects": {
+            "agents.mcpClient": [
+              "b"
+            ]
+          }
+        },
+        "metadata": {
+          "unknown": "preserved",
+          "permissions": {
+            "grants": [
+              {
+                "resource": {
+                  "type": "resource",
+                  "id": "agents.mcpClient"
+                },
+                "actions": [
+                  {
+                    "action": "use"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "authz-8f2e2ba28cba28558ae649bfb83b788a-f510f6d17ca3f838d5dc86e5af6e0b721509b0581e888684341b89ecfa2f231d",
+      "table": "agAgents",
+      "id": "legacy-agent",
+      "before": {
+        "actions": [
+          "users/view",
+          "agents.workspace/edit.related",
+          "agents.mcp/use",
+          "external/op"
+        ]
+      },
+      "after": {
+        "actions": [
+          "users/view",
+          "agents.workspace/edit.related",
+          "agents.mcpClient/use",
+          "external/op"
+        ]
+      }
+    },
+    {
+      "key": "authz-92c14fbcc7985ba56d79d125b6626079-f510f6d17ca3f838d5dc86e5af6e0b721509b0581e888684341b89ecfa2f231d",
+      "table": "agAgents",
+      "id": "legacy-agent",
+      "before": {
+        "actions": [
+          "users/view",
+          "agents.agents/edit.related",
+          "agents.mcp/use",
+          "external/op"
+        ]
+      },
+      "after": {
+        "actions": [
+          "users/view",
+          "agents.workspace/edit.related",
+          "agents.mcp/use",
+          "external/op"
+        ]
+      }
+    },
+    {
+      "key": "authz-459fd21165b27005750cb0341c54e9c6-034b380c7177d022cf2818e98170f85d2a3c900e4c47c0fbc0d007434c37918b",
+      "table": "authorizationPermissionSets",
+      "id": "legacy-role",
+      "before": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.notifications"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.config"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "authorization.permission-sets"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "after": {
+        "grants": [
+          {
+            "resource": {
+              "type": "resource",
+              "id": "notification"
+            },
+            "actions": [
+              {
+                "action": "read",
+                "policy": {
+                  "mode": "old"
+                }
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.notifications"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "config.application"
+            },
+            "actions": [
+              {
+                "action": "read"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.config"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "authorization.roles"
+            },
+            "actions": [
+              {
+                "action": "view"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "page",
+              "id": "settings.roles"
+            },
+            "actions": [
+              {
+                "action": "access"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "settings",
+              "id": "agents.mcp"
+            },
+            "actions": [
+              {
+                "action": "use"
+              },
+              {
+                "action": "manage"
+              }
+            ]
+          },
+          {
+            "resource": {
+              "type": "resource",
+              "id": "users"
+            },
+            "actions": [
+              {
+                "action": "view",
+                "policy": {
+                  "scopes": {
+                    "user": {
+                      "ids": [
+                        "u-1",
+                        "u-2"
+                      ],
+                      "type": "records"
+                    }
+                  },
+                  "type": "composite"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "key": "authz-459fd21165b27005750cb0341c54e9c6-03f6334bd287ba958a275e923ad92908e0adaf5f06e6630cd6e162e7b9c56b5f",
+      "table": "apiKeySystemKeys",
+      "id": "actual",
+      "before": {
+        "importRequest": "{\"grants\":[\"[\\\"settings\\\",\\\"agents.mcp\\\",\\\"use\\\",null]\",\"[\\\"settings\\\",\\\"authorization.permission-sets\\\",\\\"read\\\",null]\"],\"objects\":{\"agents.mcp\":[\"b\"]}}"
+      },
+      "after": {
+        "importRequest": "{\"grants\":[\"[\\\"settings\\\",\\\"agents.mcp\\\",\\\"use\\\",null]\"],\"objects\":{\"agents.mcp\":[\"b\"]}}"
+      }
+    }
+  ]
+}
